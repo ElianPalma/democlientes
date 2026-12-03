@@ -98,7 +98,7 @@ const NO_CONTAR_MIS_VISITAS = true; // true = no suma visita en el navegador don
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--primary-color:#0F766E;--on-primary:#ffffff;--btn-color:#0F766E;--on-btn:#ffffff;--bg:#09090b;--fg:#fafafa}
+:root{--primary-color:#0F766E;--on-primary:#ffffff;--btn-color:#0F766E;--on-btn:#ffffff;--bg:#09090b;--fg:#fafafa;--chat-color:var(--primary-color);--on-chat:var(--on-primary);--chat-ink:var(--primary-color)}
 html{scroll-behavior:smooth}
 /* Enlace corto: la página se mantiene oculta hasta tener la configuración de Supabase (sin parpadeo) */
 html.cfg-loading{background:#0a0d12}html.cfg-loading body{visibility:hidden}
@@ -118,6 +118,11 @@ body{font-family:'Sora',system-ui,-apple-system,'Segoe UI',sans-serif;background
 .btn-p{position:relative;overflow:hidden;background:var(--btn-color);color:var(--on-btn);box-shadow:0 12px 40px -10px var(--btn-color);transition:filter .15s,transform .15s}
 .btn-p:hover{filter:brightness(1.12);transform:translateY(-1px)}
 .btn-p:active{transform:scale(.98)}
+/* Color propio del chat del asistente: cabecera, burbujas del cliente, botones rápidos, botón Enviar y botón flotante */
+#chat .bg-p,#fab{background:var(--chat-color);color:var(--on-chat)}
+#chat .border-p{border-color:var(--chat-color)}
+#chat .text-p{color:var(--chat-ink)}
+#chat .btn-p{background:var(--chat-color);color:var(--on-chat);box-shadow:0 12px 40px -10px var(--chat-color)}
 .grad-text{background:linear-gradient(100deg,var(--fg) 15%,color-mix(in srgb,var(--primary-color) 70%,var(--fg)) 45%,var(--fg) 80%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
 @keyframes sh{50%{background-position:100% 0}}
 .card{position:relative;transition:transform .25s,box-shadow .25s,border-color .25s}
@@ -505,7 +510,7 @@ document.addEventListener('error', e => {
 </script>
 <script>
 // ✏️ VALORES POR DEFECTO: edita esta línea para dejar una versión fija para un cliente (los parámetros de la URL los sobrescriben)
-const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',moneda:'MXN',fondo:'09090b',color:'0F766E',btn:'',promo:'',logo:'',img_prod:'',menu:'',menutxt:'',lang:'',p2n:'',p2p:'',p2i:'',p3n:'',p3p:'',p3i:'',cliente:false};
+const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',moneda:'MXN',fondo:'09090b',color:'0F766E',btn:'',promo:'',logo:'',img_prod:'',menu:'',menutxt:'',chat:'',lang:'',p2n:'',p2p:'',p2i:'',p3n:'',p3p:'',p3i:'',cliente:false};
 </script>
 <script type="text/plain" data-run>
 (() => {
@@ -569,6 +574,14 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
     root.setProperty('--menu-bg', '#' + mb); root.setProperty('--menu-fg', '#' + mt);
     $('header.hdr').classList.add('hdr-c');
   }
+  // Chat del asistente con color propio (parámetro chat). Si no se indica, usa el color de la marca.
+  // El texto de los botones rápidos se oscurece solo lo necesario para que siempre se lea sobre fondo blanco.
+  const chatC = hex(q.get('chat') || D.chat, color);
+  const lum = h => { const f = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }; const [r, g, b] = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+  const readable = h => { let c = h; for (let i = 0; i < 20 && 1.05 / (lum(c) + 0.05) < 4.5; i++) c = [0, 2, 4].map(k => Math.round(parseInt(c.slice(k, k + 2), 16) * 0.88).toString(16).padStart(2, '0')).join(''); return c; };
+  root.setProperty('--chat-color', '#' + chatC);
+  root.setProperty('--on-chat', ink(chatC));
+  root.setProperty('--chat-ink', '#' + readable(chatC));
   if (q.get('badge') === '0') root.setProperty('--nb', '0px');
   const customPromo = text('promo', D.promo || '');
   $('#topbar').textContent = customPromo || ct.promo;
@@ -1412,7 +1425,7 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
   const col = (k, l, ph) => `<label class="block"><span class="font-semibold">${l}</span><span class="mt-1 flex items-center gap-2"><input type="color" data-sw="${k}" aria-label="Elegir color" class="h-10 w-12 shrink-0 cursor-pointer rounded-lg border border-stone-300 bg-white p-1"><input name="${k}" data-hex placeholder="${ph || '#E11D48'}" maxlength="9" autocomplete="off" spellcheck="false" class="${inp} !mt-0 font-mono uppercase"></span></label>`;
   form.innerHTML = fld('marca', 'Nombre de la tienda', 'Moda MX') + fld('producto', 'Producto estrella', 'Sneakers Urban Pro') + fld('precio', 'Precio (solo número)', '1450') +
     `<label class="block"><span class="font-semibold">Moneda</span><select name="moneda" class="${inp}"><option value="MXN">México · peso (MXN)</option><option value="COP">Colombia · peso (COP)</option><option value="USD">Estados Unidos · dólar (USD)</option><option value="EUR">España · euro (EUR)</option></select></label><label class="block"><span class="font-semibold">Idioma inicial</span><select name="lang" class="${inp}"><option value="">Español</option><option value="en">English</option></select></label>` +
-    col('color', 'Color de la marca') + col('btn', 'Color de los botones') + col('fondo', 'Color de fondo') + col('menu', 'Color del menú (fondo)', 'Igual que el fondo') + col('menutxt', 'Color del logo, enlaces e iconos del menú', 'Automático') + fld('promo', 'Texto de la barra superior', 'Por defecto según el país') + fld('dir', 'Dirección (opcional)', 'Por defecto según el país') + fld('tel', 'Teléfono (opcional)', 'Por defecto según el país') + fld('logo', 'URL del logo (opcional)', 'https://…') + fld('img_prod', 'URL de la foto del producto', 'https://…') +
+    col('color', 'Color de la marca') + col('btn', 'Color de los botones') + col('fondo', 'Color de fondo') + col('menu', 'Color del menú (fondo)', 'Igual que el fondo') + col('menutxt', 'Color del logo, enlaces e iconos del menú', 'Automático') + col('chat', 'Color del chat del asistente (WhatsApp)', 'Igual que la marca') + fld('promo', 'Texto de la barra superior', 'Por defecto según el país') + fld('dir', 'Dirección (opcional)', 'Por defecto según el país') + fld('tel', 'Teléfono (opcional)', 'Por defecto según el país') + fld('logo', 'URL del logo (opcional)', 'https://…') + fld('img_prod', 'URL de la foto del producto', 'https://…') +
     `<p class="text-xs text-stone-500 pt-1">Productos extra (opcional). Si añades alguno, la tienda solo mostrará productos de la marca y los repetirá para completar la cuadrícula.</p>` + fld('p2n', 'Producto 2 · nombre', 'Camiseta Urban') + fld('p2p', 'Producto 2 · precio', '990') + fld('p2i', 'Producto 2 · URL de la foto', 'https://…') + fld('p3n', 'Producto 3 · nombre', 'Gorra Classic') + fld('p3p', 'Producto 3 · precio', '590') + fld('p3i', 'Producto 3 · URL de la foto', 'https://…') +
     `<p class="text-xs font-bold text-stone-500 uppercase tracking-wide pt-2 mt-1 border-t border-stone-200">Enlace corto (Supabase)</p>` +
     fld('slug', 'Slug del enlace', 'tomoka') +
@@ -1424,7 +1437,7 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
   form.elements.color.value = cs.getPropertyValue('--primary-color').trim();
   form.elements.btn.value = cs.getPropertyValue('--btn-color').trim();
   form.elements.fondo.value = cs.getPropertyValue('--bg').trim();
-  ['menu', 'menutxt'].forEach(k => { const v = (q.get(k) || DEFAULTS[k] || '').replace('#', ''); form.elements[k].value = v ? '#' + v : ''; });
+  ['menu', 'menutxt', 'chat'].forEach(k => { const v = (q.get(k) || DEFAULTS[k] || '').replace('#', ''); form.elements[k].value = v ? '#' + v : ''; });
   // ── Enlace corto: slug (se autocompleta desde el nombre, editable) y PIN (guardado en este navegador) ──
   const META = ['slug', 'pin'];                       // campos que NO forman parte de la configuración de la tienda
   const slugify = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48);
