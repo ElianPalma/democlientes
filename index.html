@@ -204,6 +204,15 @@ body{padding-bottom:var(--nb)}
 .glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in srgb,var(--fg) 12%,var(--bg))}
 input,select,textarea{font-size:16px!important}
 .float{animation:none}
+/* Móvil ligero: se quitan los adornos; el chat, la compra y el contenido se mantienen */
+#tipCloud,#tipBtn,#toast,#bubble,.float,.gridbg,.halo,.mq-wrap,.stats-sec,.fwm{display:none!important}
+#tilt::before{display:none}
+body::before{display:none}
+.rv{opacity:1!important;transform:none!important;transition:none!important}
+.card:hover{transform:none;box-shadow:none}
+#langBtn{margin-left:auto}
+#ed{display:none!important}
+html.ed-m #ed{display:flex!important}
 }
 /* Logo más grande y menú fijo que se compacta al hacer scroll */
 :root{--logo-h:3rem}
@@ -290,9 +299,9 @@ input,select,textarea{font-size:16px!important}
     </div>
   </section>
 
-  <div class="overflow-hidden border-y line py-4 mb-14" aria-hidden="true"><div class="marq-t flex gap-10 w-max text-sm font-semibold muted whitespace-nowrap"><span>✦ Envío gratis</span><span>✦ Pago en 1 clic</span><span>✦ Asistente con IA 24/7</span><span>✦ 30 días de garantía</span><span>✦ Compra protegida</span><span>✦ Soporte por WhatsApp</span><span>✦ Envío gratis</span><span>✦ Pago en 1 clic</span><span>✦ Asistente con IA 24/7</span><span>✦ 30 días de garantía</span><span>✦ Compra protegida</span><span>✦ Soporte por WhatsApp</span></div></div>
+  <div class="mq-wrap overflow-hidden border-y line py-4 mb-14" aria-hidden="true"><div class="marq-t flex gap-10 w-max text-sm font-semibold muted whitespace-nowrap"><span>✦ Envío gratis</span><span>✦ Pago en 1 clic</span><span>✦ Asistente con IA 24/7</span><span>✦ 30 días de garantía</span><span>✦ Compra protegida</span><span>✦ Soporte por WhatsApp</span><span>✦ Envío gratis</span><span>✦ Pago en 1 clic</span><span>✦ Asistente con IA 24/7</span><span>✦ 30 días de garantía</span><span>✦ Compra protegida</span><span>✦ Soporte por WhatsApp</span></div></div>
 
-  <section data-tip="📊 Prueba social|Números reales dan credibilidad" class="max-w-6xl mx-auto px-4 pb-14 grid grid-cols-2 md:grid-cols-4 gap-3">
+  <section data-tip="📊 Prueba social|Números reales dan credibilidad" class="stats-sec max-w-6xl mx-auto px-4 pb-14 grid grid-cols-2 md:grid-cols-4 gap-3">
     <div class="card2 text-center"><p class="text-3xl font-extrabold"><span data-count="2300" data-suf="+">0</span></p><p class="muted text-xs mt-1">clientes felices</p></div>
     <div class="card2 text-center"><p class="text-3xl font-extrabold"><span data-count="4.9" data-dec="1">0</span> ★</p><p class="muted text-xs mt-1">valoración promedio</p></div>
     <div class="card2 text-center"><p class="text-3xl font-extrabold"><span id="stEnvio" data-count="48" data-suf=" h">0</span></p><p class="muted text-xs mt-1">entrega promedio</p></div>
@@ -397,7 +406,7 @@ input,select,textarea{font-size:16px!important}
     <div><p class="font-bold mb-3">Explora</p><ul class="space-y-2 muted"><li><a href="#productos" class="hover:underline">Productos</a></li><li><a href="#resenas" class="hover:underline">Reseñas</a></li><li><a href="#faq" class="hover:underline">Preguntas frecuentes</a></li><li><a href="#contacto" class="hover:underline">Contacto</a></li></ul></div>
     <div><p class="font-bold mb-3">La demo</p><ul class="space-y-2 muted"><li><a href="#panel" class="hover:underline">Panel del asistente</a></li><li><a href="#flujo" class="hover:underline">Cómo funciona</a></li></ul></div>
   </div>
-  <p aria-hidden="true" class="grad-text select-none text-center font-extrabold leading-[.85] tracking-tighter opacity-25 mt-12 text-[14vw] md:text-[11rem] whitespace-nowrap overflow-hidden" data-marca></p>
+  <p aria-hidden="true" class="fwm grad-text select-none text-center font-extrabold leading-[.85] tracking-tighter opacity-25 mt-12 text-[14vw] md:text-[11rem] whitespace-nowrap overflow-hidden" data-marca></p>
   <p class="text-center text-xs muted pb-6 pt-2">© <span data-marca></span> · Vista de demostración</p>
 </footer>
 
@@ -1293,8 +1302,10 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const cloud = $('#tipCloud'), btn = $('#tipBtn'), els = [...$$('[data-tip]')];
   const desk = () => matchMedia('(min-width:768px)').matches;
-  let on = q.get('consejos') !== '0', cur = '', ht, lock = 0, seenProg = false, tick = false, active = null;
+  const MOB = matchMedia('(max-width:767px)').matches;
+  let on = !MOB && q.get('consejos') !== '0', cur = '', ht, lock = 0, seenProg = false, tick = false, active = null;
   btn.setAttribute('aria-pressed', on);
+  if (q.get('editor') === '1') document.documentElement.classList.add('ed-m');   // en móvil el botón del editor solo sale con ?editor=1
 
   // La nube se coloca a la derecha, pegada al borde de la sección que explica
   function place() {
@@ -1328,7 +1339,7 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
     const [t, d] = el.dataset.tip.split('|'), [ico, ...w] = t.split(' ');
     show(el.id || t, ico, w.join(' '), d, 6000, el);
   }
-  addEventListener('scroll', () => { if (active) place(); if (!tick) { tick = true; requestAnimationFrame(scan); } }, { passive: true });
+  addEventListener('scroll', () => { if (MOB) return; if (active) place(); if (!tick) { tick = true; requestAnimationFrame(scan); } }, { passive: true });
   addEventListener('resize', () => { if (active) place(); });
   // Consejos del panel (una nubecita por pestaña)
   const PT = {
@@ -1354,10 +1365,12 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
   if (matchMedia('(max-width:767px)').matches) setTimeout(() => document.body.dataset.view === 'tienda' && show('sticky', '📱', 'Barra fija en móvil', 'Comprar siempre a un toque', 4200), 8500);
 
   // Aparición suave de las secciones
-  const rv = [...$$('#v-tienda > section')];
-  rv.forEach(e => e.classList.add('rv'));
-  const rio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); rio.unobserve(en.target); } }), { threshold: .08 });
-  rv.forEach(e => rio.observe(e));
+  if (!MOB) {
+    const rv = [...$$('#v-tienda > section')];
+    rv.forEach(e => e.classList.add('rv'));
+    const rio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); rio.unobserve(en.target); } }), { threshold: .08 });
+    rv.forEach(e => rio.observe(e));
+  }
 
   // Cupón de bienvenida (demo)
   $('#cpForm').addEventListener('submit', e => { e.preventDefault(); e.target.classList.add('hidden'); $('#cpOk').classList.remove('hidden'); });
@@ -1370,7 +1383,7 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
     toast.innerHTML = `🛍️ <b>${W[wi % W.length]}</b> compró <b>${esc(B.P[wi % B.P.length].n)}</b><br><span class="muted">${TM[wi % TM.length]}</span>`; wi++;
     toast.classList.remove('opacity-0', 'translate-x-4'); setTimeout(() => toast.classList.add('opacity-0', 'translate-x-4'), 4800);
   }
-  setTimeout(() => { popToast(); setInterval(popToast, 17000); }, 10000);
+  if (!MOB) setTimeout(() => { popToast(); setInterval(popToast, 17000); }, 10000);
 })();
 </script>
 <script type="text/plain" data-run>
