@@ -30,3 +30,17 @@ el contacto y el aviso de stock sincronizado con el TPV.
   Pay y PayPal; el NIF solo aparece si el cliente marca «Necesito factura»).
 - Las pestañas **Panel del asistente** y **Cómo funciona** no cambian: el Agente IA sigue siendo un extra opcional.
 - Si no se activa, la plantilla se comporta como siempre.
+
+## Demos personalizadas (gestor de clientes)
+
+En el panel `⚙️ Personalizar demo` → **📁 Demos personalizadas** se abre la lista de todos los clientes
+guardados en Supabase: marca, enlace público, fecha y visitas, con buscador y cuatro acciones por fila
+(**Abrir**, **Copiar link**, **Editar** y **Eliminar**).
+
+«Editar» carga toda la configuración del cliente en el formulario y abre sus «Apartados puntuales»
+precargados; al guardar se actualiza esa misma demo (no se crea un duplicado).
+
+Requiere ejecutar una vez `supabase-gestor-demos.sql` en el SQL Editor de Supabase: añade las funciones
+`listar_demos(p_pin)` y `borrar_demo(p_slug, p_pin)`. No toca tus tablas ni tus funciones actuales y
+reutiliza tu propia validación de PIN. Mientras no se ejecute, el gestor avisa y muestra como respaldo
+las demos guardadas desde ese navegador.

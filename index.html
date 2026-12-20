@@ -244,9 +244,16 @@ body.bq .nv[aria-current="page"]{background:var(--ink);color:#fff}
 .bq-serif{font-family:'Instrument Serif',Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.01em}
 .bq-eyebrow{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
 .bq-sand{background:var(--sand)}
-.bq-card{background:#fff;border:1px solid var(--line2);border-radius:1rem;overflow:hidden}
-.bq-img{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--sand);display:block;transition:transform .6s ease}
-.bq-card:hover .bq-img{transform:scale(1.04)}
+.bq-card{background:#fff;border:1px solid var(--line2);border-radius:1rem;overflow:hidden;display:flex;flex-direction:column;height:100%}
+.bq-ph{display:block;overflow:hidden;background:#fff;border-bottom:1px solid var(--line2)}
+.bq-img{width:100%;aspect-ratio:3/4;object-fit:contain;padding:.6rem;background:#fff;display:block;transition:transform .5s ease}
+.bq-card:hover .bq-img{transform:scale(1.05)}
+/* Titulo a 2 lineas como maximo: un nombre largo nunca descuadra la cuadricula */
+.bq-ttl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;min-height:2.5em}
+/* Precio, tallas y boton siempre abajo: todos los botones quedan en la misma linea */
+.bq-meta{margin-top:auto}
+.bq-hero{object-position:center 20%}
+.bq-pic{width:100%;max-height:58vh;object-fit:contain;background:#fff;border:1px solid var(--line2);border-radius:.75rem;display:block;padding:.5rem}
 .bq-chip{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:.45rem 1rem;font-size:.8rem;font-weight:600;white-space:nowrap;transition:.15s}
 .bq-chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .bq-size{min-width:3rem;border:1px solid var(--line2);background:#fff;border-radius:.6rem;padding:.55rem .4rem;font-size:.82rem;font-weight:700;transition:.12s}
@@ -254,6 +261,8 @@ body.bq .nv[aria-current="page"]{background:var(--ink);color:#fff}
 .bq-size:disabled{opacity:.35;text-decoration:line-through}
 .bq-btn{background:var(--ink);color:#fff;border-radius:999px;padding:.95rem 1.6rem;font-weight:700;font-size:.92rem;transition:.15s;width:100%}
 .bq-btn:hover{filter:brightness(1.25)}
+/* Boton dentro de la tarjeta: nunca parte la palabra en dos lineas en movil */
+.bq-cta{padding:.72rem .6rem!important;white-space:nowrap;font-size:.82rem}
 .bq-btn2{background:#fff;color:var(--ink);border:1px solid var(--ink);border-radius:999px;padding:.95rem 1.6rem;font-weight:700;font-size:.92rem;width:100%}
 .bq-tpv{display:inline-flex;align-items:center;gap:.4rem;font-size:.7rem;font-weight:600;color:#3f6212;background:#f2f7e8;border:1px solid #dbe8c4;border-radius:999px;padding:.25rem .6rem}
 .bq-inp{width:100%;border:1px solid var(--line2);border-radius:.7rem;padding:.8rem .95rem;font-size:.9rem;background:#fff;color:var(--ink)}
@@ -270,9 +279,11 @@ body.bq .nv[aria-current="page"]{background:var(--ink);color:#fff}
 .bq-head{display:flex;align-items:center;justify-content:space-between;padding:0 1.1rem;height:3.75rem;border-bottom:1px solid var(--line2);flex:none}
 .bq-body{flex:1;overflow-y:auto;padding:1.1rem;-webkit-overflow-scrolling:touch}
 .bq-foot{flex:none;border-top:1px solid var(--line2);padding:1rem 1.1rem calc(1rem + env(safe-area-inset-bottom));background:#fff}
-#bqWa{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:44;width:3.5rem;height:3.5rem;border-radius:999px;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(37,211,102,.7)}
-body.bq #fab{bottom:calc(5.25rem + env(safe-area-inset-bottom))!important}
-body.bq #bubble{bottom:calc(9.5rem + env(safe-area-inset-bottom))!important}
+/* --nb (60px) es el hueco reservado para el badge de Netlify: los flotantes se apoyan siempre encima */
+#bqWa{position:fixed;right:1.25rem;bottom:calc(var(--nb) + .75rem + env(safe-area-inset-bottom,0px));z-index:44;width:3.5rem;height:3.5rem;border-radius:999px;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(37,211,102,.7)}
+body.bq #fab{right:1.25rem!important;bottom:calc(var(--nb) + 5rem + env(safe-area-inset-bottom,0px))!important}
+body.bq #bubble{right:1.25rem!important;bottom:calc(var(--nb) + 9.25rem + env(safe-area-inset-bottom,0px))!important}
+body.bq{padding-bottom:calc(var(--nb) + 1rem)}
 @media(min-width:768px){.bq-img{aspect-ratio:4/5}}
 .bq-fade{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
 .bq-fade.in{opacity:1;transform:none}
@@ -281,7 +292,11 @@ body.bq #bubble{bottom:calc(9.5rem + env(safe-area-inset-bottom))!important}
 #csModal{position:fixed;inset:0;z-index:120;display:none;background:rgba(15,15,18,.55);padding:0}
 #csModal.on{display:block}
 #csBox{position:absolute;inset:0;background:#fff;color:#18181B;display:flex;flex-direction:column;font-family:'Sora',system-ui,sans-serif}
-@media(min-width:860px){#csModal{padding:2.5vh 2vw}#csBox{inset:0;border-radius:1.25rem;overflow:hidden;box-shadow:0 40px 100px -20px rgba(0,0,0,.5)}}
+#dmModal{position:fixed;inset:0;z-index:121;display:none;background:rgba(15,15,18,.55);padding:0}
+#dmModal.on{display:block}
+#dmBox{position:absolute;inset:0;background:#fff;color:#18181B;display:flex;flex-direction:column;font-family:'Sora',system-ui,sans-serif}
+@media(min-width:860px){#csModal,#dmModal{padding:2.5vh 2vw}#csBox,#dmBox{inset:0;border-radius:1.25rem;overflow:hidden;box-shadow:0 40px 100px -20px rgba(0,0,0,.5)}
+#dmModal{padding:5vh 8vw}}
 .cs-in{width:100%;margin-top:.25rem;border:1px solid #d6d3d1;border-radius:.6rem;padding:.55rem .75rem;font-size:.875rem}
 .cs-lb{display:block;font-size:.78rem;font-weight:700;color:#44403c}
 .cs-sec{border:1px solid #e7e5e4;border-radius:.9rem;padding:1rem;background:#fafaf9}
@@ -1481,6 +1496,7 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
     `<p class="text-xs text-stone-500 pt-1">Productos extra (opcional). Si añades alguno, la tienda solo mostrará productos de la marca y los repetirá para completar la cuadrícula.</p>` + fld('p2n', 'Producto 2 · nombre', 'Camiseta Urban') + fld('p2p', 'Producto 2 · precio', '990') + fld('p2i', 'Producto 2 · URL de la foto', 'https://…') + fld('p3n', 'Producto 3 · nombre', 'Gorra Classic') + fld('p3p', 'Producto 3 · precio', '590') + fld('p3i', 'Producto 3 · URL de la foto', 'https://…') +
     `<p class="text-xs font-bold text-stone-500 uppercase tracking-wide pt-2 mt-1 border-t border-stone-200">Tienda del cliente</p>` +
     `<button type="button" id="edCS" class="w-full rounded-xl border-2 border-black py-2.5 font-bold">\u2728 Apartados puntuales</button><p id="edCSn" class="text-[11px] text-stone-500 leading-snug"></p>` +
+    `<button type="button" id="edList" class="w-full rounded-xl border border-stone-300 py-2.5 font-bold">\ud83d\udcc1 Demos personalizadas</button>` +
     `<p class="text-xs font-bold text-stone-500 uppercase tracking-wide pt-2 mt-1 border-t border-stone-200">Enlace corto (Supabase)</p>` +
     fld('slug', 'Slug del enlace', 'tomoka') +
     `<label class="block"><span class="font-semibold">Clave de administrador (PIN)</span><input type="password" name="pin" placeholder="Tu PIN" autocomplete="new-password" class="${inp}"></label>` +
@@ -1497,7 +1513,7 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
   const csNote = document.getElementById('edCSn');
   const csPaint = () => { csNote.textContent = CSDATA && CSDATA.on ? '\u2705 Tienda personalizada activa \u00b7 ' + (CSDATA.products || []).length + ' productos' : 'Sin configurar: este cliente ve la plantilla de siempre.'; };
   csPaint();
-  document.getElementById('edCS').addEventListener('click', () => window.CSX.open(CSDATA, data => {
+  function aplicarCS(data) {
     CSDATA = data; csPaint();
     try { sessionStorage.setItem('cs_preview', JSON.stringify(data)); } catch (e) {}
     // Espeja los datos clave en los campos de siempre: el panel, el chat y la vista previa al compartir siguen funcionando igual
@@ -1515,7 +1531,8 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
       if (ps[i]) { setf(ks[0], window.CSX.clean(g(ps[i], 'name'))); setf(ks[1], g(ps[i], 'price')); setf(ks[2], g(ps[i], 'img')); }
     });
     form.querySelectorAll('[data-hex]').forEach(t => t.dispatchEvent(new Event('input')));
-  }));
+  }
+  document.getElementById('edCS').addEventListener('click', () => window.CSX.open(CSDATA, aplicarCS));
 
   // ── Enlace corto: slug (se autocompleta desde el nombre, editable) y PIN (guardado en este navegador) ──
   const META = ['slug', 'pin'];                       // campos que NO forman parte de la configuración de la tienda
@@ -1528,6 +1545,31 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
   form.elements.marca.addEventListener('input', () => { if (!slTouched) sl.value = slugify(form.elements.marca.value); });
   sl.addEventListener('input', () => { sl.value = sl.value.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, ''); slTouched = !!sl.value; });
   const say = (t, ok) => { msg.textContent = t; msg.className = 'text-xs min-h-[1rem] break-words ' + (ok ? 'text-emerald-700' : 'text-red-600'); };
+
+  // ── Gestor de demos guardadas: cargar un cliente existente en este formulario ──
+  let EDIT_SLUG = S.slug || '';     // slug que se está editando: evita el aviso de "ya existe" al actualizarlo
+  function cargarDemo(slug, cfg) {
+    [...form.elements].forEach(el => {
+      if (!el.name || META.includes(el.name) || el.type === 'submit' || el.type === 'button') return;
+      const v = cfg[el.name];
+      if (el.dataset.hex !== undefined) el.value = v ? '#' + String(v).replace('#', '').toUpperCase() : '';
+      else if (el.tagName === 'SELECT') el.value = v != null ? String(v) : '';
+      else el.value = v != null && typeof v !== 'object' ? String(v) : '';
+    });
+    form.querySelectorAll('[data-hex]').forEach(t => t.dispatchEvent(new Event('input')));
+    CSDATA = (cfg && typeof cfg.custom_store === 'object') ? cfg.custom_store : null;
+    csPaint();
+    EDIT_SLUG = slug; sl.value = slug; slTouched = true;
+    form.classList.remove('hidden');
+    say('Editando «' + (cfg.marca || slug) + '». Al guardar se actualiza esta misma demo.', true);
+    if (CSDATA) window.CSX.open(CSDATA, aplicarCS);   // abre los apartados puntuales ya precargados
+  }
+  document.getElementById('edList').addEventListener('click', () => window.DMX.open({
+    shortLink: shortLink,
+    getPin: () => { try { return localStorage.getItem(S.pinKey) || pn.value.trim(); } catch (e) { return pn.value.trim(); } },
+    setPin: v => { pn.value = v; try { localStorage.setItem(S.pinKey, v); } catch (e) {} },
+    onEdit: cargarDemo
+  }));
   const shortLink = s => LINK_STYLE === 'query' ? S.root + '?c=' + s : location.origin + '/' + s;
   const hx = v => { v = v.trim().replace(/^#/, ''); if (/^[0-9a-f]{3}$/i.test(v)) v = [...v].map(c => c + c).join(''); return /^[0-9a-f]{6}$/i.test(v) ? '#' + v.toLowerCase() : ''; };
   form.querySelectorAll('[data-hex]').forEach(t => {
@@ -1565,13 +1607,15 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
     b.disabled = true; b.textContent = 'Guardando…'; say('', true);
     try {
       // Evita pisar por error la demo de otro cliente al reutilizar un slug
-      if (slug !== S.slug && await S.rpc('get_demo', { p_slug: slug }).catch(() => null) && !confirm('Ya existe una demo con el enlace "' + slug + '". ¿Quieres sobrescribirla?')) { say('Cancelado: no se guardó nada.', false); return; }
+      if (slug !== S.slug && slug !== EDIT_SLUG && await S.rpc('get_demo', { p_slug: slug }).catch(() => null) && !confirm('Ya existe una demo con el enlace "' + slug + '". ¿Quieres sobrescribirla?')) { say('Cancelado: no se guardó nada.', false); return; }
       const r = await S.rpc('guardar_demo', { p_slug: slug, p_config: cfg, p_pin: pin });
       if (!r || r.ok !== true) {
         const E = { pin: 'PIN incorrecto.', bloqueado: 'Demasiados intentos fallidos. Prueba de nuevo en ' + (r && r.minutos || 15) + ' min.', slug: 'Ese slug no es válido o está reservado.', config: 'La configuración no es válida.', sin_pin: 'Todavía no definiste tu PIN en Supabase (último paso de la guía).' };
         return say((r && E[r.error]) || 'Respuesta inesperada de Supabase.', false);
       }
       try { localStorage.setItem(S.pinKey, pin); } catch (err) {}
+      EDIT_SLUG = r.slug || slug;
+      if (window.DMX) window.DMX.remember(EDIT_SLUG);
       const link = shortLink(r.slug || slug);
       let copied = true;
       try { await navigator.clipboard.writeText(link); } catch (err) { copied = false; }
@@ -1628,6 +1672,143 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
   measure(); apply();
 })();
 </script>
+<!-- ════════════ GESTOR DE DEMOS GUARDADAS (solo panel de administración) ════════════ -->
+<div id="dmModal" role="dialog" aria-modal="true" aria-label="Demos personalizadas"><div id="dmBox">
+  <div class="flex items-center justify-between px-5 h-16 border-b border-stone-200 flex-none">
+    <div><p class="font-extrabold text-base leading-tight">Demos personalizadas</p><p class="text-xs text-stone-500">Clientes guardados en Supabase</p></div>
+    <button type="button" id="dmX" class="p-2 rounded-full hover:bg-stone-100 text-xl leading-none" aria-label="Cerrar">&#10005;</button>
+  </div>
+  <div class="flex-none px-5 py-3 border-b border-stone-200 flex flex-wrap gap-2 items-center bg-white">
+    <input id="dmQ" type="search" placeholder="Buscar por marca o slug…" class="cs-in !mt-0 flex-1 min-w-[12rem]" autocomplete="off">
+    <input id="dmPin" type="password" placeholder="PIN" autocomplete="current-password" class="cs-in !mt-0 w-24">
+    <button type="button" id="dmLoad" class="rounded-full bg-black text-white px-4 py-2 font-bold text-sm">Actualizar</button>
+  </div>
+  <div id="dmBody" class="flex-1 overflow-y-auto px-5 py-4 bg-white"></div>
+</div></div>
+<script>
+/* Gestor de demos: lee la lista con la RPC listar_demos y borra con borrar_demo.
+   Si esas funciones todavía no existen en Supabase, lo dice y muestra los slugs guardados en este navegador. */
+window.DMX = (() => {
+  const $ = s => document.querySelector(s);
+  const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const LKEY = 'demo_slugs';
+  const local = () => { try { return JSON.parse(localStorage.getItem(LKEY) || '[]'); } catch (e) { return []; } };
+  const remember = s => { try { const l = local().filter(x => x !== s); l.unshift(s); localStorage.setItem(LKEY, JSON.stringify(l.slice(0, 60))); } catch (e) {} };
+  const forget = s => { try { localStorage.setItem(LKEY, JSON.stringify(local().filter(x => x !== s))); } catch (e) {} };
+  const fecha = v => { if (!v) return ''; const d = new Date(v); return isNaN(d) ? '' : d.toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' }) + ' · ' + d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }); };
+  let rows = [], O = {}, pinMissing = false;
+
+  const row = d => {
+    const link = O.shortLink(d.slug);
+    const ini = (d.marca || d.slug || '?').trim().charAt(0).toUpperCase();
+    return `<div class="border border-stone-200 rounded-xl p-3 flex flex-wrap items-center gap-3" data-slug="${E(d.slug)}">
+      ${d.logo ? `<img src="${E(d.logo)}" alt="" data-ini="${E(ini)}" class="w-11 h-11 rounded-lg object-contain bg-stone-50 border border-stone-200 flex-none">`
+        : `<span class="w-11 h-11 rounded-lg bg-stone-900 text-white grid place-items-center font-extrabold flex-none">${E(ini)}</span>`}
+      <div class="min-w-0 flex-1">
+        <p class="font-bold text-sm truncate">${E(d.marca || '(sin nombre)')}</p>
+        <p class="text-xs text-stone-500 truncate"><a href="${E(link)}" target="_blank" rel="noopener" class="underline">${E(link)}</a></p>
+        <p class="text-[11px] text-stone-400 mt-0.5">${d.actualizado ? 'Actualizada ' + E(fecha(d.actualizado)) : (d.creado ? 'Creada ' + E(fecha(d.creado)) : '')}${d.productos ? ' · ' + d.productos + ' productos' : ''}${d.visitas != null ? ' · ' + d.visitas + ' visitas' : ''}</p>
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        <a href="${E(link)}" target="_blank" rel="noopener" class="rounded-full border border-stone-300 px-3 py-1.5 text-xs font-bold hover:bg-stone-50">Abrir</a>
+        <button type="button" data-copy class="rounded-full border border-stone-300 px-3 py-1.5 text-xs font-bold hover:bg-stone-50">Copiar link</button>
+        <button type="button" data-edit class="rounded-full bg-black text-white px-3 py-1.5 text-xs font-bold">Editar</button>
+        <button type="button" data-del class="rounded-full border border-red-300 text-red-600 px-3 py-1.5 text-xs font-bold hover:bg-red-50">Eliminar</button>
+      </div></div>`;
+  };
+
+  const msg = (t, cls) => { $('#dmBody').innerHTML = `<p class="text-sm py-8 text-center ${cls || 'text-stone-500'}">${t}</p>`; };
+
+  function paint() {
+    const f = ($('#dmQ').value || '').trim().toLowerCase();
+    const list = f ? rows.filter(d => ((d.marca || '') + ' ' + d.slug).toLowerCase().includes(f)) : rows;
+    if (!rows.length) return msg('Todavía no hay demos guardadas.');
+    if (!list.length) return msg('Ningún cliente coincide con «' + E(f) + '».');
+    $('#dmBody').innerHTML = '<div class="space-y-2">' + list.map(row).join('') + '</div>';
+    // Logo que no carga: se sustituye por la inicial de la marca
+    $('#dmBody').querySelectorAll('img[data-ini]').forEach(im => im.addEventListener('error', () => {
+      const s = document.createElement('span');
+      s.className = 'w-11 h-11 rounded-lg bg-stone-900 text-white grid place-items-center font-extrabold flex-none';
+      s.textContent = im.dataset.ini; im.replaceWith(s);
+    }));
+    $('#dmBody').querySelectorAll('[data-slug]').forEach(el => {
+      const slug = el.dataset.slug, d = rows.find(x => x.slug === slug);
+      el.querySelector('[data-copy]').addEventListener('click', e => {
+        const b = e.currentTarget, url = O.shortLink(slug), t = b.textContent;
+        (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => {
+          b.textContent = '✓ Copiado'; b.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+          setTimeout(() => { b.textContent = t; b.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-600'); }, 1600);
+        }).catch(() => prompt('Copia este enlace:', url));
+      });
+      el.querySelector('[data-edit]').addEventListener('click', async e => {
+        const b = e.currentTarget, t = b.textContent; b.disabled = true; b.textContent = 'Cargando…';
+        try {
+          const cfg = await window.__SB.rpc('get_demo', { p_slug: slug });
+          if (!cfg || typeof cfg !== 'object') throw new Error('sin datos');
+          close(); O.onEdit(slug, cfg);
+        } catch (err) { alert('No se pudo cargar la configuración de «' + slug + '».'); b.disabled = false; b.textContent = t; }
+      });
+      el.querySelector('[data-del]').addEventListener('click', async e => {
+        const b = e.currentTarget;
+        if (!confirm('¿Eliminar la demo «' + (d && d.marca || slug) + '» (' + slug + ')?\n\nEl enlace dejará de funcionar. Esta acción no se puede deshacer.')) return;
+        const pin = ($('#dmPin').value || '').trim();
+        if (!pin) { alert('Escribe tu PIN de administrador arriba.'); $('#dmPin').focus(); return; }
+        b.disabled = true; b.textContent = 'Eliminando…';
+        try {
+          const r = await window.__SB.rpc('borrar_demo', { p_slug: slug, p_pin: pin });
+          if (!r || r.ok !== true) { alert(r && r.error === 'pin' ? 'PIN incorrecto.' : 'No se pudo eliminar (' + (r && r.error || 'respuesta inesperada') + ').'); b.disabled = false; b.textContent = 'Eliminar'; return; }
+          forget(slug); rows = rows.filter(x => x.slug !== slug); paint();
+        } catch (err) {
+          alert('Falta la función borrar_demo en Supabase. Ejecuta el script SQL del gestor de demos.');
+          b.disabled = false; b.textContent = 'Eliminar';
+        }
+      });
+    });
+  }
+
+  async function load() {
+    const pin = ($('#dmPin').value || '').trim();
+    if (!pin) { pinMissing = true; return msg('Escribe tu PIN arriba y pulsa <b>Actualizar</b> para ver tus clientes.'); }
+    O.setPin(pin);
+    msg('Cargando…');
+    try {
+      const r = await window.__SB.rpc('listar_demos', { p_pin: pin });
+      if (r && r.error) return msg(r.error === 'pin' ? 'PIN incorrecto.' : 'Supabase respondió: ' + E(r.error), 'text-red-600');
+      rows = Array.isArray(r) ? r : (r && Array.isArray(r.demos) ? r.demos : []);
+      rows.forEach(d => remember(d.slug));
+      paint();
+    } catch (err) {
+      const l = local();
+      $('#dmBody').innerHTML = `<div class="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm">
+        <p class="font-bold">Falta la función <code>listar_demos</code> en Supabase.</p>
+        <p class="mt-1 text-stone-600">Ejecuta el script SQL del gestor de demos en el SQL Editor y vuelve a pulsar Actualizar.</p></div>`
+        + (l.length ? '<p class="text-xs text-stone-500 mt-4 mb-2">Mientras tanto, demos guardadas desde este navegador:</p><div class="space-y-2">' + l.map(s => row({ slug: s, marca: s })).join('') + '</div>' : '');
+      rows = l.map(s => ({ slug: s, marca: s }));
+      if (l.length) paint();
+    }
+  }
+
+  function close() { $('#dmModal').classList.remove('on'); document.body.style.overflow = ''; }
+  function open(opts) {
+    O = opts; rows = [];
+    $('#dmModal').classList.add('on'); document.body.style.overflow = 'hidden';
+    $('#dmPin').value = O.getPin() || '';
+    $('#dmQ').value = '';
+    if ($('#dmPin').value) load(); else msg('Escribe tu PIN arriba y pulsa <b>Actualizar</b> para ver tus clientes.');
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    $('#dmX').addEventListener('click', close);
+    $('#dmModal').addEventListener('click', e => { if (e.target.id === 'dmModal') close(); });
+    $('#dmLoad').addEventListener('click', load);
+    $('#dmQ').addEventListener('input', () => { if (rows.length) paint(); });
+    $('#dmPin').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); load(); } });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#dmModal').classList.contains('on')) close(); });
+  });
+  return { open, remember };
+})();
+</script>
+
 <!-- ════════════ MINI-CMS "APARTADOS PUNTUALES" (solo visible desde el panel de personalización) ════════════ -->
 <div id="csModal" role="dialog" aria-modal="true" aria-label="Apartados puntuales"><div id="csBox">
   <div class="flex items-center justify-between px-5 h-16 border-b border-stone-200 flex-none">
@@ -1761,8 +1942,18 @@ window.CSX = (() => {
     if (w.replace(/[^A-ZÁÉÍÓÚÜÑ]/g, '').length <= 3) return w;
     return low.charAt(0).toUpperCase() + low.slice(1);
   };
-  const clean = s => String(s || '').replace(/\b(?:REF|ART|COD|SKU|TPV)[\s.:#-]*[A-Z0-9-]{2,}\b/gi, ' ')
-    .replace(/\b[A-Z]{0,3}\d{4,}[A-Z0-9-]*\b/g, ' ').replace(/[_|]+/g, ' ').replace(/\s{2,}/g, ' ').replace(/^[\s.\-·/]+|[\s.\-·/]+$/g, '')
+  // Nombres duplicados por volcados de TPV/scraping: "Camisa azul Camisa azul" → "Camisa azul"
+  const dedup = s => {
+    const t = s.replace(/\s{2,}/g, ' ').trim();
+    for (let i = Math.max(6, Math.floor(t.length * 0.3)); i <= Math.floor(t.length / 2) + 1; i++) {
+      const a = t.slice(0, i).trim(), b = t.slice(i).trim();
+      if (a.length > 5 && a.toLowerCase() === b.toLowerCase()) return a;
+    }
+    return t;
+  };
+  const clean = s => dedup(String(s || '').replace(/^\s*(?:search|buscar)\s+/i, '')
+    .replace(/\b(?:REF|ART|COD|SKU|TPV)[\s.:#-]*[A-Z0-9-]{2,}\b/gi, ' ')
+    .replace(/\b[A-Z]{0,3}\d{4,}[A-Z0-9-]*\b/g, ' ').replace(/[_|]+/g, ' ').replace(/\s{2,}/g, ' ').replace(/^[\s.\-·/]+|[\s.\-·/]+$/g, ''))
     .split(' ').map(nice).join(' ').trim();
 
   function close() { $('#csModal').classList.remove('on'); document.body.style.overflow = ''; }
@@ -1840,8 +2031,18 @@ window.CSX = (() => {
     return low.charAt(0).toUpperCase() + low.slice(1);
   };
   // Quita códigos crudos de TPV ("REF-00123", "ART.4421") y suaviza los nombres escritos a gritos en mayúsculas.
-  const clean = s => String(s || '').replace(/\b(?:REF|ART|COD|SKU|TPV)[\s.:#-]*[A-Z0-9-]{2,}\b/gi, ' ')
-    .replace(/\b[A-Z]{0,3}\d{4,}[A-Z0-9-]*\b/g, ' ').replace(/[_|]+/g, ' ').replace(/\s{2,}/g, ' ').replace(/^[\s.\-·/]+|[\s.\-·/]+$/g, '')
+  // Nombres duplicados por volcados de TPV/scraping: "Camisa azul Camisa azul" → "Camisa azul"
+  const dedup = s => {
+    const t = s.replace(/\s{2,}/g, ' ').trim();
+    for (let i = Math.max(6, Math.floor(t.length * 0.3)); i <= Math.floor(t.length / 2) + 1; i++) {
+      const a = t.slice(0, i).trim(), b = t.slice(i).trim();
+      if (a.length > 5 && a.toLowerCase() === b.toLowerCase()) return a;
+    }
+    return t;
+  };
+  const clean = s => dedup(String(s || '').replace(/^\s*(?:search|buscar)\s+/i, '')
+    .replace(/\b(?:REF|ART|COD|SKU|TPV)[\s.:#-]*[A-Z0-9-]{2,}\b/gi, ' ')
+    .replace(/\b[A-Z]{0,3}\d{4,}[A-Z0-9-]*\b/g, ' ').replace(/[_|]+/g, ' ').replace(/\s{2,}/g, ' ').replace(/^[\s.\-·/]+|[\s.\-·/]+$/g, ''))
     .split(' ').map(nice).join(' ').trim();
 
   const P = CS.products.map((p, i) => ({
@@ -1866,28 +2067,34 @@ window.CSX = (() => {
   const wa = txt => waNum ? 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(txt) : '';
   const telH = String(C.phone || '').replace(/[^\d+]/g, '');
   const IG = /^https?:\/\//i.test(C.instagram || '') ? C.instagram : (C.instagram ? 'https://instagram.com/' + String(C.instagram).replace(/^@/, '') : '');
+  // Handle real a partir de la dirección (https://instagram.com/bijoux.es → @bijoux.es)
+  let IGh = '';
+  if (IG) { try { IGh = '@' + (new URL(IG).pathname.replace(/^\/+|\/+$/g, '').split('/')[0] || ''); } catch (e) { IGh = ''; } if (IGh === '@') IGh = ''; }
+  if (!IGh && C.instagram) IGh = '@' + String(C.instagram).replace(/^@/, '');
 
   // ---------- SEO: un solo <h1> en el documento ----------
   $$('#v-panel h1, #v-flujo h1').forEach(h => { const n = document.createElement('h2'); n.className = h.className; n.innerHTML = h.innerHTML; h.replaceWith(n); });
 
   // ---------- Vista pública: TIENDA ----------
-  const card = p => `<article class="bq-card flex flex-col bq-fade">
-      <button type="button" data-open="${p.id}" class="block text-left" aria-label="Ver ${E(p.name)}">
+  const card = p => `<article class="bq-card bq-fade">
+      <button type="button" data-open="${p.id}" class="bq-ph" aria-label="Ver ${E(p.name)}">
         <img class="bq-im bq-img" src="${E(p.img)}" alt="${E(p.name)} · ${E(p.cat)} de ${E(B.name)}" loading="lazy" decoding="async">
       </button>
-      <div class="p-3.5 flex flex-col flex-1">
+      <div class="p-3.5 flex flex-col flex-1 min-w-0">
         <p class="bq-eyebrow" style="color:#8b857b">${E(p.cat)}</p>
-        <h3 class="bq-serif text-lg leading-tight mt-1"><button type="button" data-open="${p.id}" class="text-left hover:underline">${E(p.name)}</button></h3>
-        <p class="mt-1 font-semibold text-sm">${eur(p.price)}</p>
-        ${p.sizes.length ? `<p class="mt-1 text-xs" style="color:#8b857b">Tallas ${E(p.sizes.join(' · '))}</p>` : ''}
-        <button type="button" data-open="${p.id}" class="bq-btn mt-3 !py-2.5 !text-sm">Ver producto</button>
+        <h3 class="bq-serif text-lg leading-tight mt-1 bq-ttl" title="${E(p.name)}">${E(p.name)}</h3>
+        <div class="bq-meta pt-2">
+          <p class="font-semibold text-sm">${eur(p.price)}</p>
+          ${p.sizes.length ? `<p class="mt-1 text-xs" style="color:#8b857b">Tallas ${E(p.sizes.join(' · '))}</p>` : ''}
+          <button type="button" data-open="${p.id}" class="bq-btn bq-cta mt-3">Ver producto</button>
+        </div>
       </div></article>`;
 
   $('#v-tienda').innerHTML = `
   <section class="relative">
     <div class="relative w-full overflow-hidden" style="background:var(--sand)">
-      <img class="bq-im w-full object-cover" style="height:clamp(22rem,62vh,34rem)" src="${E(img(H.img))}" alt="Campaña ${E(H.title)} de ${E(B.name)}" fetchpriority="high" decoding="async">
-      <div class="absolute inset-0" style="background:linear-gradient(180deg,rgba(0,0,0,.08) 0%,rgba(0,0,0,.42) 100%)"></div>
+      <img class="bq-im bq-hero w-full object-cover" style="height:clamp(22rem,62vh,34rem)" src="${E(img(H.img))}" alt="Campaña ${E(H.title)} de ${E(B.name)}" fetchpriority="high" decoding="async">
+      <div class="absolute inset-0" style="background:linear-gradient(to top right,rgba(0,0,0,.78) 0%,rgba(0,0,0,.55) 30%,rgba(0,0,0,.2) 62%,rgba(0,0,0,.05) 100%)"></div>
       <div class="absolute inset-x-0 bottom-0 p-6 md:p-12 max-w-6xl mx-auto text-white">
         <p class="bq-eyebrow opacity-90">${E(B.tagline || B.name)}</p>
         <h1 class="bq-serif text-5xl md:text-7xl leading-[1.02] mt-2">${E(H.title)}</h1>
@@ -1926,7 +2133,7 @@ window.CSX = (() => {
         <div><dt class="bq-eyebrow" style="color:#8b857b">Envío</dt><dd class="font-semibold mt-1">24/48 h a toda España</dd></div>
         <div><dt class="bq-eyebrow" style="color:#8b857b">Devoluciones</dt><dd class="font-semibold mt-1">En tienda física u online</dd></div>
         <div><dt class="bq-eyebrow" style="color:#8b857b">Pago</dt><dd class="font-semibold mt-1">Bizum, tarjeta y PayPal</dd></div>
-        <div><dt class="bq-eyebrow" style="color:#8b857b">Atención</dt><dd class="font-semibold mt-1">Personas reales, no robots</dd></div>
+        <div><dt class="bq-eyebrow" style="color:#8b857b">Atención</dt><dd class="font-semibold mt-1">Asesoramiento de tallas por WhatsApp</dd></div>
       </dl>
     </div>
   </section>
@@ -1937,13 +2144,19 @@ window.CSX = (() => {
       ${C.address ? `<li class="bq-card p-4"><span class="bq-eyebrow" style="color:#8b857b">Dirección</span><p class="font-semibold mt-1">${E(C.address)}</p></li>` : ''}
       ${telH ? `<li class="bq-card p-4"><span class="bq-eyebrow" style="color:#8b857b">Teléfono</span><p class="font-semibold mt-1"><a href="tel:${E(telH)}" class="underline">${E(C.phone)}</a></p></li>` : ''}
       ${C.email ? `<li class="bq-card p-4"><span class="bq-eyebrow" style="color:#8b857b">Correo</span><p class="font-semibold mt-1"><a href="mailto:${E(C.email)}" class="underline">${E(C.email)}</a></p></li>` : ''}
-      ${IG ? `<li class="bq-card p-4"><span class="bq-eyebrow" style="color:#8b857b">Instagram</span><p class="font-semibold mt-1"><a href="${E(IG)}" target="_blank" rel="noopener" class="underline">Síguenos</a></p></li>` : ''}
+      ${IG ? `<li class="bq-card p-4"><span class="bq-eyebrow" style="color:#8b857b">Instagram</span><p class="font-semibold mt-1"><a href="${E(IG)}" target="_blank" rel="noopener" class="underline">${E(IGh || 'Síguenos')}</a></p></li>` : ''}
     </ul>
   </section>`;
 
   // Pie: los enlaces del pie apuntan a las secciones que existen en esta tienda
   const fx = document.querySelector('footer ul');
-  if (fx) fx.innerHTML = '<li><a href="#productos" class="hover:underline">Colección</a></li><li><a href="#contacto" class="hover:underline">Contacto</a></li>' + (IG ? `<li><a href="${E(IG)}" target="_blank" rel="noopener" class="hover:underline">Instagram</a></li>` : '');
+  if (fx) fx.innerHTML = '<li><a href="#productos" class="hover:underline">Colección</a></li><li><a href="#contacto" class="hover:underline">Contacto</a></li>' + (IG ? `<li><a href="${E(IG)}" target="_blank" rel="noopener" class="hover:underline">${E(IGh || 'Instagram')}</a></li>` : '');
+  // Pie: el texto de marca, no el de la plantilla de demostración
+  const ftag = document.querySelector('footer p.muted');
+  if (ftag) ftag.textContent = B.tagline || ('Moda y complementos en ' + B.name + '. Compra online y recoge o cambia en tienda física.');
+  // Selector de idioma: solo tiene sentido si la demo arranca en inglés
+  const lb = $('#langBtn');
+  if (lb && (SB.q ? SB.q.get('lang') : '') !== 'en' && (typeof DEFAULTS === 'undefined' || DEFAULTS.lang !== 'en')) lb.remove();
 
   // ---------- Filtro por categoría ----------
   $$('[data-cat]').forEach(b => b.addEventListener('click', () => {
@@ -1988,7 +2201,7 @@ window.CSX = (() => {
   function sheet(p) {
     ttl.textContent = 'Ficha de producto';
     body.innerHTML = `
-      <img class="bq-im w-full rounded-xl object-cover" style="aspect-ratio:4/5" src="${E(p.img)}" alt="${E(p.name)} · ${E(p.cat)}" decoding="async">
+      <img class="bq-im bq-pic" src="${E(p.img)}" alt="${E(p.name)} · ${E(p.cat)}" decoding="async">
       <p class="bq-eyebrow mt-4" style="color:#8b857b">${E(p.cat)}</p>
       <h2 class="bq-serif text-3xl leading-tight mt-1">${E(p.name)}</h2>
       <p class="text-xl font-semibold mt-2">${eur(p.price)}</p>
@@ -2027,7 +2240,7 @@ window.CSX = (() => {
       openPanel(); return;
     }
     body.innerHTML = cart.map((i, k) => `<div class="flex gap-3 py-3 border-b" style="border-color:var(--line2)">
-        <img class="bq-im w-16 h-20 rounded-lg object-cover flex-none" src="${E(i.img)}" alt="${E(i.name)}" decoding="async">
+        <img class="bq-im w-16 h-20 rounded-lg object-contain bg-white border flex-none" style="border-color:var(--line2)" src="${E(i.img)}" alt="${E(i.name)}" decoding="async">
         <div class="flex-1 min-w-0">
           <p class="font-semibold text-sm leading-snug">${E(i.name)}</p>
           ${i.size ? `<p class="text-xs mt-0.5" style="color:#8b857b">Talla ${E(i.size)}</p>` : ''}
