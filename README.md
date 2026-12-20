@@ -126,3 +126,13 @@ Pay. Al confirmar muestra una página de pedido con referencia del tipo `#BM-202
 dirección o tienda elegida y el total, y vacía el carrito.
 
 Todos los cambios de vista hacen `scrollTo(0, 0)` y cierran el carrito lateral, el menú y el buscador.
+
+## Mapa en la página de Contacto
+
+Debajo del bloque «Nuestras tiendas» se muestra un mapa de Google Maps embebido (`iframe` responsive, 300 px
+de alto, esquinas de 16 px y `loading="lazy"`) y un enlace «Cómo llegar en Google Maps ↗» que abre la
+ubicación en una pestaña nueva.
+
+La dirección no está escrita a mano: se arma con los datos guardados de la primera tienda física del cliente
+(nombre + dirección) y, si no hay tiendas, con la dirección del apartado de contacto. Si el cliente no tiene
+ninguna dirección, el mapa no se dibuja. No requiere clave de API de Google.
