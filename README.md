@@ -67,3 +67,20 @@ de publicarlos en una tienda real.
 
 Todo ello (slides, tiendas, reseñas y datos legales) se edita desde «Apartados puntuales» y se guarda en la
 misma clave `custom_store`: **no hace falta ningún cambio de esquema en Supabase**.
+
+## Ficha de producto (página completa)
+
+Al pulsar cualquier tarjeta —desde Inicio, Tienda o los resultados del buscador— se abre la página del
+producto en `#producto-N`, con scroll arriba automático, migas de pan (Inicio / Tienda / Categoría /
+Producto) y botón «Volver a la tienda». La categoría de las migas lleva a la Tienda ya filtrada, y el botón
+Atrás del navegador funciona porque cada ficha es una entrada de historial.
+
+Dos columnas en escritorio y una en móvil: a la izquierda la galería (miniaturas si el producto tiene varias
+fotos, con zoom sutil al pasar el cursor); a la derecha categoría, título limpio, precio con «IVA incluido»,
+aviso de stock sincronizado con TPV, selector de tallas con guía de equivalencias XS–XXL, selector de
+cantidad, «Añadir al carrito» (abre el carrito lateral) y «Consultar talla por WhatsApp» con el nombre del
+producto y la talla elegida en el mensaje. Debajo, tres acordeones de confianza y un bloque «También te
+puede interesar» con otros cuatro productos del catálogo.
+
+Las fotos adicionales se añaden en «Apartados puntuales» → Catálogo → *Más fotos para la ficha*, una URL
+por línea. Un producto con una sola foto sigue funcionando igual.

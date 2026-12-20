@@ -328,6 +328,32 @@ body.bq .hbar{gap:.6rem}
 .bq-sel{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:.5rem 2rem .5rem .9rem;font-size:.82rem;font-weight:600;color:var(--ink);appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 1rem) 54%,calc(100% - .72rem) 54%;background-size:.28rem .28rem,.28rem .28rem;background-repeat:no-repeat}
 .bq-stars{color:#C9A227;letter-spacing:.08em}
 .bq-paychip{display:inline-block;border:1px solid var(--line2);border-radius:.4rem;padding:.25rem .55rem;font-size:.68rem;font-weight:800;letter-spacing:.04em;color:#55514a;background:#fff}
+/* ── Ficha de producto a página completa ── */
+.bq-crumbs{font-size:.78rem;color:#8b857b;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;min-width:0}
+.bq-crumbs a,.bq-crumbs button{color:#8b857b}
+.bq-crumbs a:hover,.bq-crumbs button:hover{color:var(--ink);text-decoration:underline}
+.bq-crumbs .bq-cur{color:var(--ink);font-weight:600;max-width:16rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bq-gal{display:block;width:100%;background:#fff;border:1px solid var(--line2);border-radius:1rem;overflow:hidden}
+.bq-gal img{width:100%;aspect-ratio:4/5;object-fit:contain;padding:1rem;display:block;transition:transform .5s ease}
+@media(hover:hover){.bq-gal:hover img{transform:scale(1.06)}}
+.bq-thumb{width:4.25rem;height:5.25rem;object-fit:contain;background:#fff;border:1px solid var(--line2);border-radius:.6rem;padding:.25rem;flex:none;cursor:pointer}
+.bq-thumb[aria-current="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.bq-qty{display:inline-flex;align-items:center;border:1px solid var(--line2);border-radius:999px;overflow:hidden;flex:none}
+.bq-qty button{width:2.6rem;height:2.9rem;font-size:1.05rem;font-weight:700}
+.bq-qty button:hover{background:var(--sand)}
+.bq-qty span{min-width:2.25rem;text-align:center;font-weight:700;font-size:.95rem}
+.bq-acc{border-top:1px solid var(--line2)}
+.bq-acc summary{display:flex;justify-content:space-between;align-items:center;padding:.95rem 0;font-weight:700;font-size:.9rem;cursor:pointer;list-style:none}
+.bq-acc summary::-webkit-details-marker{display:none}
+.bq-acc summary::after{content:'+';font-size:1.2rem;font-weight:400;color:#8b857b;line-height:1}
+.bq-acc[open] summary::after{content:'\2212'}
+.bq-acc .bq-accb{font-size:.85rem;line-height:1.65;color:#55514a;padding-bottom:.95rem}
+#szModal{position:fixed;inset:0;z-index:98;display:none;background:rgba(24,24,27,.5)}
+#szModal.on{display:grid;place-items:center;padding:1rem}
+#szBox{background:#fff;color:var(--ink);border-radius:1rem;max-width:32rem;width:100%;max-height:86vh;overflow-y:auto}
+.bq-tbl{width:100%;border-collapse:collapse;font-size:.8rem}
+.bq-tbl th,.bq-tbl td{border:1px solid var(--line2);padding:.45rem .5rem;text-align:center}
+.bq-tbl th{background:var(--sand);font-weight:700}
 #lgModal{position:fixed;inset:0;z-index:97;display:none;background:rgba(24,24,27,.5);padding:0}
 #lgModal.on{display:block}
 #lgBox{position:absolute;inset:0;background:#fff;color:var(--ink);display:flex;flex-direction:column}
@@ -1893,8 +1919,9 @@ window.CSX = (() => {
           { k: 'cat', l: 'Categoría', t: 'select', o: CATS },
           { k: 'price', l: 'Precio (€)', p: '49,95' },
           { k: 'sizes', l: 'Tallas (separadas por comas)', p: 'XS, S, M, L, XL' },
-          { k: 'desc', l: 'Descripción breve', t: 'area', p: 'Tejido fluido, corte midi y cintura elástica.', full: 1 }],
-      blank: { img: '', name: '', cat: 'Mujer', price: '', sizes: 'XS, S, M, L, XL', desc: '' } },
+          { k: 'desc', l: 'Descripción breve', t: 'area', p: 'Tejido fluido, corte midi y cintura elástica.', full: 1 },
+          { k: 'imgs', l: 'Más fotos para la ficha (una URL por línea)', t: 'area', p: 'https://…', full: 1 }],
+      blank: { img: '', name: '', cat: 'Mujer', price: '', sizes: 'XS, S, M, L, XL', desc: '', imgs: '' } },
     stores: { one: 'Tienda', add: '+ Añadir tienda física', empty: 'Sin tiendas: se usará la dirección del apartado de contacto.',
       f: [{ k: 'name', l: 'Nombre de la tienda', p: 'Bijoux Vinaròs' },
           { k: 'phone', l: 'Teléfono', p: '+34 964 00 00 00' },
@@ -2161,7 +2188,8 @@ window.CSX = (() => {
   const P = CS.products.map((p, i) => ({
     id: i, img: img(p.img), name: clean(p.name) || 'Producto ' + (i + 1), cat: p.cat || 'Mujer',
     price: num(p.price), sizes: String(p.sizes || '').split(/[,/|]+/).map(s => s.trim()).filter(Boolean),
-    desc: String(p.desc || '').trim()
+    desc: String(p.desc || '').trim(),
+    gallery: [img(p.img)].concat(String(p.imgs || '').split(/[\n,;]+/).map(s => s.trim()).filter(u => /^https?:\/\//i.test(u))).filter((u, k, a) => a.indexOf(u) === k)
   })).filter(p => p.name);
   const CATS = [...new Set(P.map(p => p.cat))];
   const SIZES = [...new Set(P.flatMap(p => p.sizes))];
@@ -2418,22 +2446,42 @@ window.CSX = (() => {
 
   // ════════ ROUTER DE LA TIENDA (misma SPA, sin recargar) ════════
   const host = $('#v-tienda');
-  let view = '', slideTimer = null;
+  let view = '', curPid = null, slideTimer = null, pendingCat = '';
 
-  function render(v) {
-    if (v === view) return;
-    view = v;
+  function render(v, pid) {
+    if (v === view && !(v === 'producto' && pid !== curPid)) return;
+    const prod = v === 'producto' ? P.find(x => x.id === pid) : null;
+    if (v === 'producto' && !prod) { location.hash = '#tienda'; return; }   // enlace a un producto que ya no existe
+    view = v; curPid = prod ? prod.id : null;
     if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
-    host.innerHTML = v === 'tienda' ? viewTienda() : v === 'contacto' ? viewContacto() : viewInicio();
-    $$('.bq-nav a[data-v], #bqDrawer a[data-v]').forEach(a => a.setAttribute('aria-current', a.dataset.v === v ? 'page' : 'false'));
+    host.innerHTML = prod ? viewProducto(prod) : v === 'tienda' ? viewTienda() : v === 'contacto' ? viewContacto() : viewInicio();
+    const act = v === 'producto' ? 'tienda' : v;
+    $$('.bq-nav a[data-v], #bqDrawer a[data-v]').forEach(a => a.setAttribute('aria-current', a.dataset.v === act ? 'page' : 'false'));
     if (v === 'inicio') slider();
     if (v === 'tienda') filtros();
     if (v === 'contacto') contacto();
+    if (prod) producto(prod);
+    document.title = (prod ? prod.name : v === 'tienda' ? 'La colecci\u00f3n' : v === 'contacto' ? 'Contacto' : SL[0].title) + ' \u00b7 ' + B.name;
+    try { scrollTo(0, 0); } catch (e) {}
     reveal();
   }
-  const hashView = () => { const h = (location.hash || '').slice(1); return h === 'tienda' ? 'tienda' : h === 'contacto' ? 'contacto' : (h === 'panel' || h === 'flujo') ? view || 'inicio' : 'inicio'; };
-  addEventListener('hashchange', () => { render(hashView()); closeDrawer(); closeSearch(); });
-  render(hashView());
+  function hashRoute() {
+    const s = (location.hash || '').slice(1);
+    const m = /^producto-(\d+)$/.exec(s);
+    if (m) return ['producto', +m[1]];
+    if (s === 'tienda') return ['tienda', null];
+    if (s === 'contacto') return ['contacto', null];
+    if (s === 'panel' || s === 'flujo') return [view || 'inicio', curPid];   // las vistas de la demo no cambian la tienda
+    return ['inicio', null];
+  }
+  const go = () => { const r = hashRoute(); render(r[0], r[1]); };
+  addEventListener('hashchange', () => { go(); closeDrawer(); closeSearch(); closeTallas(); });
+  go();
+  // Migas de pan: la categoría lleva a la Tienda ya filtrada
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-catgo]');
+    if (b) { pendingCat = b.dataset.catgo; location.hash = '#tienda'; }
+  });
 
   // ════════ HERO SLIDER ════════
   function slider() {
@@ -2480,6 +2528,8 @@ window.CSX = (() => {
       reveal();
     }
     function clear() { if (fc) fc.value = ''; if (fs) fs.value = ''; if (fo) fo.value = ''; apply(); }
+    if (pendingCat && fc) fc.value = pendingCat;
+    pendingCat = '';
     [fc, fs, fo].forEach(el => el && el.addEventListener('change', apply));
     $('#fClear').addEventListener('click', clear);
     apply();
@@ -2572,36 +2622,13 @@ window.CSX = (() => {
     else if ($('#lgModal') && $('#lgModal').classList.contains('on')) closeLegal();
   });
 
-  function sheet(p) {
-    ttl.textContent = 'Ficha de producto';
-    body.innerHTML = `
-      <img class="bq-im bq-pic" src="${E(p.img)}" alt="${E(p.name)} · ${E(p.cat)}" decoding="async">
-      <p class="bq-eyebrow mt-4" style="color:#8b857b">${E(p.cat)}</p>
-      <h2 class="bq-serif text-3xl leading-tight mt-1">${E(p.name)}</h2>
-      <p class="text-xl font-semibold mt-2">${eur(p.price)}</p>
-      <p class="text-xs mt-1" style="color:#8b857b">IVA incluido · Envío en 24/48 h</p>
-      ${p.desc ? `<p class="mt-4 text-sm leading-relaxed" style="color:#55514a">${E(p.desc)}</p>` : ''}
-      ${p.sizes.length ? `<div class="mt-5"><h3 class="text-sm font-bold mb-2">Elige tu talla</h3><div class="flex flex-wrap gap-2" id="bqSizes">${p.sizes.map((s, i) => `<button type="button" class="bq-size" data-size="${E(s)}" aria-pressed="${i === 0}">${E(s)}</button>`).join('')}</div></div>` : ''}
-      ${TPV.on ? `<p class="bq-tpv mt-4">&#9679; ${E(TPV.text)}</p>` : ''}
-      ${waNum ? `<a href="${E(wa('Hola, ¿me podéis ayudar con la talla de «' + p.name + '»?'))}" target="_blank" rel="noopener" class="bq-btn2 mt-4 inline-block text-center">Consultar talla por WhatsApp</a>` : ''}
-      <ul class="mt-5 space-y-1.5 text-xs" style="color:#55514a"><li>Devolución sencilla en tienda física u online.</li><li>Recogida gratuita en nuestras tiendas.</li></ul>`;
-    let size = p.sizes[0] || '';
-    body.querySelectorAll('[data-size]').forEach(b => b.addEventListener('click', () => {
-      body.querySelectorAll('[data-size]').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
-      size = b.dataset.size;
-    }));
-    foot.innerHTML = `<button type="button" id="bqAdd" class="bq-btn">Añadir a la cesta · ${eur(p.price)}</button>`;
-    foot.querySelector('#bqAdd').addEventListener('click', () => {
-      const k = cart.find(i => i.id === p.id && i.size === size);
-      if (k) k.qty++; else cart.push({ id: p.id, name: p.name, img: p.img, price: p.price, size, qty: 1 });
-      badge(); cartView();
-    });
-    openPanel();
-    body.scrollTop = 0;
-  }
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-open]');
-    if (b) { const p = P.find(x => x.id === +b.dataset.open); if (p) { closeSearch(); sheet(p); } }
+    if (!b) return;
+    const p = P.find(x => x.id === +b.dataset.open);
+    if (!p) return;
+    closeSearch(); closeDrawer();
+    location.hash = '#producto-' + p.id;
   });
 
   function cartView() {
@@ -2704,6 +2731,135 @@ window.CSX = (() => {
     foot.querySelector('#bqEnd').addEventListener('click', () => { cart = []; badge(); closePanel(); });
     openPanel();
   }
+
+  // ════════ FICHA DE PRODUCTO A PÁGINA COMPLETA ════════
+  const TALLAS = [['XS', '34 – 36', '82 – 86', '62 – 66'], ['S', '36 – 38', '86 – 90', '66 – 70'], ['M', '38 – 40', '90 – 96', '70 – 76'],
+                  ['L', '42 – 44', '96 – 102', '76 – 82'], ['XL', '46 – 48', '102 – 110', '82 – 90'], ['XXL', '50 – 52', '110 – 118', '90 – 98']];
+
+  function viewProducto(p) {
+    const rest = P.filter(x => x.id !== p.id);
+    const rel = [...rest.filter(x => x.cat === p.cat), ...rest.filter(x => x.cat !== p.cat)].slice(0, 4);
+    return `
+      <div class="max-w-6xl mx-auto px-4 pt-5 flex flex-wrap items-center justify-between gap-3">
+        <nav class="bq-crumbs" aria-label="Ruta de navegación">
+          <a href="#inicio">Inicio</a><span aria-hidden="true">/</span>
+          <a href="#tienda">Tienda</a><span aria-hidden="true">/</span>
+          <button type="button" data-catgo="${E(p.cat)}">${E(p.cat)}</button><span aria-hidden="true">/</span>
+          <span class="bq-cur" aria-current="page">${E(p.name)}</span>
+        </nav>
+        <a href="#tienda" class="bq-chip">&#8592; Volver a la tienda</a>
+      </div>
+
+      <section class="max-w-6xl mx-auto px-4 pt-6 pb-14 grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+        <div class="bq-fade">
+          <div class="bq-gal"><img id="bqGalMain" class="bq-im" src="${E(p.gallery[0])}" alt="${E(p.name)} · ${E(p.cat)} de ${E(B.name)}" fetchpriority="high" decoding="async"></div>
+          ${p.gallery.length > 1 ? `<div class="flex gap-2 mt-3 overflow-x-auto pb-1" role="group" aria-label="Más fotos">
+            ${p.gallery.map((u, i) => `<img class="bq-im bq-thumb" data-th="${i}" src="${E(u)}" alt="${E(p.name)} · foto ${i + 1}" role="button" tabindex="0" aria-current="${i === 0}" loading="lazy" decoding="async">`).join('')}
+          </div>` : ''}
+        </div>
+
+        <div class="bq-fade">
+          <p class="bq-eyebrow" style="color:#8b857b">${E(p.cat)}</p>
+          <h1 class="bq-serif text-4xl md:text-5xl leading-[1.08] mt-1.5">${E(p.name)}</h1>
+          <p class="text-2xl font-semibold mt-4">${eur(p.price)} <span class="text-xs font-normal ml-1" style="color:#8b857b">IVA incluido</span></p>
+          ${TPV.on ? `<p class="bq-tpv mt-3">&#9679; Stock sincronizado en tiempo real con tienda física</p>` : ''}
+
+          ${p.sizes.length ? `<div class="mt-6">
+            <div class="flex items-baseline justify-between gap-3 mb-2">
+              <h2 class="text-sm font-bold">Elige tu talla</h2>
+              <button type="button" id="bqSzBtn" class="text-xs underline" style="color:#8b857b">Guía de tallas</button>
+            </div>
+            <div class="flex flex-wrap gap-2" id="bqSizes">${p.sizes.map((s, i) => `<button type="button" class="bq-size" data-size="${E(s)}" aria-pressed="${i === 0}">${E(s)}</button>`).join('')}</div>
+          </div>` : ''}
+
+          <div class="mt-6 flex items-center gap-3">
+            <div class="bq-qty" role="group" aria-label="Cantidad">
+              <button type="button" data-qd="-1" aria-label="Quitar una unidad">&#8722;</button>
+              <span id="bqQty" aria-live="polite">1</span>
+              <button type="button" data-qd="1" aria-label="Añadir una unidad">+</button>
+            </div>
+            <button type="button" id="bqPAdd" class="bq-btn !w-auto flex-1">Añadir al carrito</button>
+          </div>
+          ${waNum ? `<a id="bqPWa" href="#" target="_blank" rel="noopener" class="bq-btn2 mt-2.5 inline-block text-center">Consultar talla por WhatsApp</a>` : ''}
+
+          ${p.desc ? `<p class="mt-6 text-sm leading-relaxed" style="color:#55514a">${E(p.desc)}</p>` : ''}
+
+          <div class="mt-7">
+            <details class="bq-acc" open><summary>Envío en 24/48 h</summary>
+              <div class="bq-accb"><p>Preparamos el pedido el mismo día laborable si lo confirmas antes del cierre. La entrega en península tarda entre 24 y 48 horas, con seguimiento por WhatsApp hasta tu puerta. El envío es gratuito a partir de 30 €; en Baleares, Canarias, Ceuta y Melilla el plazo puede ampliarse.</p></div></details>
+            <details class="bq-acc"><summary>Cambios y devoluciones en tienda física u online</summary>
+              <div class="bq-accb"><p>Dispones de 14 días naturales para desistir de la compra y de 30 días para cambios. Puedes hacerlo en cualquiera de nuestras tiendas${ST.length > 1 ? ' (' + E(ST.map(s => s.name).join(', ')) + ')' : ''} presentando el justificante del pedido, o por mensajería desde casa. El reembolso se devuelve por el mismo medio de pago.</p></div></details>
+            <details class="bq-acc"><summary>Pago 100% seguro (Bizum, tarjeta, PayPal)</summary>
+              <div class="bq-accb"><p>Aceptamos Bizum, tarjeta Visa y Mastercard, Apple Pay, Google Pay y PayPal. El cobro se realiza sobre conexión cifrada y con la verificación de tu banco: los datos de la tarjeta los trata la pasarela, nunca se guardan en la tienda. No pedimos DNI para comprar como invitado.</p></div></details>
+          </div>
+        </div>
+      </section>
+
+      ${rel.length ? `<section class="max-w-6xl mx-auto px-4 pb-16">
+        <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+          <h2 class="bq-serif text-3xl md:text-4xl">También te puede interesar</h2>
+          <a href="#tienda" class="text-sm font-semibold underline">Ver toda la colección</a>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">${rel.map(card).join('')}</div>
+      </section>` : ''}`;
+  }
+
+  // Conexiones de la ficha: galería, talla, cantidad y botones
+  function producto(p) {
+    let size = p.sizes[0] || '', qty = 1;
+    const main = $('#bqGalMain'), waBtn = $('#bqPWa');
+    const paintWa = () => { if (waBtn) waBtn.href = wa('Hola, me interesa «' + p.name + '»' + (size ? ' en talla ' + size : '') + '. ¿Me podéis ayudar con la talla?'); };
+    paintWa();
+
+    $$('#bqSizes .bq-size').forEach(b => b.addEventListener('click', () => {
+      $$('#bqSizes .bq-size').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+      size = b.dataset.size; paintWa();
+    }));
+
+    const thumbs = [...$$('[data-th]')];
+    const pick = t => { main.src = t.src; thumbs.forEach(o => o.setAttribute('aria-current', String(o === t))); };
+    thumbs.forEach(t => {
+      t.addEventListener('click', () => pick(t));
+      t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(t); } });
+    });
+
+    const qEl = $('#bqQty');
+    $$('[data-qd]').forEach(b => b.addEventListener('click', () => {
+      qty = Math.max(1, Math.min(20, qty + (+b.dataset.qd)));
+      qEl.textContent = qty;
+    }));
+
+    $('#bqPAdd').addEventListener('click', () => {
+      const k = cart.find(i => i.id === p.id && i.size === size);
+      if (k) k.qty += qty; else cart.push({ id: p.id, name: p.name, img: p.gallery[0], price: p.price, size, qty });
+      badge(); cartView();
+    });
+
+    const sz = $('#bqSzBtn');
+    if (sz) sz.addEventListener('click', openTallas);
+  }
+
+  // Mini guía de tallas
+  const szm = document.createElement('div');
+  szm.id = 'szModal'; szm.setAttribute('role', 'dialog'); szm.setAttribute('aria-modal', 'true'); szm.setAttribute('aria-label', 'Guía de tallas');
+  szm.innerHTML = `<div id="szBox">
+      <div class="flex items-center justify-between px-5 h-14 border-b flex-none" style="border-color:var(--line2)">
+        <h2 class="font-extrabold text-sm">Guía de tallas</h2>
+        <button type="button" id="szX" class="bq-ico" aria-label="Cerrar">&#10005;</button>
+      </div>
+      <div class="p-5">
+        <table class="bq-tbl"><caption class="sr-only">Equivalencias de tallas</caption>
+          <thead><tr><th>Talla</th><th>España</th><th>Pecho (cm)</th><th>Cintura (cm)</th></tr></thead>
+          <tbody>${TALLAS.map(t => `<tr><th scope="row">${t[0]}</th><td>${t[1]}</td><td>${t[2]}</td><td>${t[3]}</td></tr>`).join('')}</tbody></table>
+        <p class="text-xs mt-4" style="color:#55514a">Mide el pecho por la parte más ancha y la cintura por la más estrecha, con la cinta ajustada pero sin apretar. Si estás entre dos tallas, te recomendamos la mayor.</p>
+        ${waNum ? `<p class="text-xs mt-2" style="color:#8b857b">¿Sigues con dudas? Escríbenos por WhatsApp y te ayudamos a elegir.</p>` : ''}
+        <p class="text-xs mt-3" style="color:#8b857b">Equivalencias orientativas: pueden variar ligeramente según la prenda.</p>
+      </div></div>`;
+  document.body.appendChild(szm);
+  function openTallas() { szm.classList.add('on'); document.body.style.overflow = 'hidden'; }
+  function closeTallas() { szm.classList.remove('on'); if (!panel.classList.contains('on') && !drawer.classList.contains('on')) document.body.style.overflow = ''; }
+  szm.querySelector('#szX').addEventListener('click', closeTallas);
+  szm.addEventListener('click', e => { if (e.target === szm) closeTallas(); });
 
   // ════════ TEXTOS LEGALES (RGPD · LSSI-CE) GENERADOS CON LOS DATOS DE LA MARCA ════════
   const titular = (LG.company || '').trim() || B.name;
