@@ -234,6 +234,58 @@ html.ed-m #ed{display:flex!important}
 @media (max-width:767px){.hdr.compact .sw{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ════════════ APARTADOS PUNTUALES · Tienda editorial (solo se activa si el cliente tiene custom_store) ════════════ */
+body.bq{--sand:#F5F2ED;--ink:#18181B;--line2:#E7E2DA}
+body.bq :is(#toast,#tipCloud,#sticky,#tipBtn,.sw,#cart,#overlay){display:none!important}
+body.bq .hdr{background:rgba(255,255,255,.88);border-bottom:1px solid var(--line2)}
+body.bq .nv[aria-current="page"]{background:var(--ink);color:#fff}
+.bq-serif{font-family:'Instrument Serif',Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.01em}
+.bq-eyebrow{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+.bq-sand{background:var(--sand)}
+.bq-card{background:#fff;border:1px solid var(--line2);border-radius:1rem;overflow:hidden}
+.bq-img{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--sand);display:block;transition:transform .6s ease}
+.bq-card:hover .bq-img{transform:scale(1.04)}
+.bq-chip{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:.45rem 1rem;font-size:.8rem;font-weight:600;white-space:nowrap;transition:.15s}
+.bq-chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bq-size{min-width:3rem;border:1px solid var(--line2);background:#fff;border-radius:.6rem;padding:.55rem .4rem;font-size:.82rem;font-weight:700;transition:.12s}
+.bq-size[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bq-size:disabled{opacity:.35;text-decoration:line-through}
+.bq-btn{background:var(--ink);color:#fff;border-radius:999px;padding:.95rem 1.6rem;font-weight:700;font-size:.92rem;transition:.15s;width:100%}
+.bq-btn:hover{filter:brightness(1.25)}
+.bq-btn2{background:#fff;color:var(--ink);border:1px solid var(--ink);border-radius:999px;padding:.95rem 1.6rem;font-weight:700;font-size:.92rem;width:100%}
+.bq-tpv{display:inline-flex;align-items:center;gap:.4rem;font-size:.7rem;font-weight:600;color:#3f6212;background:#f2f7e8;border:1px solid #dbe8c4;border-radius:999px;padding:.25rem .6rem}
+.bq-inp{width:100%;border:1px solid var(--line2);border-radius:.7rem;padding:.8rem .95rem;font-size:.9rem;background:#fff;color:var(--ink)}
+.bq-inp:focus{outline:2px solid var(--ink);outline-offset:-2px}
+.bq-pay{display:flex;align-items:center;gap:.6rem;border:1px solid var(--line2);background:#fff;border-radius:.8rem;padding:.8rem;font-size:.85rem;font-weight:700;text-align:left;width:100%;transition:.12s}
+.bq-pay[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.bq-pay .bq-radio{width:1.05rem;height:1.05rem;border-radius:999px;border:1.5px solid #c7c2b9;flex:none}
+.bq-pay[aria-pressed="true"] .bq-radio{border:5px solid var(--ink)}
+/* Panel lateral (carrito / ficha) */
+.bq-sheet{position:fixed;inset:0;z-index:90;display:none}
+#bqOv{position:fixed;inset:0;background:rgba(24,24,27,.45);z-index:88;display:none}
+.bq-panel{position:fixed;top:0;bottom:0;right:0;width:100%;max-width:30rem;background:#fff;color:var(--ink);z-index:90;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .32s cubic-bezier(.4,0,.2,1)}
+.bq-panel.on{transform:none}
+.bq-head{display:flex;align-items:center;justify-content:space-between;padding:0 1.1rem;height:3.75rem;border-bottom:1px solid var(--line2);flex:none}
+.bq-body{flex:1;overflow-y:auto;padding:1.1rem;-webkit-overflow-scrolling:touch}
+.bq-foot{flex:none;border-top:1px solid var(--line2);padding:1rem 1.1rem calc(1rem + env(safe-area-inset-bottom));background:#fff}
+#bqWa{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:44;width:3.5rem;height:3.5rem;border-radius:999px;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(37,211,102,.7)}
+body.bq #fab{bottom:calc(5.25rem + env(safe-area-inset-bottom))!important}
+body.bq #bubble{bottom:calc(9.5rem + env(safe-area-inset-bottom))!important}
+@media(min-width:768px){.bq-img{aspect-ratio:4/5}}
+.bq-fade{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.bq-fade.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.bq-fade,.bq-img,.bq-panel{transition:none!important}}
+/* Mini-CMS (solo panel de administración) */
+#csModal{position:fixed;inset:0;z-index:120;display:none;background:rgba(15,15,18,.55);padding:0}
+#csModal.on{display:block}
+#csBox{position:absolute;inset:0;background:#fff;color:#18181B;display:flex;flex-direction:column;font-family:'Sora',system-ui,sans-serif}
+@media(min-width:860px){#csModal{padding:2.5vh 2vw}#csBox{inset:0;border-radius:1.25rem;overflow:hidden;box-shadow:0 40px 100px -20px rgba(0,0,0,.5)}}
+.cs-in{width:100%;margin-top:.25rem;border:1px solid #d6d3d1;border-radius:.6rem;padding:.55rem .75rem;font-size:.875rem}
+.cs-lb{display:block;font-size:.78rem;font-weight:700;color:#44403c}
+.cs-sec{border:1px solid #e7e5e4;border-radius:.9rem;padding:1rem;background:#fafaf9}
+</style>
 </head>
 <body data-view="tienda">
 <div id="pg" class="fixed top-0 left-0 h-[3px] w-0 bg-p z-[80]"></div>
@@ -1427,6 +1479,8 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
     `<label class="block"><span class="font-semibold">Moneda</span><select name="moneda" class="${inp}"><option value="MXN">México · peso (MXN)</option><option value="COP">Colombia · peso (COP)</option><option value="USD">Estados Unidos · dólar (USD)</option><option value="EUR">España · euro (EUR)</option></select></label><label class="block"><span class="font-semibold">Idioma inicial</span><select name="lang" class="${inp}"><option value="">Español</option><option value="en">English</option></select></label>` +
     col('color', 'Color de la marca') + col('btn', 'Color de los botones') + col('fondo', 'Color de fondo') + col('menu', 'Color del menú (fondo)', 'Igual que el fondo') + col('menutxt', 'Color del logo, enlaces e iconos del menú', 'Automático') + col('chat', 'Color del chat del asistente (WhatsApp)', 'Igual que la marca') + fld('promo', 'Texto de la barra superior', 'Por defecto según el país') + fld('dir', 'Dirección (opcional)', 'Por defecto según el país') + fld('tel', 'Teléfono (opcional)', 'Por defecto según el país') + fld('logo', 'URL del logo (opcional)', 'https://…') + fld('img_prod', 'URL de la foto del producto', 'https://…') +
     `<p class="text-xs text-stone-500 pt-1">Productos extra (opcional). Si añades alguno, la tienda solo mostrará productos de la marca y los repetirá para completar la cuadrícula.</p>` + fld('p2n', 'Producto 2 · nombre', 'Camiseta Urban') + fld('p2p', 'Producto 2 · precio', '990') + fld('p2i', 'Producto 2 · URL de la foto', 'https://…') + fld('p3n', 'Producto 3 · nombre', 'Gorra Classic') + fld('p3p', 'Producto 3 · precio', '590') + fld('p3i', 'Producto 3 · URL de la foto', 'https://…') +
+    `<p class="text-xs font-bold text-stone-500 uppercase tracking-wide pt-2 mt-1 border-t border-stone-200">Tienda del cliente</p>` +
+    `<button type="button" id="edCS" class="w-full rounded-xl border-2 border-black py-2.5 font-bold">\u2728 Apartados puntuales</button><p id="edCSn" class="text-[11px] text-stone-500 leading-snug"></p>` +
     `<p class="text-xs font-bold text-stone-500 uppercase tracking-wide pt-2 mt-1 border-t border-stone-200">Enlace corto (Supabase)</p>` +
     fld('slug', 'Slug del enlace', 'tomoka') +
     `<label class="block"><span class="font-semibold">Clave de administrador (PIN)</span><input type="password" name="pin" placeholder="Tu PIN" autocomplete="new-password" class="${inp}"></label>` +
@@ -1438,6 +1492,31 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
   form.elements.btn.value = cs.getPropertyValue('--btn-color').trim();
   form.elements.fondo.value = cs.getPropertyValue('--bg').trim();
   ['menu', 'menutxt', 'chat'].forEach(k => { const v = (q.get(k) || DEFAULTS[k] || '').replace('#', ''); form.elements[k].value = v ? '#' + v : ''; });
+  // ── Apartados puntuales: se guardan como objeto anidado dentro de la MISMA configuracion (no hace falta columna nueva) ──
+  let CSDATA = (S.cfg && S.cfg.custom_store) || (typeof DEFAULTS !== 'undefined' && DEFAULTS.custom_store) || null;
+  const csNote = document.getElementById('edCSn');
+  const csPaint = () => { csNote.textContent = CSDATA && CSDATA.on ? '\u2705 Tienda personalizada activa \u00b7 ' + (CSDATA.products || []).length + ' productos' : 'Sin configurar: este cliente ve la plantilla de siempre.'; };
+  csPaint();
+  document.getElementById('edCS').addEventListener('click', () => window.CSX.open(CSDATA, data => {
+    CSDATA = data; csPaint();
+    try { sessionStorage.setItem('cs_preview', JSON.stringify(data)); } catch (e) {}
+    // Espeja los datos clave en los campos de siempre: el panel, el chat y la vista previa al compartir siguen funcionando igual
+    const g = (o, k) => (o && o[k] != null && String(o[k]).trim()) ? String(o[k]).trim() : '';
+    const b = data.brand || {}, hr = data.hero || {}, c = data.contact || {}, ps = data.products || [];
+    const setf = (k, v) => { if (form.elements[k] && v) form.elements[k].value = v; };
+    setf('marca', g(b, 'name')); setf('logo', g(b, 'logo'));
+    form.elements.marca.dispatchEvent(new Event('input'));   // autocompleta el slug a partir del nombre
+    setf('color', (g(b, 'primary') || '#18181B').toUpperCase());
+    setf('btn', (g(b, 'primary') || '#18181B').toUpperCase());
+    form.elements.fondo.value = '#FFFFFF';
+    form.elements.moneda.value = 'EUR';
+    setf('promo', g(hr, 'topbar')); setf('dir', g(c, 'address')); setf('tel', g(c, 'phone'));
+    [['producto', 'precio', 'img_prod'], ['p2n', 'p2p', 'p2i'], ['p3n', 'p3p', 'p3i']].forEach((ks, i) => {
+      if (ps[i]) { setf(ks[0], window.CSX.clean(g(ps[i], 'name'))); setf(ks[1], g(ps[i], 'price')); setf(ks[2], g(ps[i], 'img')); }
+    });
+    form.querySelectorAll('[data-hex]').forEach(t => t.dispatchEvent(new Event('input')));
+  }));
+
   // ── Enlace corto: slug (se autocompleta desde el nombre, editable) y PIN (guardado en este navegador) ──
   const META = ['slug', 'pin'];                       // campos que NO forman parte de la configuración de la tienda
   const slugify = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48);
@@ -1482,6 +1561,7 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
     if (!pin) return say('Escribe tu PIN de administrador.', false);
     const cfg = {};
     [...form.elements].forEach(el => { if (el.name && !META.includes(el.name)) { const v = val(el); if (v) cfg[el.name] = v; } });
+    if (CSDATA) cfg.custom_store = CSDATA;   // objeto anidado: las demos antiguas sin este campo siguen igual
     b.disabled = true; b.textContent = 'Guardando…'; say('', true);
     try {
       // Evita pisar por error la demo de otro cliente al reutilizar un slug
@@ -1504,6 +1584,7 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
   document.getElementById('edDl').addEventListener('click', () => {
     const cfg = { cliente: true };
     [...form.elements].forEach(el => { if (el.name && !META.includes(el.name)) cfg[el.name] = val(el); });   // el PIN y el slug nunca van en la descarga
+    if (CSDATA) cfg.custom_store = CSDATA;
     const site = (prompt('¿Cuál será la dirección final de esta versión? Se usa para la vista previa al compartir (por ejemplo https://thephone.netlify.app)', location.origin) || location.origin).trim().replace(/\/+$/, '');
     fetch(base).then(r => r.text()).then(h => {
       h = h.replace(/const DEFAULTS = \{[^\n]*\};/, () => 'const DEFAULTS = ' + JSON.stringify(cfg).replace(/</g, '\\u003c') + ';');
@@ -1547,6 +1628,537 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
   measure(); apply();
 })();
 </script>
+<!-- ════════════ MINI-CMS "APARTADOS PUNTUALES" (solo visible desde el panel de personalización) ════════════ -->
+<div id="csModal" role="dialog" aria-modal="true" aria-label="Apartados puntuales"><div id="csBox">
+  <div class="flex items-center justify-between px-5 h-16 border-b border-stone-200 flex-none">
+    <div><p class="font-extrabold text-base leading-tight">Apartados puntuales</p><p class="text-xs text-stone-500">Personalización avanzada de la tienda de este cliente</p></div>
+    <button type="button" id="csX" class="p-2 rounded-full hover:bg-stone-100 text-xl leading-none" aria-label="Cerrar">&#10005;</button>
+  </div>
+  <div id="csBody" class="flex-1 overflow-y-auto px-5 py-5 space-y-4 bg-white"></div>
+  <div class="flex-none border-t border-stone-200 px-5 py-3 flex flex-wrap items-center gap-2 bg-white">
+    <label class="flex items-center gap-2 text-sm font-semibold mr-auto"><input type="checkbox" id="csOn" class="w-4 h-4"> Activar tienda personalizada para este cliente</label>
+    <button type="button" id="csCancel" class="rounded-full border border-stone-300 px-5 py-2.5 font-bold text-sm">Cancelar</button>
+    <button type="button" id="csOk" class="rounded-full bg-black text-white px-5 py-2.5 font-bold text-sm">Guardar apartados</button>
+  </div>
+</div></div>
+<script>
+/* Mini-CMS: construye el formulario, devuelve el objeto custom_store. No toca nada de la plantilla si no se usa. */
+window.CSX = (() => {
+  const $ = s => document.querySelector(s);
+  const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const CATS = ['Mujer', 'Hombre', 'Calzado', 'Complementos'];
+  const EMPTY = () => ({
+    on: false,
+    brand: { name: '', tagline: '', logo: '', primary: '#18181B', secondary: '#F5F2ED' },
+    hero: { img: '', title: 'Nueva Colección', subtitle: '', topbar: 'Envío 24/48h · 5 tiendas físicas: Peñíscola, Alcossebre, Vinaròs, Castellón y Monzón' },
+    products: [],
+    contact: { whatsapp: '', phone: '', email: '', address: '', instagram: '' },
+    tpv: { on: true, text: 'Stock sincronizado en tiempo real con TPV de tienda física' }
+  });
+  const NEWP = () => ({ img: '', name: '', cat: 'Mujer', price: '', sizes: 'XS, S, M, L, XL', desc: '' });
+  let st = EMPTY(), cb = null;
+
+  const fld = (p, k, l, ph, t) => `<label class="block"><span class="cs-lb">${l}</span><input data-p="${p}" data-k="${k}" type="${t || 'text'}" placeholder="${E(ph)}" class="cs-in"></label>`;
+  const col = (p, k, l) => `<label class="block"><span class="cs-lb">${l}</span><span class="mt-1 flex items-center gap-2"><input type="color" data-sw="${p}.${k}" class="h-9 w-11 shrink-0 rounded-lg border border-stone-300 bg-white p-1 cursor-pointer" aria-label="${l}"><input data-p="${p}" data-k="${k}" data-hex class="cs-in !mt-0 font-mono uppercase" maxlength="7" spellcheck="false"></span></label>`;
+
+  function prodRow(p, i) {
+    return `<div class="cs-sec !bg-white" data-row="${i}">
+      <div class="flex items-center justify-between mb-2"><p class="font-bold text-sm">Producto ${i + 1}</p>
+      <span class="flex gap-1"><button type="button" data-mv="-1" class="w-7 h-7 rounded-lg border border-stone-300 text-xs" aria-label="Subir">&#8593;</button><button type="button" data-mv="1" class="w-7 h-7 rounded-lg border border-stone-300 text-xs" aria-label="Bajar">&#8595;</button><button type="button" data-del class="w-7 h-7 rounded-lg border border-red-300 text-red-600 text-xs" aria-label="Eliminar">&#10005;</button></span></div>
+      <div class="grid sm:grid-cols-2 gap-2.5">
+        <label class="block sm:col-span-2"><span class="cs-lb">URL de la imagen</span><input data-f="img" value="${E(p.img)}" placeholder="https://…" class="cs-in"></label>
+        <label class="block"><span class="cs-lb">Nombre comercial (sin códigos de TPV)</span><input data-f="name" value="${E(p.name)}" placeholder="Vestido midi plisado" class="cs-in"></label>
+        <label class="block"><span class="cs-lb">Categoría</span><select data-f="cat" class="cs-in">${CATS.map(c => `<option${c === p.cat ? ' selected' : ''}>${c}</option>`).join('')}</select></label>
+        <label class="block"><span class="cs-lb">Precio (€)</span><input data-f="price" value="${E(p.price)}" placeholder="49,95" inputmode="decimal" class="cs-in"></label>
+        <label class="block"><span class="cs-lb">Tallas (separadas por comas)</span><input data-f="sizes" value="${E(p.sizes)}" placeholder="XS, S, M, L, XL" class="cs-in"></label>
+        <label class="block sm:col-span-2"><span class="cs-lb">Descripción breve</span><textarea data-f="desc" rows="2" placeholder="Tejido fluido, corte midi y cintura elástica." class="cs-in">${E(p.desc)}</textarea></label>
+      </div></div>`;
+  }
+
+  function paint() {
+    $('#csBody').innerHTML = `
+      <details open class="cs-sec"><summary class="font-extrabold text-sm cursor-pointer">1 · Identidad de marca</summary>
+        <div class="grid sm:grid-cols-2 gap-2.5 mt-3">
+          ${fld('brand', 'name', 'Nombre de la marca', 'Bijoux Moda')}
+          ${fld('brand', 'tagline', 'Eslogan / subtítulo', 'Moda contemporánea desde 1998')}
+          <label class="block sm:col-span-2"><span class="cs-lb">URL del logo</span><input data-p="brand" data-k="logo" placeholder="https://…" class="cs-in"></label>
+          ${col('brand', 'primary', 'Color primario (texto y botones)')}
+          ${col('brand', 'secondary', 'Color secundario (fondos suaves)')}
+        </div>
+        <p class="text-xs text-stone-500 mt-2">Paleta editorial por defecto: blanco #FFFFFF · antracita #18181B · arena #F5F2ED.</p>
+      </details>
+
+      <details open class="cs-sec"><summary class="font-extrabold text-sm cursor-pointer">2 · Portada (Hero)</summary>
+        <div class="grid sm:grid-cols-2 gap-2.5 mt-3">
+          <label class="block sm:col-span-2"><span class="cs-lb">URL de la imagen principal</span><input data-p="hero" data-k="img" placeholder="https://…" class="cs-in"></label>
+          ${fld('hero', 'title', 'Título de campaña', 'Nueva Colección')}
+          ${fld('hero', 'subtitle', 'Subtítulo', 'Piezas seleccionadas para esta temporada')}
+          <label class="block sm:col-span-2"><span class="cs-lb">Texto de la barra superior</span><input data-p="hero" data-k="topbar" class="cs-in"></label>
+        </div>
+      </details>
+
+      <details open class="cs-sec"><summary class="font-extrabold text-sm cursor-pointer">3 · Catálogo de productos</summary>
+        <div id="csProds" class="space-y-3 mt-3"></div>
+        <button type="button" id="csAdd" class="mt-3 rounded-full border border-stone-400 px-4 py-2 font-bold text-sm">+ Añadir producto</button>
+      </details>
+
+      <details open class="cs-sec"><summary class="font-extrabold text-sm cursor-pointer">4 · Contacto y redes</summary>
+        <div class="grid sm:grid-cols-2 gap-2.5 mt-3">
+          ${fld('contact', 'whatsapp', 'WhatsApp (con prefijo)', '+34 600 000 000', 'tel')}
+          ${fld('contact', 'phone', 'Teléfono clicable', '+34 964 00 00 00', 'tel')}
+          ${fld('contact', 'email', 'Correo de contacto', 'hola@tutienda.es', 'email')}
+          ${fld('contact', 'instagram', 'Instagram activo (URL)', 'https://instagram.com/…')}
+          <label class="block sm:col-span-2"><span class="cs-lb">Dirección física</span><input data-p="contact" data-k="address" placeholder="Calle Mayor 1, Castellón" class="cs-in"></label>
+        </div>
+      </details>
+
+      <details open class="cs-sec"><summary class="font-extrabold text-sm cursor-pointer">5 · Sincronización con TPV</summary>
+        <label class="flex items-center gap-2 text-sm font-semibold mt-3"><input type="checkbox" data-p="tpv" data-k="on" class="w-4 h-4"> Mostrar el aviso de stock sincronizado en la ficha de producto</label>
+        <label class="block mt-2.5"><span class="cs-lb">Texto del aviso</span><input data-p="tpv" data-k="text" class="cs-in"></label>
+      </details>`;
+
+    // valores
+    $('#csBody').querySelectorAll('[data-p]').forEach(el => {
+      const v = (st[el.dataset.p] || {})[el.dataset.k];
+      if (el.type === 'checkbox') el.checked = v !== false; else el.value = v == null ? '' : v;
+      el.addEventListener('input', () => {
+        st[el.dataset.p] = st[el.dataset.p] || {};
+        st[el.dataset.p][el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value;
+        if (el.dataset.hex !== undefined) { const sw = $(`[data-sw="${el.dataset.p}.${el.dataset.k}"]`); if (/^#[0-9a-f]{6}$/i.test(el.value)) sw.value = el.value; }
+      });
+    });
+    $('#csBody').querySelectorAll('[data-sw]').forEach(sw => {
+      const [p, k] = sw.dataset.sw.split('.'), t = $(`[data-p="${p}"][data-k="${k}"]`);
+      if (/^#[0-9a-f]{6}$/i.test(t.value)) sw.value = t.value;
+      sw.addEventListener('input', () => { t.value = sw.value.toUpperCase(); st[p][k] = t.value; });
+    });
+    prods();
+  }
+
+  function prods() {
+    const box = $('#csProds');
+    box.innerHTML = st.products.length ? st.products.map(prodRow).join('') : '<p class="text-sm text-stone-500">Todavía no hay productos. Añade al menos uno para activar la tienda personalizada.</p>';
+    box.querySelectorAll('[data-row]').forEach(row => {
+      const i = +row.dataset.row;
+      row.querySelectorAll('[data-f]').forEach(el => el.addEventListener('input', () => { st.products[i][el.dataset.f] = el.value; }));
+      row.querySelector('[data-del]').addEventListener('click', () => { st.products.splice(i, 1); prods(); });
+      row.querySelectorAll('[data-mv]').forEach(b => b.addEventListener('click', () => {
+        const j = i + (+b.dataset.mv);
+        if (j < 0 || j >= st.products.length) return;
+        [st.products[i], st.products[j]] = [st.products[j], st.products[i]]; prods();
+      }));
+    });
+    const add = $('#csAdd');
+    if (add) add.onclick = () => { st.products.push(NEWP()); prods(); $('#csProds').lastElementChild.scrollIntoView({ block: 'nearest' }); };
+  }
+
+  // Nombres comerciales limpios: quita codigos crudos de TPV y suaviza las MAYUSCULAS (mismo criterio que la tienda publica)
+  const STOP = new Set(['de', 'del', 'la', 'las', 'el', 'los', 'un', 'una', 'y', 'o', 'u', 'con', 'sin', 'en', 'para', 'por', 'a', 'al', 'sobre']);
+  const nice = (w, i) => {
+    if (w !== w.toUpperCase() || !/[A-ZÁÉÍÓÚÜÑ]/.test(w)) return w;
+    const low = w.toLowerCase();
+    if (i && STOP.has(low)) return low;
+    if (w.replace(/[^A-ZÁÉÍÓÚÜÑ]/g, '').length <= 3) return w;
+    return low.charAt(0).toUpperCase() + low.slice(1);
+  };
+  const clean = s => String(s || '').replace(/\b(?:REF|ART|COD|SKU|TPV)[\s.:#-]*[A-Z0-9-]{2,}\b/gi, ' ')
+    .replace(/\b[A-Z]{0,3}\d{4,}[A-Z0-9-]*\b/g, ' ').replace(/[_|]+/g, ' ').replace(/\s{2,}/g, ' ').replace(/^[\s.\-·/]+|[\s.\-·/]+$/g, '')
+    .split(' ').map(nice).join(' ').trim();
+
+  function close() { $('#csModal').classList.remove('on'); document.body.style.overflow = ''; }
+
+  function open(initial, onSave) {
+    const base = EMPTY();
+    st = initial && typeof initial === 'object'
+      ? { on: !!initial.on, brand: Object.assign(base.brand, initial.brand), hero: Object.assign(base.hero, initial.hero), products: Array.isArray(initial.products) ? initial.products.map(p => Object.assign(NEWP(), p)) : [], contact: Object.assign(base.contact, initial.contact), tpv: Object.assign(base.tpv, initial.tpv) }
+      : base;
+    cb = onSave;
+    paint();
+    $('#csOn').checked = !!st.on;
+    $('#csModal').classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const x = () => close();
+    $('#csX').addEventListener('click', x);
+    $('#csCancel').addEventListener('click', x);
+    $('#csOk').addEventListener('click', () => {
+      st.on = $('#csOn').checked && st.products.length > 0;
+      if ($('#csOn').checked && !st.products.length) alert('Añade al menos un producto para activar la tienda personalizada.');
+      st.products = st.products.filter(p => (p.name || '').trim());
+      if (cb) cb(JSON.parse(JSON.stringify(st)));
+      close();
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#csModal').classList.contains('on')) close(); });
+  });
+  return { open, clean };
+})();
+</script>
+
+<script type="text/plain" data-run>
+/* ════════════ TIENDA EDITORIAL · se activa SOLO si la demo tiene "Apartados puntuales" guardados ════════════
+   Si no hay custom_store, este bloque no hace absolutamente nada y la plantilla funciona como siempre. */
+(() => {
+  const SB = window.__SB || {};
+  let CS = (SB.cfg && SB.cfg.custom_store) || (typeof DEFAULTS !== 'undefined' && DEFAULTS.custom_store) || null;
+  // Vista previa desde el editor (botón Aplicar): nunca se usa en el enlace público de un cliente
+  if (!CS && SB.q && SB.q.get('editor') === '1') { try { CS = JSON.parse(sessionStorage.getItem('cs_preview') || 'null'); } catch (e) {} }
+  if (!CS || CS.on !== true || !Array.isArray(CS.products) || !CS.products.length) return;
+
+  const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+  const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const B = Object.assign({ name: 'Tienda', tagline: '', logo: '', primary: '#18181B', secondary: '#F5F2ED' }, CS.brand);
+  const H = Object.assign({ img: '', title: 'Nueva Colección', subtitle: '', topbar: '' }, CS.hero);
+  const C = Object.assign({ whatsapp: '', phone: '', email: '', address: '', instagram: '' }, CS.contact);
+  const TPV = Object.assign({ on: true, text: 'Stock sincronizado en tiempo real con TPV de tienda física' }, CS.tpv);
+  const HEX = (v, d) => /^#?[0-9a-f]{6}$/i.test(String(v || '').trim()) ? '#' + String(v).trim().replace('#', '') : d;
+  const ink = B.primary = HEX(B.primary, '#18181B');
+  const sand = B.secondary = HEX(B.secondary, '#F5F2ED');
+  const PH = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"><rect width="400" height="500" fill="' + sand + '"/><path d="M150 230h100v120H150z" fill="none" stroke="#c9c2b6" stroke-width="2"/><circle cx="200" cy="200" r="22" fill="none" stroke="#c9c2b6" stroke-width="2"/></svg>');
+  const img = u => /^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : PH;
+
+  // Imágenes rotas: el proxy ya reintenta una vez; si vuelve a fallar, se pone un marcador neutro (nunca un hueco roto).
+  document.addEventListener('error', e => {
+    const i = e.target;
+    if (!(i instanceof HTMLImageElement) || !i.classList.contains('bq-im')) return;
+    if (!i.dataset.bqtry) { i.dataset.bqtry = '1'; return; }
+    if (i.src !== PH) i.src = PH;
+  }, true);
+
+  // ---------- Precios y nombres limpios ----------
+  const NF = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
+  const num = s => { const m = String(s == null ? '' : s).replace(/[^\d.,-]/g, '').replace(/\.(?=\d{3}\b)/g, '').replace(',', '.'); const n = parseFloat(m); return isFinite(n) ? n : 0; };
+  const eur = n => NF.format(n);
+  // Palabras que nunca se escriben con mayúscula dentro de un nombre comercial
+  const STOP = new Set(['de', 'del', 'la', 'las', 'el', 'los', 'un', 'una', 'y', 'o', 'u', 'con', 'sin', 'en', 'para', 'por', 'a', 'al', 'sobre']);
+  const nice = (w, i) => {
+    if (w !== w.toUpperCase() || !/[A-ZÁÉÍÓÚÜÑ]/.test(w)) return w;   // ya viene bien escrito: no se toca
+    const low = w.toLowerCase();
+    if (i && STOP.has(low)) return low;
+    if (w.replace(/[^A-ZÁÉÍÓÚÜÑ]/g, '').length <= 3) return w;          // siglas y tallas cortas se respetan
+    return low.charAt(0).toUpperCase() + low.slice(1);
+  };
+  // Quita códigos crudos de TPV ("REF-00123", "ART.4421") y suaviza los nombres escritos a gritos en mayúsculas.
+  const clean = s => String(s || '').replace(/\b(?:REF|ART|COD|SKU|TPV)[\s.:#-]*[A-Z0-9-]{2,}\b/gi, ' ')
+    .replace(/\b[A-Z]{0,3}\d{4,}[A-Z0-9-]*\b/g, ' ').replace(/[_|]+/g, ' ').replace(/\s{2,}/g, ' ').replace(/^[\s.\-·/]+|[\s.\-·/]+$/g, '')
+    .split(' ').map(nice).join(' ').trim();
+
+  const P = CS.products.map((p, i) => ({
+    id: i, img: img(p.img), name: clean(p.name) || 'Producto ' + (i + 1), cat: p.cat || 'Mujer',
+    price: num(p.price), sizes: String(p.sizes || '').split(/[,/|]+/).map(s => s.trim()).filter(Boolean),
+    desc: String(p.desc || '').trim()
+  })).filter(p => p.name);
+  const CATS = [...new Set(P.map(p => p.cat))];
+
+  // ---------- Paleta editorial ----------
+  const r = document.documentElement.style;
+  r.setProperty('--bg', '#FFFFFF'); r.setProperty('--fg', ink);
+  r.setProperty('--primary-color', ink); r.setProperty('--on-primary', '#FFFFFF');
+  r.setProperty('--btn-color', ink); r.setProperty('--on-btn', '#FFFFFF');
+  r.setProperty('--sand', sand);
+  document.body.classList.add('bq');
+  const tm = document.querySelector('meta[name="theme-color"]'); if (tm) tm.content = '#FFFFFF';
+  if (H.topbar) { $('#topbar').textContent = H.topbar; } else $('#topbar').remove();
+
+  // ---------- Contacto ----------
+  const waNum = String(C.whatsapp || '').replace(/\D/g, '');
+  const wa = txt => waNum ? 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(txt) : '';
+  const telH = String(C.phone || '').replace(/[^\d+]/g, '');
+  const IG = /^https?:\/\//i.test(C.instagram || '') ? C.instagram : (C.instagram ? 'https://instagram.com/' + String(C.instagram).replace(/^@/, '') : '');
+
+  // ---------- SEO: un solo <h1> en el documento ----------
+  $$('#v-panel h1, #v-flujo h1').forEach(h => { const n = document.createElement('h2'); n.className = h.className; n.innerHTML = h.innerHTML; h.replaceWith(n); });
+
+  // ---------- Vista pública: TIENDA ----------
+  const card = p => `<article class="bq-card flex flex-col bq-fade">
+      <button type="button" data-open="${p.id}" class="block text-left" aria-label="Ver ${E(p.name)}">
+        <img class="bq-im bq-img" src="${E(p.img)}" alt="${E(p.name)} · ${E(p.cat)} de ${E(B.name)}" loading="lazy" decoding="async">
+      </button>
+      <div class="p-3.5 flex flex-col flex-1">
+        <p class="bq-eyebrow" style="color:#8b857b">${E(p.cat)}</p>
+        <h3 class="bq-serif text-lg leading-tight mt-1"><button type="button" data-open="${p.id}" class="text-left hover:underline">${E(p.name)}</button></h3>
+        <p class="mt-1 font-semibold text-sm">${eur(p.price)}</p>
+        ${p.sizes.length ? `<p class="mt-1 text-xs" style="color:#8b857b">Tallas ${E(p.sizes.join(' · '))}</p>` : ''}
+        <button type="button" data-open="${p.id}" class="bq-btn mt-3 !py-2.5 !text-sm">Ver producto</button>
+      </div></article>`;
+
+  $('#v-tienda').innerHTML = `
+  <section class="relative">
+    <div class="relative w-full overflow-hidden" style="background:var(--sand)">
+      <img class="bq-im w-full object-cover" style="height:clamp(22rem,62vh,34rem)" src="${E(img(H.img))}" alt="Campaña ${E(H.title)} de ${E(B.name)}" fetchpriority="high" decoding="async">
+      <div class="absolute inset-0" style="background:linear-gradient(180deg,rgba(0,0,0,.08) 0%,rgba(0,0,0,.42) 100%)"></div>
+      <div class="absolute inset-x-0 bottom-0 p-6 md:p-12 max-w-6xl mx-auto text-white">
+        <p class="bq-eyebrow opacity-90">${E(B.tagline || B.name)}</p>
+        <h1 class="bq-serif text-5xl md:text-7xl leading-[1.02] mt-2">${E(H.title)}</h1>
+        ${H.subtitle ? `<p class="mt-3 max-w-md text-sm md:text-base opacity-95">${E(H.subtitle)}</p>` : ''}
+        <a href="#productos" class="inline-block mt-6 rounded-full bg-white text-black px-7 py-3.5 font-bold text-sm">Ver la colección</a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Garantías" class="border-y" style="border-color:var(--line2);background:var(--sand)">
+    <div class="max-w-6xl mx-auto px-4 py-4 grid grid-cols-2 md:grid-cols-4 gap-3 text-xs md:text-sm font-semibold text-center">
+      <p>Envío en 24/48 h</p><p>Devolución en tienda u online</p><p>Pago 100% seguro</p><p>Atención por WhatsApp</p>
+    </div>
+  </section>
+
+  <section id="productos" class="max-w-6xl mx-auto px-4 pt-10 pb-16 scroll-mt-24">
+    <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
+      <h2 class="bq-serif text-3xl md:text-4xl">La colección</h2>
+      <p class="text-sm" style="color:#8b857b"><span id="bqCount">${P.length}</span> piezas disponibles</p>
+    </div>
+    <div class="flex gap-2 overflow-x-auto pb-2 -mx-1 px-1 mb-6" role="group" aria-label="Filtrar por categoría">
+      <button type="button" class="bq-chip" data-cat="" aria-pressed="true">Todo</button>
+      ${CATS.map(c => `<button type="button" class="bq-chip" data-cat="${E(c)}" aria-pressed="false">${E(c)}</button>`).join('')}
+    </div>
+    <div id="bqGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">${P.map(card).join('')}</div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 pb-16">
+    <div class="rounded-2xl p-7 md:p-12 grid md:grid-cols-2 gap-8 items-center" style="background:var(--sand)">
+      <div>
+        <h2 class="bq-serif text-3xl md:text-4xl">Compra online, pruébatelo en tienda</h2>
+        <p class="mt-3 text-sm md:text-base" style="color:#55514a">${E(B.tagline || 'Atendemos online y en nuestras tiendas físicas. El stock de la web está sincronizado con el TPV, así que lo que ves disponible, está disponible.')}</p>
+        ${waNum ? `<a href="${E(wa('Hola ' + B.name + ', tengo una consulta sobre la nueva colección.'))}" target="_blank" rel="noopener" class="inline-block mt-5 bq-btn !w-auto">Escríbenos por WhatsApp</a>` : ''}
+      </div>
+      <dl class="grid grid-cols-2 gap-4 text-sm">
+        <div><dt class="bq-eyebrow" style="color:#8b857b">Envío</dt><dd class="font-semibold mt-1">24/48 h a toda España</dd></div>
+        <div><dt class="bq-eyebrow" style="color:#8b857b">Devoluciones</dt><dd class="font-semibold mt-1">En tienda física u online</dd></div>
+        <div><dt class="bq-eyebrow" style="color:#8b857b">Pago</dt><dd class="font-semibold mt-1">Bizum, tarjeta y PayPal</dd></div>
+        <div><dt class="bq-eyebrow" style="color:#8b857b">Atención</dt><dd class="font-semibold mt-1">Personas reales, no robots</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="contacto" class="max-w-6xl mx-auto px-4 pb-20 scroll-mt-24">
+    <h2 class="bq-serif text-3xl md:text-4xl mb-5">Dónde encontrarnos</h2>
+    <ul class="grid sm:grid-cols-2 gap-3 text-sm">
+      ${C.address ? `<li class="bq-card p-4"><span class="bq-eyebrow" style="color:#8b857b">Dirección</span><p class="font-semibold mt-1">${E(C.address)}</p></li>` : ''}
+      ${telH ? `<li class="bq-card p-4"><span class="bq-eyebrow" style="color:#8b857b">Teléfono</span><p class="font-semibold mt-1"><a href="tel:${E(telH)}" class="underline">${E(C.phone)}</a></p></li>` : ''}
+      ${C.email ? `<li class="bq-card p-4"><span class="bq-eyebrow" style="color:#8b857b">Correo</span><p class="font-semibold mt-1"><a href="mailto:${E(C.email)}" class="underline">${E(C.email)}</a></p></li>` : ''}
+      ${IG ? `<li class="bq-card p-4"><span class="bq-eyebrow" style="color:#8b857b">Instagram</span><p class="font-semibold mt-1"><a href="${E(IG)}" target="_blank" rel="noopener" class="underline">Síguenos</a></p></li>` : ''}
+    </ul>
+  </section>`;
+
+  // Pie: los enlaces del pie apuntan a las secciones que existen en esta tienda
+  const fx = document.querySelector('footer ul');
+  if (fx) fx.innerHTML = '<li><a href="#productos" class="hover:underline">Colección</a></li><li><a href="#contacto" class="hover:underline">Contacto</a></li>' + (IG ? `<li><a href="${E(IG)}" target="_blank" rel="noopener" class="hover:underline">Instagram</a></li>` : '');
+
+  // ---------- Filtro por categoría ----------
+  $$('[data-cat]').forEach(b => b.addEventListener('click', () => {
+    $$('[data-cat]').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+    const c = b.dataset.cat, list = c ? P.filter(p => p.cat === c) : P;
+    $('#bqGrid').innerHTML = list.map(card).join('');
+    $('#bqCount').textContent = list.length;
+    reveal();
+  }));
+
+  // ---------- Botón flotante de WhatsApp ----------
+  if (waNum) {
+    const a = document.createElement('a');
+    a.id = 'bqWa'; a.href = wa('Hola ' + B.name + ', vengo de la web y me interesa una pieza de la colección.');
+    a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', 'Escribir por WhatsApp');
+    a.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.3 14c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.2-4.3-3.9-4.5-4.1-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2 0 .4-.1.5l-.3.4c-.1.1-.3.3-.1.6.1.2.6 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.2.2.1.4.1.5-.1l.7-.8c.2-.2.4-.1.6 0l1.8.9c.2.1.4.2.4.3.1.2.1.7-.1 1.3Z"/></svg>';
+    document.body.appendChild(a);
+  }
+
+  // ---------- Ficha de producto + cesta ----------
+  const ov = document.createElement('div'); ov.id = 'bqOv'; document.body.appendChild(ov);
+  const panel = document.createElement('aside');
+  panel.className = 'bq-panel'; panel.setAttribute('aria-hidden', 'true');
+  panel.innerHTML = '<div class="bq-head"><p id="bqTitle" class="font-extrabold"></p><button type="button" id="bqX" class="p-2 rounded-full hover:bg-stone-100 text-xl leading-none" aria-label="Cerrar">&#10005;</button></div><div class="bq-body" id="bqBody"></div><div class="bq-foot" id="bqFoot"></div>';
+  document.body.appendChild(panel);
+  const body = panel.querySelector('#bqBody'), foot = panel.querySelector('#bqFoot'), ttl = panel.querySelector('#bqTitle');
+
+  let cart = [];
+  const nCart = () => cart.reduce((a, i) => a + i.qty, 0);
+  const total = () => cart.reduce((a, i) => a + i.price * i.qty, 0);
+  function badge() {
+    const c = $('#cartCount'); if (!c) return;
+    c.textContent = nCart(); c.classList.toggle('hidden', !nCart());
+  }
+  function openPanel() { ov.style.display = 'block'; panel.classList.add('on'); panel.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }
+  function closePanel() { ov.style.display = 'none'; panel.classList.remove('on'); panel.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+  panel.querySelector('#bqX').addEventListener('click', closePanel);
+  ov.addEventListener('click', closePanel);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('on')) closePanel(); });
+
+  // ····· Ficha de producto ·····
+  function sheet(p) {
+    ttl.textContent = 'Ficha de producto';
+    body.innerHTML = `
+      <img class="bq-im w-full rounded-xl object-cover" style="aspect-ratio:4/5" src="${E(p.img)}" alt="${E(p.name)} · ${E(p.cat)}" decoding="async">
+      <p class="bq-eyebrow mt-4" style="color:#8b857b">${E(p.cat)}</p>
+      <h2 class="bq-serif text-3xl leading-tight mt-1">${E(p.name)}</h2>
+      <p class="text-xl font-semibold mt-2">${eur(p.price)}</p>
+      <p class="text-xs mt-1" style="color:#8b857b">IVA incluido · Envío en 24/48 h</p>
+      ${p.desc ? `<p class="mt-4 text-sm leading-relaxed" style="color:#55514a">${E(p.desc)}</p>` : ''}
+      ${p.sizes.length ? `<div class="mt-5"><h3 class="text-sm font-bold mb-2">Elige tu talla</h3><div class="flex flex-wrap gap-2" id="bqSizes">${p.sizes.map((s, i) => `<button type="button" class="bq-size" data-size="${E(s)}" aria-pressed="${i === 0}">${E(s)}</button>`).join('')}</div></div>` : ''}
+      ${TPV.on ? `<p class="bq-tpv mt-4">&#9679; ${E(TPV.text)}</p>` : ''}
+      ${waNum ? `<a href="${E(wa('Hola, ¿me podéis ayudar con la talla de «' + p.name + '»?'))}" target="_blank" rel="noopener" class="bq-btn2 mt-4 inline-block text-center">Consultar talla por WhatsApp</a>` : ''}
+      <ul class="mt-5 space-y-1.5 text-xs" style="color:#55514a"><li>Devolución sencilla en tienda física u online.</li><li>Recogida gratuita en nuestras tiendas.</li></ul>`;
+    let size = p.sizes[0] || '';
+    body.querySelectorAll('[data-size]').forEach(b => b.addEventListener('click', () => {
+      body.querySelectorAll('[data-size]').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+      size = b.dataset.size;
+    }));
+    foot.innerHTML = `<button type="button" id="bqAdd" class="bq-btn">Añadir a la cesta · ${eur(p.price)}</button>`;
+    foot.querySelector('#bqAdd').addEventListener('click', () => {
+      const k = cart.find(i => i.id === p.id && i.size === size);
+      if (k) k.qty++; else cart.push({ id: p.id, name: p.name, img: p.img, price: p.price, size, qty: 1 });
+      badge(); cartView();
+    });
+    openPanel();
+    body.scrollTop = 0;
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-open]');
+    if (b) { const p = P.find(x => x.id === +b.dataset.open); if (p) sheet(p); }
+  });
+
+  // ····· Cesta ·····
+  function cartView() {
+    ttl.textContent = 'Tu cesta';
+    if (!cart.length) {
+      body.innerHTML = '<p class="text-sm py-10 text-center" style="color:#8b857b">Tu cesta está vacía.</p>';
+      foot.innerHTML = '<button type="button" id="bqSeguir" class="bq-btn2">Seguir comprando</button>';
+      foot.querySelector('#bqSeguir').addEventListener('click', closePanel);
+      openPanel(); return;
+    }
+    body.innerHTML = cart.map((i, k) => `<div class="flex gap-3 py-3 border-b" style="border-color:var(--line2)">
+        <img class="bq-im w-16 h-20 rounded-lg object-cover flex-none" src="${E(i.img)}" alt="${E(i.name)}" decoding="async">
+        <div class="flex-1 min-w-0">
+          <p class="font-semibold text-sm leading-snug">${E(i.name)}</p>
+          ${i.size ? `<p class="text-xs mt-0.5" style="color:#8b857b">Talla ${E(i.size)}</p>` : ''}
+          <div class="flex items-center gap-2 mt-2">
+            <button type="button" data-q="${k}" data-d="-1" class="w-7 h-7 rounded-lg border" style="border-color:var(--line2)" aria-label="Quitar una unidad">&#8722;</button>
+            <span class="text-sm font-semibold w-5 text-center">${i.qty}</span>
+            <button type="button" data-q="${k}" data-d="1" class="w-7 h-7 rounded-lg border" style="border-color:var(--line2)" aria-label="Añadir una unidad">+</button>
+            <button type="button" data-rm="${k}" class="ml-auto text-xs underline" style="color:#8b857b">Quitar</button>
+          </div>
+        </div>
+        <p class="font-semibold text-sm">${eur(i.price * i.qty)}</p>
+      </div>`).join('') +
+      `<dl class="mt-4 text-sm space-y-2"><div class="flex justify-between"><dt style="color:#8b857b">Subtotal</dt><dd>${eur(total())}</dd></div>
+       <div class="flex justify-between"><dt style="color:#8b857b">Envío</dt><dd class="font-semibold">Gratis · 24/48 h</dd></div></dl>`;
+    body.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => {
+      const i = cart[+b.dataset.q]; i.qty += +b.dataset.d;
+      if (i.qty < 1) cart.splice(+b.dataset.q, 1);
+      badge(); cartView();
+    }));
+    body.querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => { cart.splice(+b.dataset.rm, 1); badge(); cartView(); }));
+    foot.innerHTML = `<div class="flex justify-between font-extrabold mb-3"><span>Total</span><span>${eur(total())}</span></div><button type="button" id="bqGo" class="bq-btn">Tramitar pedido</button>`;
+    foot.querySelector('#bqGo').addEventListener('click', checkout);
+    openPanel(); body.scrollTop = 0;
+  }
+
+  // ····· Checkout en 1 paso ·····
+  function checkout() {
+    ttl.textContent = 'Finalizar pedido';
+    body.innerHTML = `<form id="bqForm" novalidate>
+      <h3 class="text-sm font-bold mb-2">Tus datos</h3>
+      <div class="space-y-2.5">
+        <input class="bq-inp" name="nombre" required placeholder="Nombre y apellidos" autocomplete="name">
+        <input class="bq-inp" name="email" type="email" required placeholder="Correo electrónico" autocomplete="email">
+        <input class="bq-inp" name="tel" type="tel" required placeholder="Teléfono móvil" autocomplete="tel">
+        <input class="bq-inp" name="dir" required placeholder="Dirección de envío" autocomplete="street-address">
+        <div class="grid grid-cols-2 gap-2.5"><input class="bq-inp" name="cp" required placeholder="Código postal" autocomplete="postal-code" inputmode="numeric"><input class="bq-inp" name="ciudad" required placeholder="Ciudad" autocomplete="address-level2"></div>
+      </div>
+      <label class="flex items-center gap-2 mt-3 text-sm font-semibold"><input type="checkbox" id="bqFac" class="w-4 h-4"> Necesito factura</label>
+      <div id="bqNifBox" class="hidden mt-2"><input class="bq-inp" id="bqNif" placeholder="NIF / CIF para la factura" autocomplete="off"><p class="text-xs mt-1" style="color:#8b857b">Solo lo pedimos si marcas esta casilla.</p></div>
+
+      <h3 class="text-sm font-bold mt-5 mb-2">Método de pago</h3>
+      <div class="space-y-2" id="bqPays">
+        <button type="button" class="bq-pay" data-pay="bizum" aria-pressed="true"><span class="bq-radio"></span><span class="w-9 h-6 rounded grid place-items-center text-[10px] font-extrabold text-white" style="background:#00c3e3">bizum</span><span>Bizum <b class="ml-1 text-[11px] font-extrabold px-1.5 py-0.5 rounded" style="background:var(--sand)">Más usado</b></span></button>
+        <button type="button" class="bq-pay" data-pay="tarjeta" aria-pressed="false"><span class="bq-radio"></span><span class="w-9 h-6 rounded border grid place-items-center text-[9px] font-bold" style="border-color:var(--line2)">VISA</span><span>Tarjeta · Visa / Mastercard</span></button>
+        <button type="button" class="bq-pay" data-pay="wallet" aria-pressed="false"><span class="bq-radio"></span><span class="w-9 h-6 rounded bg-black text-white grid place-items-center text-[9px] font-bold">Pay</span><span>Apple Pay / Google Pay</span></button>
+        <button type="button" class="bq-pay" data-pay="paypal" aria-pressed="false"><span class="bq-radio"></span><span class="w-9 h-6 rounded border grid place-items-center text-[9px] font-extrabold" style="border-color:var(--line2);color:#003087">PP</span><span>PayPal</span></button>
+      </div>
+      <div id="bqErr" role="alert" class="hidden mt-3 text-sm font-semibold text-red-600"></div>
+      <ul class="mt-5 pt-4 border-t space-y-1.5 text-xs leading-relaxed" style="border-color:var(--line2);color:#55514a">
+        <li><b>Envío en 24/48 h</b> · gratis a partir de 30 €, con seguimiento por WhatsApp.</li>
+        <li><b>Devolución sencilla</b> · 30 días, en cualquiera de nuestras tiendas físicas o por mensajería.</li>
+        <li><b>Pago 100% seguro</b> · conexión cifrada y verificación del banco.</li>
+      </ul>
+    </form>`;
+    const f = body.querySelector('#bqForm');
+    body.querySelector('#bqFac').addEventListener('change', e => body.querySelector('#bqNifBox').classList.toggle('hidden', !e.target.checked));
+    let pay = 'bizum';
+    body.querySelectorAll('[data-pay]').forEach(b => b.addEventListener('click', () => {
+      body.querySelectorAll('[data-pay]').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+      pay = b.dataset.pay;
+    }));
+    foot.innerHTML = `
+      <div class="flex justify-between font-extrabold mb-3"><span>Total</span><span>${eur(total())}</span></div>
+      <button type="button" id="bqPay" class="bq-btn">Pagar ${eur(total())}</button>
+      <p class="text-[11px] text-center mt-2" style="color:#8b857b">Demostración: no se realiza ningún cobro real.</p>`;
+    foot.querySelector('#bqPay').addEventListener('click', () => {
+      const err = body.querySelector('#bqErr');
+      const miss = [...f.querySelectorAll('[required]')].find(i => !i.value.trim() || (i.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value)));
+      if (miss) { err.textContent = 'Revisa este dato: ' + (miss.placeholder || 'campo obligatorio') + '.'; err.classList.remove('hidden'); miss.focus(); return; }
+      if (body.querySelector('#bqFac').checked && !body.querySelector('#bqNif').value.trim()) { err.textContent = 'Escribe el NIF para la factura, o desmarca la casilla.'; err.classList.remove('hidden'); body.querySelector('#bqNif').focus(); return; }
+      done(pay);
+    });
+    openPanel(); body.scrollTop = 0;
+  }
+
+  // ····· Confirmación ·····
+  function done(pay) {
+    const label = { bizum: 'Bizum', tarjeta: 'tarjeta', wallet: 'Apple Pay / Google Pay', paypal: 'PayPal' }[pay] || 'Bizum';
+    const ref = 'ES-' + String(Math.floor(100000 + Math.random() * 899999));
+    ttl.textContent = 'Pedido confirmado';
+    body.innerHTML = `<div class="text-center py-8">
+        <div class="w-16 h-16 rounded-full grid place-items-center mx-auto text-3xl text-white" style="background:${E(ink)}">&#10003;</div>
+        <h2 class="bq-serif text-3xl mt-4">¡Gracias por tu pedido!</h2>
+        <p class="text-sm mt-2" style="color:#55514a">Pago confirmado con <b>${E(label)}</b>. Te hemos enviado el resumen por correo.</p>
+        <p class="mt-4 inline-block rounded-lg px-4 py-2 text-sm font-bold" style="background:var(--sand)">Pedido ${E(ref)}</p>
+        <p class="text-sm mt-4" style="color:#55514a">Sale de nuestro almacén hoy mismo · entrega en 24/48 h.</p>
+        ${waNum ? `<a href="${E(wa('Hola, acabo de hacer el pedido ' + ref + '.'))}" target="_blank" rel="noopener" class="bq-btn2 mt-5 inline-block text-center">Seguir mi pedido por WhatsApp</a>` : ''}
+      </div>`;
+    foot.innerHTML = '<button type="button" id="bqEnd" class="bq-btn">Seguir comprando</button>';
+    foot.querySelector('#bqEnd').addEventListener('click', () => { cart = []; badge(); closePanel(); });
+    openPanel();
+  }
+
+  // La barra fija de la demo sobra en la tienda editorial (y dejaba una imagen sin texto alternativo)
+  const stk = $('#sticky'); if (stk) stk.remove();
+
+  // Red de seguridad: si algo de la demo (por ejemplo el asistente de IA) abre el carrito antiguo,
+  // se cierra y se abre la cesta de la tienda del cliente, para que no haya dos checkouts distintos.
+  const oldCart = $('#cart');
+  if (oldCart && typeof MutationObserver === 'function') {
+    new MutationObserver(() => {
+      if (oldCart.getAttribute('aria-hidden') !== 'false') return;
+      oldCart.setAttribute('aria-hidden', 'true'); oldCart.classList.add('translate-x-full');
+      const o = $('#overlay'); if (o) o.classList.add('hidden');
+      document.body.style.overflow = '';
+      if (!cart.length && P[0]) cart.push({ id: P[0].id, name: P[0].name, img: P[0].img, price: P[0].price, size: P[0].sizes[0] || '', qty: 1 });
+      badge(); cartView();
+    }).observe(oldCart, { attributes: true, attributeFilter: ['aria-hidden'] });
+  }
+
+  // Botón de cesta del menú: se reemplaza el nodo para soltar los antiguos escuchadores de la demo
+  const cb = $('#cartBtn');
+  if (cb) { const n = cb.cloneNode(true); cb.replaceWith(n); n.addEventListener('click', cartView); }
+  badge();
+
+  // Aparición suave
+  function reveal() {
+    // Si el navegador es antiguo (sin IntersectionObserver), se muestra todo de golpe: nunca un cat\u00e1logo invisible
+    if (typeof IntersectionObserver !== 'function') { $$('.bq-fade').forEach(e => e.classList.add('in')); return; }
+    try {
+      const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .06 });
+      $$('.bq-fade').forEach(e => io.observe(e));
+    } catch (e) { $$('.bq-fade').forEach(x => x.classList.add('in')); }
+  }
+  reveal();
+
+  // Metadatos de la pestaña
+  document.title = B.name + ' · ' + H.title;
+})();
+</script>
+
 <script>
 // ③ ARRANQUE: ejecuta la plantilla cuando la configuración ya está lista (de inmediato si no hay slug).
 (() => {
