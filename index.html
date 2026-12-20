@@ -234,14 +234,22 @@ html.ed-m #ed{display:flex!important}
 @media (max-width:767px){.hdr.compact .sw{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ════════════ APARTADOS PUNTUALES · Tienda editorial (solo se activa si el cliente tiene custom_store) ════════════ */
 body.bq{--sand:#F5F2ED;--ink:#18181B;--line2:#E7E2DA}
 body.bq :is(#toast,#tipCloud,#sticky,#tipBtn,.sw,#cart,#overlay){display:none!important}
 body.bq .hdr{background:rgba(255,255,255,.88);border-bottom:1px solid var(--line2)}
 body.bq .nv[aria-current="page"]{background:var(--ink);color:#fff}
-.bq-serif{font-family:'Instrument Serif',Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.01em}
+/* Serif editorial SOLO para titulares grandes: con peso real, nunca apretada ni fina */
+.bq-serif{font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-weight:600;letter-spacing:normal}
+/* Sans limpia para toda la tienda del cliente */
+body.bq{font-family:'Plus Jakarta Sans','Sora',system-ui,-apple-system,'Segoe UI',sans-serif}
+/* Título de producto en tarjetas, buscador y relacionados */
+.bq-ttl{font-family:'Plus Jakarta Sans','Sora',system-ui,sans-serif;font-size:15px;font-weight:600;line-height:1.35;letter-spacing:-.01em;color:#18181B}
+@media(min-width:768px){.bq-ttl{font-size:16px}}
+/* Título de la ficha de producto */
+.bq-pdp-ttl{font-family:'Plus Jakarta Sans','Sora',system-ui,sans-serif;font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:600;line-height:1.18;letter-spacing:-.02em;color:#18181B}
 .bq-eyebrow{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
 .bq-sand{background:var(--sand)}
 .bq-card{background:#fff;border:1px solid var(--line2);border-radius:1rem;overflow:hidden;display:flex;flex-direction:column;height:100%}
@@ -249,7 +257,7 @@ body.bq .nv[aria-current="page"]{background:var(--ink);color:#fff}
 .bq-img{width:100%;aspect-ratio:3/4;object-fit:contain;padding:.6rem;background:#fff;display:block;transition:transform .5s ease}
 .bq-card:hover .bq-img{transform:scale(1.05)}
 /* Titulo a 2 lineas como maximo: un nombre largo nunca descuadra la cuadricula */
-.bq-ttl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;min-height:2.5em}
+.bq-ttl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;min-height:2.7em}
 /* Precio, tallas y boton siempre abajo: todos los botones quedan en la misma linea */
 .bq-meta{margin-top:auto}
 .bq-hero{object-position:center 20%}
@@ -309,6 +317,7 @@ body.bq .hbar{gap:.6rem}
 #bqSearch{position:fixed;left:0;right:0;top:0;z-index:93;background:#fff;border-bottom:1px solid var(--line2);display:none;max-height:100dvh;overflow-y:auto}
 #bqSearch.on{display:block}
 #bqSearch input{width:100%;border:0;outline:0;font-size:1.15rem;padding:1.1rem 0;background:transparent;color:var(--ink)}
+#bqSearch input::-webkit-search-cancel-button,#bqSearch input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
 .bq-res{display:flex;align-items:center;gap:.85rem;width:100%;text-align:left;padding:.6rem;border-radius:.7rem}
 .bq-res:hover{background:var(--sand)}
 .bq-res img{width:3.25rem;height:4rem;object-fit:contain;background:#fff;border:1px solid var(--line2);border-radius:.45rem;flex:none}
@@ -328,6 +337,26 @@ body.bq .hbar{gap:.6rem}
 .bq-sel{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:.5rem 2rem .5rem .9rem;font-size:.82rem;font-weight:600;color:var(--ink);appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 1rem) 54%,calc(100% - .72rem) 54%;background-size:.28rem .28rem,.28rem .28rem;background-repeat:no-repeat}
 .bq-stars{color:#C9A227;letter-spacing:.08em}
 .bq-paychip{display:inline-block;border:1px solid var(--line2);border-radius:.4rem;padding:.25rem .55rem;font-size:.68rem;font-weight:800;letter-spacing:.04em;color:#55514a;background:#fff}
+/* ── Buscador profesional ── */
+#bqSBar{display:none;align-items:center;gap:.6rem;flex:1;max-width:26rem;height:2.6rem;padding:0 .5rem 0 .95rem;border:1px solid var(--line2);background:#fff;border-radius:999px;color:#8b857b;font-size:.875rem;text-align:left;transition:border-color .15s,box-shadow .15s}
+#bqSBar:hover{border-color:#c9c2b6}
+#bqSBar .bq-kbd{margin-left:auto;border:1px solid var(--line2);border-radius:.35rem;padding:.05rem .4rem;font-size:.7rem;font-weight:700;color:#a8a299;background:var(--sand)}
+@media(min-width:1024px){#bqSBar{display:flex}#bqSBtn{display:none}}
+#bqSOv{position:fixed;inset:0;z-index:92;display:none;background:rgba(24,24,27,.28);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+#bqSOv.on{display:block}
+#bqSearch{box-shadow:0 24px 60px -24px rgba(24,24,27,.35)}
+#bqSearch .bq-schip{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:.4rem .85rem;font-size:.8rem;font-weight:600;white-space:nowrap;color:var(--ink)}
+#bqSearch .bq-schip:hover{background:var(--sand)}
+#bqSearch .bq-schip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#bqSRes mark{background:transparent;color:var(--ink);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.bq-res{position:relative;padding-right:3rem}
+.bq-addq{position:absolute;right:.5rem;top:50%;transform:translateY(-50%);width:2.2rem;height:2.2rem;border-radius:999px;border:1px solid var(--line2);background:#fff;display:grid;place-items:center;font-size:1.1rem;font-weight:700;line-height:1}
+.bq-addq:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* ── Globo del asistente: en una sola línea y con cierre ── */
+body.bq #bubble{max-width:none!important;white-space:nowrap;padding:.4rem .4rem .4rem .85rem;font-size:.82rem}
+body.bq #bubble:not(.hidden){display:flex;align-items:center;gap:.5rem}
+body.bq #bubbleX{width:1.4rem;height:1.4rem;border-radius:999px;display:grid;place-items:center;font-size:.85rem;line-height:1;color:#78716c;flex:none}
+body.bq #bubbleX:hover{background:#f5f5f4;color:#18181b}
 /* ── Ficha de producto a página completa ── */
 .bq-crumbs{font-size:.78rem;color:#8b857b;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;min-width:0}
 .bq-crumbs a,.bq-crumbs button{color:#8b857b}
@@ -1945,7 +1974,8 @@ window.CSX = (() => {
     reviews: { avg: '4,8', items: [] },
     contact: { whatsapp: '', phone: '', email: '', address: '', instagram: '' },
     tpv: { on: true, text: 'Stock sincronizado en tiempo real con TPV de tienda física' },
-    legal: { company: '', nif: '' }
+    legal: { company: '', nif: '' },
+    search: { quick: '' }
   });
   let st = EMPTY(), cb = null;
   const arr = k => k === 'reviews' ? st.reviews.items : st[k];
@@ -2011,7 +2041,7 @@ window.CSX = (() => {
       </details>
 
       ${listBlock('slides', 3, 'Slides del hero (pase automático)', '<p class="text-xs text-stone-500 mt-2">Si no añades ninguno, el hero muestra la portada del apartado 2. Con dos o más, se convierte en un pase automático cada 5 segundos.</p>')}
-      ${listBlock('products', 4, 'Catálogo de productos')}
+      ${listBlock('products', 4, 'Catálogo de productos', `<label class="block mt-3"><span class="cs-lb">Accesos rápidos del buscador (separados por comas)</span><input data-p="search" data-k="quick" placeholder="Hombre, Mujer, Jack &amp; Jones, Vero Moda" class="cs-in"></label><p class="text-xs text-stone-500 mt-1">Si lo dejas vacío se generan solos con las categorías y un tramo de precio.</p>`)}
       ${listBlock('stores', 5, 'Tiendas físicas')}
       ${listBlock('reviews', 6, 'Reseñas de clientes', `<div class="mt-3 max-w-[12rem]">${fld('reviews', 'avg', 'Valoración media', '4,8')}</div>`)}
 
@@ -2039,7 +2069,7 @@ window.CSX = (() => {
       </details>`;
 
     $('#csBody').querySelectorAll('[data-p]').forEach(el => {
-      const src = el.dataset.p === 'reviews' ? st.reviews : (st[el.dataset.p] || {});
+      const src = el.dataset.p === 'reviews' ? st.reviews : (st[el.dataset.p] = st[el.dataset.p] || {});
       const v = src[el.dataset.k];
       if (el.type === 'checkbox') el.checked = v !== false; else el.value = v == null ? '' : v;
       el.addEventListener('input', () => {
@@ -2099,7 +2129,8 @@ window.CSX = (() => {
       reviews: { avg: (initial.reviews && initial.reviews.avg) || base.reviews.avg, items: list(initial.reviews && initial.reviews.items, LISTS.reviews.blank) },
       contact: Object.assign(base.contact, initial.contact),
       tpv: Object.assign(base.tpv, initial.tpv),
-      legal: Object.assign(base.legal, initial.legal)
+      legal: Object.assign(base.legal, initial.legal),
+      search: Object.assign(base.search, initial.search)
     } : base;
     cb = onSave;
     paint();
@@ -2259,9 +2290,15 @@ window.CSX = (() => {
   burger.id = 'bqBurger'; burger.type = 'button'; burger.className = 'bq-ico order-1'; burger.setAttribute('aria-label', 'Abrir el menú');
   burger.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';
   hbar.prepend(burger);
+  const lupa = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="flex-none" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>';
+  const sBar = document.createElement('button');
+  sBar.id = 'bqSBar'; sBar.type = 'button'; sBar.className = 'order-3 md:order-3 ml-auto';
+  sBar.setAttribute('aria-label', 'Buscar prendas, tallas, marcas');
+  sBar.innerHTML = lupa + '<span>Buscar prendas, tallas, marcas\u2026</span><span class="bq-kbd" aria-hidden="true">/</span>';
   const sBtn = document.createElement('button');
   sBtn.id = 'bqSBtn'; sBtn.type = 'button'; sBtn.className = 'bq-ico order-2 md:order-4 ml-auto'; sBtn.setAttribute('aria-label', 'Buscar productos');
   sBtn.innerHTML = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>';
+  $('#cartBtn').before(sBar);
   $('#cartBtn').before(sBtn);
 
   // Menú lateral (móvil)
@@ -2278,19 +2315,6 @@ window.CSX = (() => {
     ${waNum ? `<div class="p-3 border-t" style="border-color:var(--line2)"><a href="${E(wa('Hola ' + B.name + ', tengo una consulta.'))}" target="_blank" rel="noopener" class="bq-btn !block text-center">Escríbenos por WhatsApp</a></div>` : ''}`;
   document.body.appendChild(drawer);
 
-  // Buscador en vivo
-  const search = document.createElement('div');
-  search.id = 'bqSearch';
-  search.innerHTML = `<div class="max-w-3xl mx-auto px-4">
-      <div class="flex items-center gap-3 border-b" style="border-color:var(--line2)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="flex-none" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-        <input id="bqSIn" type="search" autocomplete="off" placeholder="Buscar por nombre, categoría o talla…" aria-label="Buscar productos">
-        <button type="button" id="bqSX" class="bq-ico flex-none" aria-label="Cerrar la búsqueda">&#10005;</button>
-      </div>
-      <div id="bqSRes" class="py-3" role="listbox" aria-label="Resultados"></div>
-    </div>`;
-  document.body.appendChild(search);
-
   // ════════ VISTAS ════════
   const stars = n => '<span class="bq-stars" aria-hidden="true">' + '★'.repeat(n) + '<span style="color:#d9d4cb">' + '★'.repeat(5 - n) + '</span></span>';
 
@@ -2300,7 +2324,7 @@ window.CSX = (() => {
       </button>
       <div class="p-3.5 flex flex-col flex-1 min-w-0">
         <p class="bq-eyebrow" style="color:#8b857b">${E(p.cat)}</p>
-        <h3 class="bq-serif text-lg leading-tight mt-1 bq-ttl" title="${E(p.name)}">${E(p.name)}</h3>
+        <h3 class="bq-ttl mt-1.5" title="${E(p.name)}">${E(p.name)}</h3>
         <div class="bq-meta pt-2">
           <p class="font-semibold text-sm">${eur(p.price)}</p>
           ${p.sizes.length ? `<p class="mt-1 text-xs" style="color:#8b857b">Tallas ${E(p.sizes.join(' · '))}</p>` : ''}
@@ -2550,7 +2574,35 @@ window.CSX = (() => {
   }
 
   // ════════ BUSCADOR EN VIVO ════════
-  const sIn = $('#bqSIn'), sRes = $('#bqSRes');
+  const sOv = document.createElement('div'); sOv.id = 'bqSOv'; document.body.appendChild(sOv);
+  const search = document.createElement('div');
+  search.id = 'bqSearch'; search.setAttribute('role', 'dialog'); search.setAttribute('aria-label', 'Buscar en la tienda');
+  search.innerHTML = `<div class="max-w-3xl mx-auto px-4">
+      <div class="flex items-center gap-3 border-b" style="border-color:var(--line2)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="flex-none" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input id="bqSIn" type="search" autocomplete="off" placeholder="Buscar prendas, tallas, marcas…" aria-label="Buscar prendas, tallas, marcas">
+        <button type="button" id="bqSX" class="bq-ico flex-none" aria-label="Cerrar la búsqueda">&#10005;</button>
+      </div>
+      <div id="bqSChips" class="flex flex-wrap gap-2 pt-3.5"></div>
+      <div id="bqSRes" class="py-3" role="listbox" aria-label="Resultados"></div>
+    </div>`;
+  document.body.appendChild(search);
+
+  const sIn = $('#bqSIn'), sRes = $('#bqSRes'), sChips = $('#bqSChips');
+
+  // Accesos rápidos: los que escriba el cliente en el CMS o, si no, categorías + un tramo de precio
+  const QUICK = (() => {
+    const custom = String((CS.search && CS.search.quick) || '').split(/[,;\n]+/).map(s => s.trim()).filter(Boolean);
+    if (custom.length) return custom.slice(0, 6).map(t => ({ t }));
+    const chips = CATS.slice(0, 4).map(c => ({ t: c }));
+    const pr = P.map(x => x.price).filter(n => n > 0).sort((a, b) => a - b);
+    if (pr.length > 2) {
+      const corte = Math.ceil(pr[Math.floor(pr.length * 0.45)] / 5) * 5;
+      if (pr.some(n => n <= corte) && pr.some(n => n > corte)) chips.push({ t: 'Menos de ' + corte + ' €', max: corte });
+    }
+    return chips;
+  })();
+
   const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   // Tolerante a erratas y a singulares/plurales: "bota" encuentra "botín", "camisas" encuentra "camisa"
   const lev = (a, b) => {
@@ -2560,33 +2612,96 @@ window.CSX = (() => {
       d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
     return d[a.length][b.length];
   };
+  const hay = p => norm(p.name + ' ' + p.cat + ' ' + p.desc + ' ' + p.sizes.join(' '));
   function match(p, v) {
-    const hay = norm(p.name + ' ' + p.cat + ' ' + p.sizes.join(' '));
-    const words = hay.split(/[\s,\-/]+/).filter(Boolean);
+    const t0 = hay(p), words = t0.split(/[\s,\-/]+/).filter(Boolean);
     return v.split(/\s+/).filter(Boolean).every(t =>
-      hay.includes(t) || words.some(w => w.startsWith(t)) ||
+      t0.includes(t) || words.some(w => w.startsWith(t)) ||
       (t.length > 3 && words.some(w => lev(t, w.slice(0, t.length)) <= 1)));
   }
-  function openSearch() { search.classList.add('on'); document.body.style.overflow = 'hidden'; sIn.value = ''; paintSearch(); setTimeout(() => sIn.focus(), 60); }
-  function closeSearch() { search.classList.remove('on'); if (!drawer.classList.contains('on') && !panel.classList.contains('on')) document.body.style.overflow = ''; }
-  function paintSearch() {
-    const v = norm(sIn.value.trim());
-    const list = v ? P.filter(p => match(p, v)) : P.slice(0, 6);
-    sRes.innerHTML = (v && !list.length)
-      ? `<p class="text-sm py-6 text-center" style="color:#8b857b">Sin resultados para «${E(sIn.value.trim())}». Prueba con una categoría (${E(CATS.slice(0, 2).join(', '))}) o una talla.</p>`
-      : `<p class="bq-eyebrow py-2" style="color:#8b857b">${v ? list.length + (list.length === 1 ? ' resultado' : ' resultados') : 'Sugerencias'}</p>`
-        + list.map(p => `<button type="button" class="bq-res" data-open="${p.id}" role="option">
-            <img class="bq-im" src="${E(p.img)}" alt="" loading="lazy" decoding="async">
-            <span class="min-w-0 flex-1">
-              <span class="block bq-eyebrow" style="color:#8b857b">${E(p.cat)}</span>
-              <span class="block font-semibold text-sm truncate">${E(p.name)}</span>
-              <span class="block text-sm mt-0.5">${eur(p.price)}${p.sizes.length ? ' <span style="color:#8b857b">· ' + E(p.sizes.join(' · ')) + '</span>' : ''}</span>
-            </span></button>`).join('');
+  // Resalta el texto coincidente respetando tildes y mayúsculas del original
+  function hl(txt, toks) {
+    if (!toks.length) return E(txt);
+    const flat = [...txt].map(c => (c.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase() || c)[0]).join('');
+    const mark = new Array(txt.length).fill(false);
+    toks.forEach(t => { let i = flat.indexOf(t); while (i > -1 && t) { for (let k = i; k < i + t.length; k++) mark[k] = true; i = flat.indexOf(t, i + t.length); } });
+    let out = '', open = false;
+    for (let i = 0; i < txt.length; i++) {
+      if (mark[i] && !open) { out += '<mark>'; open = true; }
+      else if (!mark[i] && open) { out += '</mark>'; open = false; }
+      out += E(txt[i]);
+    }
+    return out + (open ? '</mark>' : '');
   }
-  sIn.addEventListener('input', paintSearch);
+
+  let maxP = 0;
+  function openSearch() {
+    search.classList.add('on'); sOv.classList.add('on');
+    document.body.style.overflow = 'hidden';
+    sIn.value = ''; maxP = 0; paintSearch();
+    setTimeout(() => sIn.focus(), 60);
+  }
+  function closeSearch() {
+    search.classList.remove('on'); sOv.classList.remove('on');
+    if (!drawer.classList.contains('on') && !panel.classList.contains('on')) document.body.style.overflow = '';
+  }
+  function paintSearch() {
+    const raw = sIn.value.trim(), v = norm(raw);
+    const toks = v.split(/\s+/).filter(Boolean);
+    let list = v ? P.filter(p => match(p, v)) : P.slice();
+    if (maxP) list = list.filter(p => p.price <= maxP);
+    const filtrando = !!v || !!maxP;
+
+    sChips.innerHTML = QUICK.map(c => `<button type="button" class="bq-schip" data-chip="${E(c.t)}"${c.max ? ` data-max="${c.max}"` : ''} aria-pressed="${c.max ? maxP === c.max : norm(c.t) === v}">${E(c.t)}</button>`).join('');
+    sChips.style.display = filtrando && !maxP ? 'none' : 'flex';
+
+    if (!list.length) {
+      sRes.innerHTML = `<div class="text-center py-10">
+          <p class="bq-serif text-2xl">No encontramos prendas para «${E(raw || (maxP ? 'menos de ' + maxP + ' €' : ''))}»</p>
+          <p class="text-sm mt-2" style="color:#8b857b">Prueba con otra búsqueda, con una categoría (${E(CATS.slice(0, 2).join(', '))}) o con una talla.</p>
+          <a href="#tienda" data-sclose class="bq-btn !w-auto inline-block mt-5">Ver toda la tienda</a>
+        </div>`;
+    } else {
+      sRes.innerHTML = `<p class="bq-eyebrow py-2" style="color:#8b857b">${filtrando ? list.length + (list.length === 1 ? ' resultado' : ' resultados') : 'Sugerencias'}</p>`
+        + list.slice(0, 8).map(p => `<div class="bq-res">
+            <button type="button" class="flex items-center gap-3.5 text-left w-full" data-open="${p.id}" role="option">
+              <img class="bq-im" src="${E(p.gallery[0])}" alt="" loading="lazy" decoding="async">
+              <span class="min-w-0 flex-1">
+                <span class="block bq-eyebrow" style="color:#8b857b">${hl(p.cat, toks)}</span>
+                <span class="block bq-ttl !min-h-0" style="-webkit-line-clamp:1">${hl(p.name, toks)}</span>
+                <span class="block text-sm mt-0.5 font-semibold">${eur(p.price)}${p.sizes.length ? ' <span class="font-normal" style="color:#8b857b">· ' + E(p.sizes.join(' · ')) + '</span>' : ''}</span>
+              </span></button>
+            <button type="button" class="bq-addq" data-add="${p.id}" aria-label="Añadir ${E(p.name)} a la cesta" title="Añadir a la cesta">+</button>
+          </div>`).join('')
+        + (list.length > 8 ? `<p class="text-center pt-2"><a href="#tienda" data-sclose class="text-sm font-semibold underline">Ver los ${list.length} resultados en la tienda</a></p>` : '');
+    }
+    sRes.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', e => {
+      e.stopPropagation();
+      const p = P.find(x => x.id === +b.dataset.add); if (!p) return;
+      const size = p.sizes[0] || '';
+      const k = cart.find(i => i.id === p.id && i.size === size);
+      if (k) k.qty++; else cart.push({ id: p.id, name: p.name, img: p.gallery[0], price: p.price, size, qty: 1 });
+      badge(); closeSearch(); cartView();
+    }));
+  }
+  sChips.addEventListener('click', e => {
+    const b = e.target.closest('[data-chip]'); if (!b) return;
+    if (b.dataset.max) { maxP = maxP === +b.dataset.max ? 0 : +b.dataset.max; sIn.value = ''; }
+    else { maxP = 0; sIn.value = norm(b.dataset.chip) === norm(sIn.value.trim()) ? '' : b.dataset.chip; }
+    paintSearch(); sIn.focus();
+  });
+  sIn.addEventListener('input', () => { if (sIn.value.trim()) maxP = 0; paintSearch(); });
   sBtn.addEventListener('click', openSearch);
+  sBar.addEventListener('click', openSearch);
   $('#bqSX').addEventListener('click', closeSearch);
-  sIn.addEventListener('keydown', e => { if (e.key === 'Escape') closeSearch(); });
+  sOv.addEventListener('click', closeSearch);
+  search.addEventListener('click', e => { if (e.target.closest('[data-sclose]')) closeSearch(); });
+  sIn.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); closeSearch(); } });
+  document.addEventListener('keydown', e => {
+    if (e.key !== '/' || search.classList.contains('on')) return;
+    if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || document.activeElement.isContentEditable) return;
+    e.preventDefault(); openSearch();
+  });
 
   // ════════ MENÚ LATERAL ════════
   function openDrawer() { drawer.classList.add('on'); drawer.setAttribute('aria-hidden', 'false'); ov.style.display = 'block'; document.body.style.overflow = 'hidden'; }
@@ -2760,7 +2875,7 @@ window.CSX = (() => {
 
         <div class="bq-fade">
           <p class="bq-eyebrow" style="color:#8b857b">${E(p.cat)}</p>
-          <h1 class="bq-serif text-4xl md:text-5xl leading-[1.08] mt-1.5">${E(p.name)}</h1>
+          <h1 class="bq-pdp-ttl mt-1.5">${E(p.name)}</h1>
           <p class="text-2xl font-semibold mt-4">${eur(p.price)} <span class="text-xs font-normal ml-1" style="color:#8b857b">IVA incluido</span></p>
           ${TPV.on ? `<p class="bq-tpv mt-3">&#9679; Stock sincronizado en tiempo real con tienda física</p>` : ''}
 
@@ -2971,6 +3086,18 @@ window.CSX = (() => {
     a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', 'Escribir por WhatsApp');
     a.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.3 14c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.2-4.3-3.9-4.5-4.1-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2 0 .4-.1.5l-.3.4c-.1.1-.3.3-.1.6.1.2.6 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.2.2.1.4.1.5-.1l.7-.8c.2-.2.4-.1.6 0l1.8.9c.2.1.4.2.4.3.1.2.1.7-.1 1.3Z"/></svg>';
     document.body.appendChild(a);
+  }
+
+  // Globo del asistente: en una sola línea, con botón de cerrar y clic para abrir el chat
+  const bub = $('#bubble');
+  if (bub) {
+    const bx = document.createElement('button');
+    bx.id = 'bubbleX'; bx.type = 'button'; bx.setAttribute('aria-label', 'Cerrar el aviso del asistente');
+    bx.textContent = '\u2715';
+    bx.addEventListener('click', e => { e.stopPropagation(); bub.classList.add('hidden'); const n = $('#notif'); if (n) n.classList.add('hidden'); });
+    bub.appendChild(bx);
+    bub.style.cursor = 'pointer';
+    bub.addEventListener('click', () => { const f = $('#fab'); if (f) f.click(); });
   }
 
   // La barra fija de la demo sobra en la tienda editorial (y dejaba una imagen sin texto alternativo)

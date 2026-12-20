@@ -84,3 +84,19 @@ puede interesar» con otros cuatro productos del catálogo.
 
 Las fotos adicionales se añaden en «Apartados puntuales» → Catálogo → *Más fotos para la ficha*, una URL
 por línea. Un producto con una sola foto sigue funcionando igual.
+
+## Tipografía y buscador
+
+La tienda del cliente usa **Plus Jakarta Sans** para la interfaz y los títulos de producto (15–16 px, peso
+600), y reserva **Playfair Display** (peso 600) para los titulares grandes: el H1 del hero y los H2 de
+sección. El título de la ficha de producto va también en la sans, a tamaño grande.
+
+El buscador aparece en escritorio como una barra tipo píldora en la cabecera (con atajo de teclado `/`) y en
+móvil como icono de lupa que despliega la barra a ancho completo. Al abrirlo muestra accesos rápidos
+clicables y, al escribir, filtra en tiempo real por nombre, categoría, descripción o talla, resaltando la
+coincidencia. Cada resultado abre la ficha o se añade a la cesta con el botón `+`. Se cierra con `Esc` o
+pulsando fuera.
+
+Los accesos rápidos se escriben en «Apartados puntuales» → Catálogo → *Accesos rápidos del buscador*
+(separados por comas). Si se dejan vacíos, se generan solos con las categorías del catálogo y un tramo de
+precio calculado a partir de los precios guardados.
