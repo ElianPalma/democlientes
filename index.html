@@ -337,6 +337,26 @@ body.bq .hbar{gap:.6rem}
 .bq-sel{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:.5rem 2rem .5rem .9rem;font-size:.82rem;font-weight:600;color:var(--ink);appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 1rem) 54%,calc(100% - .72rem) 54%;background-size:.28rem .28rem,.28rem .28rem;background-repeat:no-repeat}
 .bq-stars{color:#C9A227;letter-spacing:.08em}
 .bq-paychip{display:inline-block;border:1px solid var(--line2);border-radius:.4rem;padding:.25rem .55rem;font-size:.68rem;font-weight:800;letter-spacing:.04em;color:#55514a;background:#fff}
+/* ── Carrito y checkout a página completa ── */
+.bq-prog{height:6px;border-radius:999px;background:var(--line2);overflow:hidden}
+.bq-prog i{display:block;height:100%;background:var(--ink);border-radius:999px;transition:width .4s ease}
+.bq-line{display:grid;grid-template-columns:5.5rem 1fr auto;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--line2);align-items:start}
+.bq-line img{width:5.5rem;height:6.75rem;object-fit:contain;background:#fff;border:1px solid var(--line2);border-radius:.6rem;padding:.25rem}
+@media(max-width:640px){.bq-line{grid-template-columns:4.5rem 1fr;gap:.85rem}.bq-line img{width:4.5rem;height:5.5rem}.bq-line .bq-lsum{grid-column:2;text-align:left}}
+.bq-sum{background:var(--sand);border-radius:1rem;padding:1.4rem}
+@media(min-width:1024px){.bq-sumw{position:sticky;top:5.5rem}}
+.bq-dl{display:flex;justify-content:space-between;gap:1rem;font-size:.9rem;padding:.3rem 0}
+.bq-dl.bq-tot{font-size:1.05rem;font-weight:800;border-top:1px solid var(--line2);margin-top:.6rem;padding-top:.8rem}
+.bq-cupon{display:flex;gap:.5rem}
+.bq-cupon input{flex:1;min-width:0;text-transform:uppercase}
+.bq-ship{display:block;width:100%;text-align:left;border:1px solid var(--line2);background:#fff;border-radius:.8rem;padding:.85rem 1rem;cursor:pointer}
+.bq-ship[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.bq-fs{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8b857b}
+.bq-cnt{display:inline-flex;align-items:center;border:1px solid var(--line2);border-radius:999px;overflow:hidden}
+.bq-cnt button{width:2.1rem;height:2.1rem;font-weight:700}
+.bq-cnt button:hover{background:var(--sand)}
+.bq-cnt span{min-width:1.9rem;text-align:center;font-weight:700;font-size:.85rem}
+.bq-secure{display:flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:600;color:#3f6212;background:#f2f7e8;border:1px solid #dbe8c4;border-radius:.6rem;padding:.55rem .8rem}
 /* ── Buscador profesional ── */
 #bqSBar{display:none;align-items:center;gap:.6rem;flex:1;max-width:26rem;height:2.6rem;padding:0 .5rem 0 .95rem;border:1px solid var(--line2);background:#fff;border-radius:999px;color:#8b857b;font-size:.875rem;text-align:left;transition:border-color .15s,box-shadow .15s}
 #bqSBar:hover{border-color:#c9c2b6}
@@ -1934,14 +1954,14 @@ window.CSX = (() => {
 
   // ── Listas repetibles: una sola plantilla para slides, productos, tiendas y reseñas ──
   const LISTS = {
-    slides: { one: 'Slide', add: '+ Añadir slide', empty: 'Sin slides propios: se usará la portada del apartado 2.',
-      f: [{ k: 'img', l: 'URL de la imagen', p: 'https://…', full: 1 },
-          { k: 'eyebrow', l: 'Etiqueta superior', p: 'Nueva temporada' },
-          { k: 'title', l: 'Título', p: 'Nueva Colección' },
-          { k: 'subtitle', l: 'Subtítulo', p: 'Piezas seleccionadas para esta temporada', full: 1 },
-          { k: 'cta', l: 'Texto del botón', p: 'Ver la colección' },
-          { k: 'link', l: 'Enlace del botón', p: '#tienda' }],
-      blank: { img: '', eyebrow: '', title: '', subtitle: '', cta: 'Ver la colección', link: '#tienda' } },
+    slides: { one: 'Portada', add: '+ Añadir otra portada', min: 2, empty: '',
+      f: [{ k: 'img', l: '1 · URL de imagen', p: 'https://…', full: 1 },
+          { k: 'eyebrow', l: '2 · Etiqueta superior', p: 'BIJOUX MODA' },
+          { k: 'title', l: '3 · Título principal', p: 'Mujer' },
+          { k: 'subtitle', l: '4 · Subtítulo', p: 'Colección 2026' },
+          { k: 'cta', l: '5 · Texto del botón', p: 'Ver colección Mujer' },
+          { k: 'goCat', l: '6 · Categoría destino del botón', t: 'select', o: ['Todo'].concat(CATS) }],
+      blank: { img: '', eyebrow: '', title: '', subtitle: '', cta: '', goCat: 'Todo' } },
     products: { one: 'Producto', add: '+ Añadir producto', empty: 'Todavía no hay productos. Añade al menos uno para activar la tienda personalizada.',
       f: [{ k: 'img', l: 'URL de la imagen', p: 'https://…', full: 1 },
           { k: 'name', l: 'Nombre comercial (sin códigos de TPV)', p: 'Vestido midi plisado' },
@@ -1987,7 +2007,7 @@ window.CSX = (() => {
     const L = LISTS[list];
     return `<div class="cs-sec !bg-white" data-list="${list}" data-row="${i}">
       <div class="flex items-center justify-between mb-2"><p class="font-bold text-sm">${L.one} ${i + 1}</p>
-      <span class="flex gap-1"><button type="button" data-mv="-1" class="w-7 h-7 rounded-lg border border-stone-300 text-xs" aria-label="Subir">&#8593;</button><button type="button" data-mv="1" class="w-7 h-7 rounded-lg border border-stone-300 text-xs" aria-label="Bajar">&#8595;</button><button type="button" data-del class="w-7 h-7 rounded-lg border border-red-300 text-red-600 text-xs" aria-label="Eliminar">&#10005;</button></span></div>
+      <span class="flex gap-1"><button type="button" data-mv="-1" class="w-7 h-7 rounded-lg border border-stone-300 text-xs" aria-label="Subir">&#8593;</button><button type="button" data-mv="1" class="w-7 h-7 rounded-lg border border-stone-300 text-xs" aria-label="Bajar">&#8595;</button>${i < (L.min || 0) ? '' : '<button type="button" data-del class="w-7 h-7 rounded-lg border border-red-300 text-red-600 text-xs" aria-label="Eliminar">&#10005;</button>'}</span></div>
       <div class="grid sm:grid-cols-2 gap-2.5">${L.f.map(f => {
         const v = it[f.k] == null ? '' : it[f.k];
         const inner = f.t === 'area' ? `<textarea data-f="${f.k}" rows="2" placeholder="${E(f.p || '')}" class="cs-in">${E(v)}</textarea>`
@@ -2003,7 +2023,8 @@ window.CSX = (() => {
     box.querySelectorAll('[data-row]').forEach(row => {
       const i = +row.dataset.row;
       row.querySelectorAll('[data-f]').forEach(el => el.addEventListener('input', () => { items[i][el.dataset.f] = el.value; }));
-      row.querySelector('[data-del]').addEventListener('click', () => { items.splice(i, 1); paintList(list); });
+      const del = row.querySelector('[data-del]');
+      if (del) del.addEventListener('click', () => { items.splice(i, 1); paintList(list); });
       row.querySelectorAll('[data-mv]').forEach(b => b.addEventListener('click', () => {
         const j = i + (+b.dataset.mv);
         if (j < 0 || j >= items.length) return;
@@ -2028,24 +2049,16 @@ window.CSX = (() => {
           ${col('brand', 'primary', 'Color primario (texto y botones)')}
           ${col('brand', 'secondary', 'Color secundario (fondos suaves)')}
         </div>
+        <label class="block mt-3"><span class="cs-lb">Texto de la barra superior</span><input data-p="hero" data-k="topbar" class="cs-in"></label>
         <p class="text-xs text-stone-500 mt-2">Paleta editorial por defecto: blanco #FFFFFF · antracita #18181B · arena #F5F2ED.</p>
       </details>
 
-      <details open class="cs-sec"><summary class="font-extrabold text-sm cursor-pointer">2 · Portada principal</summary>
-        <div class="grid sm:grid-cols-2 gap-2.5 mt-3">
-          <label class="block sm:col-span-2"><span class="cs-lb">URL de la imagen principal</span><input data-p="hero" data-k="img" placeholder="https://…" class="cs-in"></label>
-          ${fld('hero', 'title', 'Título de campaña', 'Nueva Colección')}
-          ${fld('hero', 'subtitle', 'Subtítulo', 'Piezas seleccionadas para esta temporada')}
-          <label class="block sm:col-span-2"><span class="cs-lb">Texto de la barra superior</span><input data-p="hero" data-k="topbar" class="cs-in"></label>
-        </div>
-      </details>
+      ${listBlock('slides', 2, 'Portadas (Hero Slider)', '<p class="text-xs text-stone-500 mt-2">Rellena la <b>Portada 1</b> para una portada fija. Si rellenas también la <b>Portada 2</b>, el inicio alterna entre ambas cada 5 segundos, con flechas y puntos. Una portada cuenta si tiene imagen o título.</p>')}
+      ${listBlock('products', 3, 'Catálogo de productos', `<label class="block mt-3"><span class="cs-lb">Accesos rápidos del buscador (separados por comas)</span><input data-p="search" data-k="quick" placeholder="Hombre, Mujer, Jack &amp; Jones, Vero Moda" class="cs-in"></label><p class="text-xs text-stone-500 mt-1">Si lo dejas vacío se generan solos con las categorías y un tramo de precio.</p>`)}
+      ${listBlock('stores', 4, 'Tiendas físicas')}
+      ${listBlock('reviews', 5, 'Reseñas de clientes', `<div class="mt-3 max-w-[12rem]">${fld('reviews', 'avg', 'Valoración media', '4,8')}</div>`)}
 
-      ${listBlock('slides', 3, 'Slides del hero (pase automático)', '<p class="text-xs text-stone-500 mt-2">Si no añades ninguno, el hero muestra la portada del apartado 2. Con dos o más, se convierte en un pase automático cada 5 segundos.</p>')}
-      ${listBlock('products', 4, 'Catálogo de productos', `<label class="block mt-3"><span class="cs-lb">Accesos rápidos del buscador (separados por comas)</span><input data-p="search" data-k="quick" placeholder="Hombre, Mujer, Jack &amp; Jones, Vero Moda" class="cs-in"></label><p class="text-xs text-stone-500 mt-1">Si lo dejas vacío se generan solos con las categorías y un tramo de precio.</p>`)}
-      ${listBlock('stores', 5, 'Tiendas físicas')}
-      ${listBlock('reviews', 6, 'Reseñas de clientes', `<div class="mt-3 max-w-[12rem]">${fld('reviews', 'avg', 'Valoración media', '4,8')}</div>`)}
-
-      <details class="cs-sec"><summary class="font-extrabold text-sm cursor-pointer">7 · Contacto y redes</summary>
+      <details class="cs-sec"><summary class="font-extrabold text-sm cursor-pointer">6 · Contacto y redes</summary>
         <div class="grid sm:grid-cols-2 gap-2.5 mt-3">
           ${fld('contact', 'whatsapp', 'WhatsApp (con prefijo)', '+34 600 000 000', 'tel')}
           ${fld('contact', 'phone', 'Teléfono clicable', '+34 964 00 00 00', 'tel')}
@@ -2055,12 +2068,12 @@ window.CSX = (() => {
         </div>
       </details>
 
-      <details class="cs-sec"><summary class="font-extrabold text-sm cursor-pointer">8 · Sincronización con TPV</summary>
+      <details class="cs-sec"><summary class="font-extrabold text-sm cursor-pointer">7 · Sincronización con TPV</summary>
         <label class="flex items-center gap-2 text-sm font-semibold mt-3"><input type="checkbox" data-p="tpv" data-k="on" class="w-4 h-4"> Mostrar el aviso de stock sincronizado en la ficha de producto</label>
         <label class="block mt-2.5"><span class="cs-lb">Texto del aviso</span><input data-p="tpv" data-k="text" class="cs-in"></label>
       </details>
 
-      <details class="cs-sec"><summary class="font-extrabold text-sm cursor-pointer">9 · Datos para los textos legales</summary>
+      <details class="cs-sec"><summary class="font-extrabold text-sm cursor-pointer">8 · Datos para los textos legales</summary>
         <p class="text-xs text-stone-500 mt-2">Con estos datos se rellenan el Aviso Legal, la Política de Privacidad, la de Cookies y las Condiciones de compra del pie. Si los dejas vacíos se usa el nombre de la marca.</p>
         <div class="grid sm:grid-cols-2 gap-2.5 mt-3">
           ${fld('legal', 'company', 'Razón social', 'Bijoux Moda, S.L.')}
@@ -2123,7 +2136,7 @@ window.CSX = (() => {
       on: !!initial.on,
       brand: Object.assign(base.brand, initial.brand),
       hero: Object.assign(base.hero, initial.hero),
-      slides: list(initial.slides, LISTS.slides.blank),
+      slides: list(initial.slides, LISTS.slides.blank),   // se rellena hasta el mínimo justo debajo
       products: list(initial.products, LISTS.products.blank),
       stores: list(initial.stores, LISTS.stores.blank),
       reviews: { avg: (initial.reviews && initial.reviews.avg) || base.reviews.avg, items: list(initial.reviews && initial.reviews.items, LISTS.reviews.blank) },
@@ -2132,6 +2145,10 @@ window.CSX = (() => {
       legal: Object.assign(base.legal, initial.legal),
       search: Object.assign(base.search, initial.search)
     } : base;
+    Object.keys(LISTS).forEach(k => {   // bloques fijos siempre visibles (Portada 1 y Portada 2)
+      const min = LISTS[k].min || 0, a = k === 'reviews' ? st.reviews.items : st[k];
+      while (a.length < min) a.push(Object.assign({}, LISTS[k].blank));
+    });
     cb = onSave;
     paint();
     $('#csOn').checked = !!st.on;
@@ -2146,6 +2163,11 @@ window.CSX = (() => {
     $('#csOk').addEventListener('click', () => {
       st.products = st.products.filter(p => (p.name || '').trim());
       st.slides = st.slides.filter(s => (s.img || '').trim() || (s.title || '').trim());
+      if (st.slides[0]) {   // la Portada 1 se refleja en "hero": así la vista previa al compartir sigue funcionando
+        st.hero.img = st.slides[0].img || st.hero.img;
+        st.hero.title = st.slides[0].title || st.hero.title;
+        st.hero.subtitle = st.slides[0].subtitle || '';
+      }
       st.stores = st.stores.filter(s => (s.name || '').trim() || (s.address || '').trim());
       st.reviews.items = st.reviews.items.filter(r => (r.text || '').trim());
       st.on = $('#csOn').checked && st.products.length > 0;
@@ -2228,11 +2250,16 @@ window.CSX = (() => {
   // Slides: lo guardado en el CMS y, si no hay nada, la portada de siempre (compatibilidad con demos antiguas)
   let SL = (Array.isArray(CS.slides) ? CS.slides : []).filter(s => s && (s.img || s.title));
   if (!SL.length) SL = [{ img: H.img, eyebrow: B.tagline || B.name, title: H.title, subtitle: H.subtitle, cta: 'Ver la colección', link: '#tienda' }];
-  SL = SL.map(s => ({
-    img: img(s.img || H.img), eyebrow: (s.eyebrow || '').trim() || B.tagline || B.name,
-    title: (s.title || '').trim() || H.title || 'Nueva Colección', subtitle: (s.subtitle || '').trim(),
-    cta: (s.cta || '').trim() || 'Ver la colección', link: (s.link || '').trim() || '#tienda'
-  }));
+  SL = SL.map(s => {
+    const cat = (s.goCat || '').trim();
+    return {
+      img: img(s.img || H.img), eyebrow: (s.eyebrow || '').trim() || B.tagline || B.name,
+      title: (s.title || '').trim() || H.title || 'Nueva Colección', subtitle: (s.subtitle || '').trim(),
+      cta: (s.cta || '').trim() || 'Ver la colección',
+      cat: cat && cat !== 'Todo' && CATS.includes(cat) ? cat : '',
+      link: (s.link || '').trim() || '#tienda'
+    };
+  });
 
   // Tiendas físicas: si no hay lista, la dirección de contacto hace de tienda única
   let ST = (Array.isArray(CS.stores) ? CS.stores : []).filter(s => s && (s.name || s.address));
@@ -2381,7 +2408,9 @@ window.CSX = (() => {
                 ? `<h1 class="bq-serif text-5xl md:text-7xl leading-[1.02] mt-2">${E(s.title)}</h1>`
                 : `<p class="bq-serif text-5xl md:text-7xl leading-[1.02] mt-2">${E(s.title)}</p>`}
               ${s.subtitle ? `<p class="mt-3 max-w-md text-sm md:text-base opacity-95">${E(s.subtitle)}</p>` : ''}
-              <a href="${E(s.link)}" class="inline-block mt-6 rounded-full bg-white text-black px-7 py-3.5 font-bold text-sm">${E(s.cta)}</a>
+              ${s.cat
+                ? `<button type="button" data-catgo="${E(s.cat)}" class="inline-block mt-6 rounded-full bg-white text-black px-7 py-3.5 font-bold text-sm">${E(s.cta)}</button>`
+                : `<a href="${E(s.link)}" class="inline-block mt-6 rounded-full bg-white text-black px-7 py-3.5 font-bold text-sm">${E(s.cta)}</a>`}
             </div></div>`).join('')}
           ${SL.length > 1 ? `<button type="button" class="bq-arrow left-3" data-sl="-1" aria-label="Slide anterior">&#8249;</button>
           <button type="button" class="bq-arrow right-3" data-sl="1" aria-label="Slide siguiente">&#8250;</button>
@@ -2472,20 +2501,29 @@ window.CSX = (() => {
   const host = $('#v-tienda');
   let view = '', curPid = null, slideTimer = null, pendingCat = '';
 
+  const TITULOS = { tienda: 'La colección', contacto: 'Contacto', carrito: 'Mi carrito', checkout: 'Finalizar compra', gracias: 'Pedido confirmado' };
   function render(v, pid) {
     if (v === view && !(v === 'producto' && pid !== curPid)) return;
     const prod = v === 'producto' ? P.find(x => x.id === pid) : null;
     if (v === 'producto' && !prod) { location.hash = '#tienda'; return; }   // enlace a un producto que ya no existe
+    if (v === 'checkout' && !cart.length) { location.hash = '#carrito'; return; }
+    if (v === 'gracias' && !pedido) { location.hash = '#inicio'; return; }
     view = v; curPid = prod ? prod.id : null;
     if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
-    host.innerHTML = prod ? viewProducto(prod) : v === 'tienda' ? viewTienda() : v === 'contacto' ? viewContacto() : viewInicio();
+    host.innerHTML = prod ? viewProducto(prod)
+      : v === 'tienda' ? viewTienda() : v === 'contacto' ? viewContacto()
+      : v === 'carrito' ? viewCarrito() : v === 'checkout' ? viewCheckout() : v === 'gracias' ? viewGracias()
+      : viewInicio();
     const act = v === 'producto' ? 'tienda' : v;
     $$('.bq-nav a[data-v], #bqDrawer a[data-v]').forEach(a => a.setAttribute('aria-current', a.dataset.v === act ? 'page' : 'false'));
     if (v === 'inicio') slider();
     if (v === 'tienda') filtros();
     if (v === 'contacto') contacto();
+    if (v === 'carrito') carrito();
+    if (v === 'checkout') checkout();
+    if (v === 'gracias') { cart = []; badge(); }
     if (prod) producto(prod);
-    document.title = (prod ? prod.name : v === 'tienda' ? 'La colecci\u00f3n' : v === 'contacto' ? 'Contacto' : SL[0].title) + ' \u00b7 ' + B.name;
+    document.title = (prod ? prod.name : TITULOS[v] || SL[0].title) + ' · ' + B.name;
     try { scrollTo(0, 0); } catch (e) {}
     reveal();
   }
@@ -2493,13 +2531,12 @@ window.CSX = (() => {
     const s = (location.hash || '').slice(1);
     const m = /^producto-(\d+)$/.exec(s);
     if (m) return ['producto', +m[1]];
-    if (s === 'tienda') return ['tienda', null];
-    if (s === 'contacto') return ['contacto', null];
+    if (s === 'tienda' || s === 'contacto' || s === 'carrito' || s === 'checkout' || s === 'gracias') return [s, null];
     if (s === 'panel' || s === 'flujo') return [view || 'inicio', curPid];   // las vistas de la demo no cambian la tienda
     return ['inicio', null];
   }
   const go = () => { const r = hashRoute(); render(r[0], r[1]); };
-  addEventListener('hashchange', () => { go(); closeDrawer(); closeSearch(); closeTallas(); });
+  addEventListener('hashchange', () => { go(); closeDrawer(); closeSearch(); closeTallas(); closePanel(); });
   go();
   // Migas de pan: la categoría lleva a la Tienda ya filtrada
   document.addEventListener('click', e => {
@@ -2720,7 +2757,6 @@ window.CSX = (() => {
 
   let cart = [];
   const nCart = () => cart.reduce((a, i) => a + i.qty, 0);
-  const total = () => cart.reduce((a, i) => a + i.price * i.qty, 0);
   function badge() {
     const c = $('#cartCount'); if (!c) return;
     c.textContent = nCart(); c.classList.toggle('hidden', !nCart());
@@ -2768,83 +2804,292 @@ window.CSX = (() => {
         </div>
         <p class="font-semibold text-sm">${eur(i.price * i.qty)}</p>
       </div>`).join('') +
-      `<dl class="mt-4 text-sm space-y-2"><div class="flex justify-between"><dt style="color:#8b857b">Subtotal</dt><dd>${eur(total())}</dd></div>
-       <div class="flex justify-between"><dt style="color:#8b857b">Envío</dt><dd class="font-semibold">Gratis · 24/48 h</dd></div></dl>`;
+      `<dl class="mt-4 text-sm space-y-2"><div class="flex justify-between"><dt style="color:#8b857b">Subtotal</dt><dd>${eur(totals().sub)}</dd></div>
+       <div class="flex justify-between"><dt style="color:#8b857b">Envío</dt><dd class="font-semibold">${totals().ship ? eur(totals().ship) : 'Gratis · 24/48 h'}</dd></div></dl>`;
     body.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => {
       const i = cart[+b.dataset.q]; i.qty += +b.dataset.d;
       if (i.qty < 1) cart.splice(+b.dataset.q, 1);
       badge(); cartView();
     }));
     body.querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => { cart.splice(+b.dataset.rm, 1); badge(); cartView(); }));
-    foot.innerHTML = `<div class="flex justify-between font-extrabold mb-3"><span>Total</span><span>${eur(total())}</span></div><button type="button" id="bqGo" class="bq-btn">Tramitar pedido</button>`;
-    foot.querySelector('#bqGo').addEventListener('click', checkout);
+    foot.innerHTML = `<div class="flex justify-between font-extrabold mb-3"><span>Total</span><span>${eur(totals().total)}</span></div>
+      <button type="button" id="bqGo" class="bq-btn">Finalizar compra</button>
+      <button type="button" id="bqGoCart" class="bq-btn2 mt-2">Ver página del carrito</button>`;
+    foot.querySelector('#bqGo').addEventListener('click', () => { closePanel(); location.hash = '#checkout'; });
+    foot.querySelector('#bqGoCart').addEventListener('click', () => { closePanel(); location.hash = '#carrito'; });
     openPanel(); body.scrollTop = 0;
+  }
+
+  // ════════ CARRITO Y CHECKOUT A PÁGINA COMPLETA ════════
+  const ENVIO_GRATIS = 50, ENVIO_COSTE = 3.95;
+  const CUPONES = { BIJOUX10: 0.10, BIENVENIDA10: 0.10 };
+  const PROVINCIAS = ['A Coruña', 'Álava', 'Albacete', 'Alicante', 'Almería', 'Asturias', 'Ávila', 'Badajoz', 'Baleares', 'Barcelona', 'Burgos', 'Cáceres', 'Cádiz', 'Cantabria', 'Castellón', 'Ceuta', 'Ciudad Real', 'Córdoba', 'Cuenca', 'Girona', 'Granada', 'Guadalajara', 'Guipúzcoa', 'Huelva', 'Huesca', 'Jaén', 'La Rioja', 'Las Palmas', 'León', 'Lleida', 'Lugo', 'Madrid', 'Málaga', 'Melilla', 'Murcia', 'Navarra', 'Ourense', 'Palencia', 'Pontevedra', 'Salamanca', 'Santa Cruz de Tenerife', 'Segovia', 'Sevilla', 'Soria', 'Tarragona', 'Teruel', 'Toledo', 'Valencia', 'Valladolid', 'Vizcaya', 'Zamora', 'Zaragoza'];
+  const PAGOS = [
+    { k: 'bizum', n: 'Bizum', tag: 'Recomendado', ico: '<span class="w-10 h-6 rounded grid place-items-center text-[10px] font-extrabold text-white" style="background:#00c3e3">bizum</span>' },
+    { k: 'tarjeta', n: 'Tarjeta de crédito o débito', sub: 'Visa · Mastercard', ico: '<span class="w-10 h-6 rounded border grid place-items-center text-[9px] font-bold" style="border-color:var(--line2)">VISA</span>' },
+    { k: 'paypal', n: 'PayPal', ico: '<span class="w-10 h-6 rounded border grid place-items-center text-[9px] font-extrabold" style="border-color:var(--line2);color:#003087">PayPal</span>' },
+    { k: 'wallet', n: 'Apple Pay / Google Pay', sub: 'Pago exprés con un toque', ico: '<span class="w-10 h-6 rounded bg-black text-white grid place-items-center text-[9px] font-bold">Pay</span>' }
+  ];
+  let cupon = '', envio = 'home', tienda = 0, pago = 'bizum', pedido = null;
+
+  function totals() {
+    const sub = cart.reduce((a, i) => a + i.price * i.qty, 0);
+    const desc = cupon && CUPONES[cupon] ? sub * CUPONES[cupon] : 0;
+    const ship = (!cart.length || envio === 'store' || sub >= ENVIO_GRATIS) ? 0 : ENVIO_COSTE;
+    return { sub, desc, ship, total: Math.max(0, sub - desc) + ship };
+  }
+  const nArt = () => cart.reduce((a, i) => a + i.qty, 0);
+  const sellos = () => `<p class="flex flex-wrap gap-1.5 mt-4">${['Bizum', 'Visa', 'Mastercard', 'PayPal'].map(m => `<span class="bq-paychip">${m}</span>`).join('')}</p>`;
+
+  // Resumen económico reutilizado por el carrito y el checkout
+  function resumenHTML() {
+    const t = totals();
+    return `<div class="bq-dl"><span style="color:#55514a">Subtotal</span><span>${eur(t.sub)}</span></div>
+      ${t.desc ? `<div class="bq-dl" style="color:#3f6212"><span>Descuento (${E(cupon)})</span><span>−${eur(t.desc)}</span></div>` : ''}
+      <div class="bq-dl"><span style="color:#55514a">Envío${envio === 'store' ? ' · recogida en tienda' : ''}</span><span class="font-semibold">${t.ship ? eur(t.ship) : 'Gratis'}</span></div>
+      <div class="bq-dl bq-tot"><span>Total</span><span>${eur(t.total)}</span></div>
+      <p class="text-xs mt-1" style="color:#8b857b">IVA incluido</p>`;
+  }
+
+  function lineasHTML(editable) {
+    return cart.map((i, k) => `<div class="bq-line">
+        <img class="bq-im" src="${E(i.img)}" alt="${E(i.name)}" loading="lazy" decoding="async">
+        <div class="min-w-0">
+          <p class="bq-ttl !min-h-0" style="-webkit-line-clamp:2">${E(i.name)}</p>
+          ${i.size ? `<p class="text-xs mt-1" style="color:#8b857b">Talla ${E(i.size)}</p>` : ''}
+          <p class="text-xs mt-1" style="color:#8b857b">${eur(i.price)} / unidad</p>
+          ${editable ? `<div class="flex items-center gap-3 mt-2.5">
+            <span class="bq-cnt">
+              <button type="button" data-q="${k}" data-d="-1" aria-label="Quitar una unidad de ${E(i.name)}">−</button>
+              <span>${i.qty}</span>
+              <button type="button" data-q="${k}" data-d="1" aria-label="Añadir una unidad de ${E(i.name)}">+</button>
+            </span>
+            <button type="button" data-rm="${k}" class="text-xs underline" style="color:#8b857b">Eliminar</button>
+          </div>` : `<p class="text-xs mt-1" style="color:#8b857b">Cantidad: ${i.qty}</p>`}
+        </div>
+        <p class="bq-lsum font-semibold text-sm whitespace-nowrap">${eur(i.price * i.qty)}</p>
+      </div>`).join('');
+  }
+
+  // ── Página: Mi carrito ──
+  function viewCarrito() {
+    if (!cart.length) return `<section class="max-w-3xl mx-auto px-4 pt-10 pb-20 text-center">
+        <h1 class="bq-serif text-4xl md:text-5xl">Mi carrito</h1>
+        <p class="mt-3 text-sm" style="color:#8b857b">Todavía no has añadido ninguna pieza.</p>
+        <a href="#tienda" class="bq-btn !w-auto inline-block mt-6">Ver la colección</a>
+      </section>`;
+    const t = totals(), falta = Math.max(0, ENVIO_GRATIS - t.sub);
+    const pct = Math.min(100, Math.round(t.sub / ENVIO_GRATIS * 100));
+    return `<section class="max-w-6xl mx-auto px-4 pt-8 pb-16 grid lg:grid-cols-[1.6fr_1fr] gap-8 lg:gap-12 items-start">
+        <div>
+          <h1 class="bq-serif text-4xl md:text-5xl">Mi carrito <span class="text-2xl align-middle" style="color:#8b857b">(${nArt()} ${nArt() === 1 ? 'artículo' : 'artículos'})</span></h1>
+          <div class="mt-5 rounded-xl p-4" style="background:var(--sand)">
+            <p class="text-sm font-semibold">${falta > 0 ? 'Te faltan <b>' + eur(falta) + '</b> para el envío gratis' : '✓ ¡Envío gratis conseguido!'}</p>
+            <div class="bq-prog mt-2" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso hacia el envío gratis"><i style="width:${pct}%"></i></div>
+            <p class="text-xs mt-1.5" style="color:#8b857b">Envío gratis a partir de ${eur(ENVIO_GRATIS)}</p>
+          </div>
+          <div class="mt-4">${lineasHTML(true)}</div>
+          <a href="#tienda" class="bq-btn2 !w-auto inline-block mt-5">← Seguir comprando</a>
+        </div>
+        <div class="bq-sumw">
+          <div class="bq-sum">
+            <h2 class="font-extrabold text-base">Resumen del pedido</h2>
+            <form id="bqCupF" class="bq-cupon mt-4" novalidate>
+              <input id="bqCupIn" class="bq-inp" placeholder="Código de descuento" autocomplete="off" aria-label="Código de descuento" value="${E(cupon)}">
+              <button type="submit" class="bq-btn2 !w-auto !py-0 !px-4 whitespace-nowrap">Aplicar</button>
+            </form>
+            <p id="bqCupMsg" role="status" class="text-xs mt-1.5 min-h-[1rem]"></p>
+            <div class="mt-3">${resumenHTML()}</div>
+            <button type="button" id="bqGoCheck" class="bq-btn mt-5">Ir a finalizar compra</button>
+            <p class="text-xs text-center mt-3" style="color:#8b857b">Pago seguro</p>
+            ${sellos()}
+          </div>
+        </div>
+      </section>`;
+  }
+
+  function carrito() {
+    const refresca = () => { badge(); view = ''; render('carrito'); };
+    $$('#v-tienda [data-q]').forEach(b => b.addEventListener('click', () => {
+      const i = cart[+b.dataset.q]; if (!i) return;
+      i.qty += +b.dataset.d;
+      if (i.qty < 1) cart.splice(+b.dataset.q, 1);
+      refresca();
+    }));
+    $$('#v-tienda [data-rm]').forEach(b => b.addEventListener('click', () => { cart.splice(+b.dataset.rm, 1); refresca(); }));
+    const f = $('#bqCupF');
+    if (f) f.addEventListener('submit', e => {
+      e.preventDefault();
+      const v = ($('#bqCupIn').value || '').trim().toUpperCase(), m = $('#bqCupMsg');
+      if (!v) { cupon = ''; m.textContent = ''; refresca(); return; }
+      if (CUPONES[v]) { cupon = v; refresca(); const m2 = $('#bqCupMsg'); if (m2) { m2.textContent = '✓ Cupón ' + v + ' aplicado: −10%'; m2.className = 'text-xs mt-1.5 min-h-[1rem] font-semibold text-emerald-700'; } }
+      else { cupon = ''; m.textContent = 'Ese código no es válido.'; m.className = 'text-xs mt-1.5 min-h-[1rem] font-semibold text-red-600'; }
+    });
+    const g = $('#bqGoCheck'); if (g) g.addEventListener('click', () => { location.hash = '#checkout'; });
+  }
+
+  // ── Página: Checkout ──
+  function viewCheckout() {
+    const t = totals();
+    return `<div class="border-b" style="border-color:var(--line2);background:var(--sand)">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <p class="bq-secure"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Pago 100% seguro y cifrado</p>
+          <a href="#carrito" class="bq-chip">← Volver al carrito</a>
+        </div>
+      </div>
+      <section class="max-w-6xl mx-auto px-4 pt-8 pb-16 grid lg:grid-cols-[1.5fr_1fr] gap-8 lg:gap-12 items-start">
+        <form id="bqCkF" novalidate>
+          <h1 class="bq-serif text-3xl md:text-4xl">Finalizar compra</h1>
+
+          <h2 class="font-extrabold text-base mt-7 mb-3">1 · Datos de contacto y envío</h2>
+          <div class="space-y-2.5">
+            <input class="bq-inp" name="nombre" required placeholder="Nombre y apellidos" autocomplete="name">
+            <div class="grid sm:grid-cols-2 gap-2.5">
+              <input class="bq-inp" name="email" type="email" required placeholder="Correo electrónico" autocomplete="email">
+              <input class="bq-inp" name="tel" type="tel" required placeholder="Teléfono móvil" autocomplete="tel">
+            </div>
+            <input class="bq-inp" name="dir" required placeholder="Dirección (calle, número, piso)" autocomplete="street-address">
+            <div class="grid sm:grid-cols-3 gap-2.5">
+              <input class="bq-inp" name="cp" required placeholder="Código postal" autocomplete="postal-code" inputmode="numeric" maxlength="5">
+              <input class="bq-inp" name="ciudad" required placeholder="Ciudad" autocomplete="address-level2">
+              <select class="bq-inp" name="provincia" required aria-label="Provincia" autocomplete="address-level1">
+                <option value="">Provincia…</option>${PROVINCIAS.map(p => `<option>${E(p)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <label class="flex items-center gap-2 mt-3 text-sm font-semibold"><input type="checkbox" id="bqFac" class="w-4 h-4"> Necesito factura (añadir NIF/CIF)</label>
+          <div id="bqNifBox" class="hidden mt-2"><input class="bq-inp" id="bqNif" placeholder="NIF / CIF para la factura" autocomplete="off"><p class="text-xs mt-1" style="color:#8b857b">Solo lo pedimos si marcas esta casilla: para comprar no hace falta.</p></div>
+
+          <h2 class="font-extrabold text-base mt-8 mb-3">2 · Método de envío</h2>
+          <div class="space-y-2">
+            <button type="button" class="bq-ship" data-env="home" aria-pressed="${envio === 'home'}">
+              <span class="flex items-center justify-between gap-3">
+                <span><b class="text-sm">Envío a domicilio en 24/48 h</b><br><span class="text-xs" style="color:#8b857b">Con seguimiento por WhatsApp</span></span>
+                <b class="text-sm whitespace-nowrap">${totals().sub >= ENVIO_GRATIS ? 'Gratis' : eur(ENVIO_COSTE)}</b>
+              </span></button>
+            ${ST.length ? `<button type="button" class="bq-ship" data-env="store" aria-pressed="${envio === 'store'}">
+              <span class="flex items-center justify-between gap-3">
+                <span><b class="text-sm">Recogida gratuita en tienda</b><br><span class="text-xs" style="color:#8b857b">Lista en 2 h si la pides antes del cierre</span></span>
+                <b class="text-sm">Gratis</b>
+              </span></button>
+            <div id="bqStoreBox" class="${envio === 'store' ? '' : 'hidden'} pl-1">
+              <select class="bq-inp" id="bqStore" aria-label="Elige la tienda de recogida">${ST.map((s, i) => `<option value="${i}"${i === tienda ? ' selected' : ''}>${E(s.name)}${s.address ? ' · ' + E(s.address) : ''}</option>`).join('')}</select>
+            </div>` : ''}
+          </div>
+
+          <h2 class="font-extrabold text-base mt-8 mb-3">3 · Método de pago</h2>
+          <div class="space-y-2" id="bqPagos">
+            ${PAGOS.map(m => `<div>
+              <button type="button" class="bq-pay" data-pay="${m.k}" aria-pressed="${pago === m.k}">
+                <span class="bq-radio"></span>${m.ico}
+                <span>${E(m.n)}${m.tag ? ` <b class="ml-1 text-[11px] font-extrabold px-1.5 py-0.5 rounded" style="background:var(--sand)">${E(m.tag)}</b>` : ''}${m.sub ? `<br><span class="text-xs font-normal" style="color:#8b857b">${E(m.sub)}</span>` : ''}</span>
+              </button>
+              <div data-paybox="${m.k}" class="${pago === m.k ? '' : 'hidden'} px-3 pt-3 pb-1">${payFields(m.k)}</div>
+            </div>`).join('')}
+          </div>
+
+          <div id="bqCkErr" role="alert" class="hidden mt-4 text-sm font-semibold text-red-600"></div>
+        </form>
+
+        <div class="bq-sumw">
+          <div class="bq-sum">
+            <h2 class="font-extrabold text-base">Tu pedido</h2>
+            <div class="mt-3 max-h-80 overflow-y-auto pr-1">${lineasHTML(false)}</div>
+            <div id="bqSumBox" class="mt-3">${resumenHTML()}</div>
+            <button type="button" id="bqPagar" class="bq-btn mt-5">Confirmar y pagar ${eur(t.total)}</button>
+            <ul class="mt-4 space-y-1.5 text-xs leading-relaxed" style="color:#55514a">
+              <li>Envío en 24/48 h con seguimiento por WhatsApp.</li>
+              <li>Cambios y devoluciones en tienda física u online.</li>
+              <li>Pago 100% cifrado y verificado por tu banco.</li>
+            </ul>
+            <p class="text-xs text-center mt-3" style="color:#8b857b">Demostración: no se realiza ningún cobro real.</p>
+          </div>
+        </div>
+      </section>`;
+  }
+
+  function payFields(k) {
+    if (k === 'bizum') return `<input class="bq-inp" id="bqBiz" type="tel" inputmode="tel" placeholder="Teléfono móvil (+34)" autocomplete="tel">
+      <p class="text-xs mt-1.5" style="color:#55514a">Recibirás una notificación en la app de tu banco para confirmar el pago al instante.</p>`;
+    if (k === 'tarjeta') return `<div class="space-y-2.5">
+        <input class="bq-inp" id="bqCard" inputmode="numeric" placeholder="Número de tarjeta" autocomplete="cc-number" maxlength="19">
+        <div class="grid grid-cols-2 gap-2.5">
+          <input class="bq-inp" id="bqExp" placeholder="MM/AA" autocomplete="cc-exp" maxlength="5">
+          <input class="bq-inp" id="bqCvc" inputmode="numeric" placeholder="CVC" autocomplete="cc-csc" maxlength="4">
+        </div>
+        <input class="bq-inp" id="bqHold" placeholder="Titular de la tarjeta" autocomplete="cc-name">
+      </div>`;
+    if (k === 'paypal') return `<p class="text-xs leading-relaxed" style="color:#55514a">Al confirmar el pedido te llevamos a la página segura de PayPal para autorizar el pago. Después vuelves aquí automáticamente.</p>`;
+    return `<p class="text-xs leading-relaxed" style="color:#55514a">Pago exprés con un toque: tu dispositivo confirma con Face ID, huella o código. No compartimos tus datos de tarjeta con la tienda.</p>`;
   }
 
   function checkout() {
-    ttl.textContent = 'Finalizar pedido';
-    body.innerHTML = `<form id="bqForm" novalidate>
-      <h3 class="text-sm font-bold mb-2">Tus datos</h3>
-      <div class="space-y-2.5">
-        <input class="bq-inp" name="nombre" required placeholder="Nombre y apellidos" autocomplete="name">
-        <input class="bq-inp" name="email" type="email" required placeholder="Correo electrónico" autocomplete="email">
-        <input class="bq-inp" name="tel" type="tel" required placeholder="Teléfono móvil" autocomplete="tel">
-        <input class="bq-inp" name="dir" required placeholder="Dirección de envío" autocomplete="street-address">
-        <div class="grid grid-cols-2 gap-2.5"><input class="bq-inp" name="cp" required placeholder="Código postal" autocomplete="postal-code" inputmode="numeric"><input class="bq-inp" name="ciudad" required placeholder="Ciudad" autocomplete="address-level2"></div>
-      </div>
-      <label class="flex items-center gap-2 mt-3 text-sm font-semibold"><input type="checkbox" id="bqFac" class="w-4 h-4"> Necesito factura</label>
-      <div id="bqNifBox" class="hidden mt-2"><input class="bq-inp" id="bqNif" placeholder="NIF / CIF para la factura" autocomplete="off"><p class="text-xs mt-1" style="color:#8b857b">Solo lo pedimos si marcas esta casilla.</p></div>
-
-      <h3 class="text-sm font-bold mt-5 mb-2">Método de pago</h3>
-      <div class="space-y-2" id="bqPays">
-        <button type="button" class="bq-pay" data-pay="bizum" aria-pressed="true"><span class="bq-radio"></span><span class="w-9 h-6 rounded grid place-items-center text-[10px] font-extrabold text-white" style="background:#00c3e3">bizum</span><span>Bizum <b class="ml-1 text-[11px] font-extrabold px-1.5 py-0.5 rounded" style="background:var(--sand)">Más usado</b></span></button>
-        <button type="button" class="bq-pay" data-pay="tarjeta" aria-pressed="false"><span class="bq-radio"></span><span class="w-9 h-6 rounded border grid place-items-center text-[9px] font-bold" style="border-color:var(--line2)">VISA</span><span>Tarjeta · Visa / Mastercard</span></button>
-        <button type="button" class="bq-pay" data-pay="wallet" aria-pressed="false"><span class="bq-radio"></span><span class="w-9 h-6 rounded bg-black text-white grid place-items-center text-[9px] font-bold">Pay</span><span>Apple Pay / Google Pay</span></button>
-        <button type="button" class="bq-pay" data-pay="paypal" aria-pressed="false"><span class="bq-radio"></span><span class="w-9 h-6 rounded border grid place-items-center text-[9px] font-extrabold" style="border-color:var(--line2);color:#003087">PP</span><span>PayPal</span></button>
-      </div>
-      <div id="bqErr" role="alert" class="hidden mt-3 text-sm font-semibold text-red-600"></div>
-      <ul class="mt-5 pt-4 border-t space-y-1.5 text-xs leading-relaxed" style="border-color:var(--line2);color:#55514a">
-        <li><b>Envío en 24/48 h</b> · gratis a partir de 30 €, con seguimiento por WhatsApp.</li>
-        <li><b>Devolución sencilla</b> · 14 días de desistimiento y 30 para cambios, en tienda física o por mensajería.</li>
-        <li><b>Pago 100% seguro</b> · conexión cifrada y verificación del banco.</li>
-      </ul>
-    </form>`;
-    const f = body.querySelector('#bqForm');
-    body.querySelector('#bqFac').addEventListener('change', e => body.querySelector('#bqNifBox').classList.toggle('hidden', !e.target.checked));
-    let pay = 'bizum';
-    body.querySelectorAll('[data-pay]').forEach(b => b.addEventListener('click', () => {
-      body.querySelectorAll('[data-pay]').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
-      pay = b.dataset.pay;
+    const f = $('#bqCkF'), err = $('#bqCkErr');
+    $('#bqFac').addEventListener('change', e => $('#bqNifBox').classList.toggle('hidden', !e.target.checked));
+    $$('#v-tienda [data-env]').forEach(b => b.addEventListener('click', () => {
+      envio = b.dataset.env;
+      $$('#v-tienda [data-env]').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+      const box = $('#bqStoreBox'); if (box) box.classList.toggle('hidden', envio !== 'store');
+      const s = $('#bqSumBox'); if (s) s.innerHTML = resumenHTML();
+      const p = $('#bqPagar'); if (p) p.textContent = 'Confirmar y pagar ' + eur(totals().total);
     }));
-    foot.innerHTML = `
-      <div class="flex justify-between font-extrabold mb-3"><span>Total</span><span>${eur(total())}</span></div>
-      <button type="button" id="bqPay" class="bq-btn">Pagar ${eur(total())}</button>
-      <p class="text-[11px] text-center mt-2" style="color:#8b857b">Demostración: no se realiza ningún cobro real.</p>`;
-    foot.querySelector('#bqPay').addEventListener('click', () => {
-      const err = body.querySelector('#bqErr');
-      const miss = [...f.querySelectorAll('[required]')].find(i => !i.value.trim() || (i.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value)));
-      if (miss) { err.textContent = 'Revisa este dato: ' + (miss.placeholder || 'campo obligatorio') + '.'; err.classList.remove('hidden'); miss.focus(); return; }
-      if (body.querySelector('#bqFac').checked && !body.querySelector('#bqNif').value.trim()) { err.textContent = 'Escribe el NIF para la factura, o desmarca la casilla.'; err.classList.remove('hidden'); body.querySelector('#bqNif').focus(); return; }
-      done(pay);
+    const sel = $('#bqStore'); if (sel) sel.addEventListener('change', () => { tienda = +sel.value; });
+    $$('#bqPagos [data-pay]').forEach(b => b.addEventListener('click', () => {
+      pago = b.dataset.pay;
+      $$('#bqPagos [data-pay]').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+      $$('#bqPagos [data-paybox]').forEach(o => o.classList.toggle('hidden', o.dataset.paybox !== pago));
+    }));
+    $('#bqPagar').addEventListener('click', () => {
+      const falta = [...f.querySelectorAll('[required]')].find(i => !i.value.trim() || (i.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value)));
+      if (falta) { return fallo(falta.placeholder || falta.getAttribute('aria-label') || 'campo obligatorio', falta); }
+      if ($('#bqFac').checked && !$('#bqNif').value.trim()) return fallo('NIF / CIF para la factura', $('#bqNif'));
+      if (pago === 'bizum' && $('#bqBiz') && $('#bqBiz').value.replace(/\D/g, '').length < 9) return fallo('Teléfono móvil para el pago con Bizum', $('#bqBiz'));
+      if (pago === 'tarjeta') {
+        if ($('#bqCard').value.replace(/\D/g, '').length < 15) return fallo('Número de tarjeta', $('#bqCard'));
+        if (!/^\d{2}\/\d{2}$/.test($('#bqExp').value.trim())) return fallo('Fecha de caducidad (MM/AA)', $('#bqExp'));
+        if ($('#bqCvc').value.replace(/\D/g, '').length < 3) return fallo('CVC', $('#bqCvc'));
+        if (!$('#bqHold').value.trim()) return fallo('Titular de la tarjeta', $('#bqHold'));
+      }
+      err.classList.add('hidden');
+      const d = Object.fromEntries([...f.querySelectorAll('[name]')].map(i => [i.name, i.value.trim()]));
+      const ini = (B.name.match(/\b[A-Za-zÁÉÍÓÚÑ]/g) || ['B']).slice(0, 2).join('').toUpperCase();
+      pedido = {
+        ref: '#' + ini + '-' + new Date().getFullYear() + '-' + String(Math.floor(1000 + Math.random() * 8999)),
+        pago: (PAGOS.find(m => m.k === pago) || PAGOS[0]).n,
+        envio, tienda: ST[tienda], datos: d, t: totals(), items: cart.slice()
+      };
+      location.hash = '#gracias';
     });
-    openPanel(); body.scrollTop = 0;
+    function fallo(campo, el) {
+      err.textContent = 'Revisa este dato: ' + String(campo).replace('…', '') + '.';
+      err.classList.remove('hidden');
+      if (el) { el.focus(); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    }
   }
 
-  function done(pay) {
-    const label = { bizum: 'Bizum', tarjeta: 'tarjeta', wallet: 'Apple Pay / Google Pay', paypal: 'PayPal' }[pay] || 'Bizum';
-    const ref = 'ES-' + String(Math.floor(100000 + Math.random() * 899999));
-    ttl.textContent = 'Pedido confirmado';
-    body.innerHTML = `<div class="text-center py-8">
+  // ── Página: pedido confirmado ──
+  function viewGracias() {
+    const o = pedido;
+    const dir = o.envio === 'store' && o.tienda
+      ? `${E(o.tienda.name)}${o.tienda.address ? ' · ' + E(o.tienda.address) : ''}`
+      : `${E(o.datos.dir || '')}, ${E(o.datos.cp || '')} ${E(o.datos.ciudad || '')}${o.datos.provincia ? ' (' + E(o.datos.provincia) + ')' : ''}`;
+    return `<section class="max-w-2xl mx-auto px-4 pt-12 pb-20 text-center">
         <div class="w-16 h-16 rounded-full grid place-items-center mx-auto text-3xl text-white" style="background:${E(ink)}">&#10003;</div>
-        <h2 class="bq-serif text-3xl mt-4">¡Gracias por tu pedido!</h2>
-        <p class="text-sm mt-2" style="color:#55514a">Pago confirmado con <b>${E(label)}</b>. Te hemos enviado el resumen por correo.</p>
-        <p class="mt-4 inline-block rounded-lg px-4 py-2 text-sm font-bold" style="background:var(--sand)">Pedido ${E(ref)}</p>
-        <p class="text-sm mt-4" style="color:#55514a">Sale de nuestro almacén hoy mismo · entrega en 24/48 h.</p>
-        ${waNum ? `<a href="${E(wa('Hola, acabo de hacer el pedido ' + ref + '.'))}" target="_blank" rel="noopener" class="bq-btn2 mt-5 inline-block text-center">Seguir mi pedido por WhatsApp</a>` : ''}
-      </div>`;
-    foot.innerHTML = '<button type="button" id="bqEnd" class="bq-btn">Seguir comprando</button>';
-    foot.querySelector('#bqEnd').addEventListener('click', () => { cart = []; badge(); closePanel(); });
-    openPanel();
+        <h1 class="bq-serif text-4xl md:text-5xl mt-5">¡Gracias por tu pedido!</h1>
+        <p class="mt-3 text-sm" style="color:#55514a">Te hemos enviado la confirmación a <b>${E(o.datos.email || 'tu correo')}</b>.</p>
+        <p class="mt-5 inline-block rounded-lg px-5 py-2.5 font-extrabold" style="background:var(--sand)">Pedido ${E(o.ref)}</p>
+        <dl class="mt-8 text-left bq-card p-5 space-y-3">
+          <div><dt class="bq-fs">Método de pago</dt><dd class="font-semibold text-sm mt-0.5">${E(o.pago)}</dd></div>
+          <div><dt class="bq-fs">${o.envio === 'store' ? 'Recogida en tienda' : 'Dirección de envío'}</dt><dd class="font-semibold text-sm mt-0.5">${dir}</dd></div>
+          <div><dt class="bq-fs">${o.envio === 'store' ? 'Disponible' : 'Entrega estimada'}</dt><dd class="font-semibold text-sm mt-0.5">${o.envio === 'store' ? 'Hoy mismo, en 2 h' : 'En 24/48 h'}</dd></div>
+          <div><dt class="bq-fs">Total pagado</dt><dd class="font-semibold text-sm mt-0.5">${eur(o.t.total)} · IVA incluido</dd></div>
+        </dl>
+        <div class="mt-7 flex flex-wrap gap-3 justify-center">
+          <a href="#tienda" class="bq-btn !w-auto">Volver a la tienda</a>
+          ${waNum ? `<a href="${E(wa('Hola, acabo de hacer el pedido ' + '#' + (o.ref || '').replace('#', '') + '.'))}" target="_blank" rel="noopener" class="bq-btn2 !w-auto">Seguir mi pedido por WhatsApp</a>` : ''}
+        </div>
+        <p class="text-xs mt-6" style="color:#8b857b">Demostración: no se ha realizado ningún cobro real.</p>
+      </section>`;
   }
 
   // ════════ FICHA DE PRODUCTO A PÁGINA COMPLETA ════════

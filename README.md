@@ -100,3 +100,29 @@ pulsando fuera.
 Los accesos rápidos se escriben en «Apartados puntuales» → Catálogo → *Accesos rápidos del buscador*
 (separados por comas). Si se dejan vacíos, se generan solos con las categorías del catálogo y un tramo de
 precio calculado a partir de los precios guardados.
+
+## Portadas, carrito y checkout
+
+**Portadas (Hero Slider).** El apartado 2 de «Apartados puntuales» muestra bloques numerados: *Portada 1* y
+*Portada 2* siempre visibles, más «+ Añadir otra portada» (las adicionales sí se pueden eliminar). Cada una
+tiene URL de imagen, etiqueta superior, título principal, subtítulo, texto del botón y categoría destino del
+botón (Todo / Mujer / Hombre / Calzado / Complementos), que lleva a la Tienda ya filtrada. Todo se guarda en
+el array `slides` del mismo `custom_store`, se precarga completo al pulsar «Editar» y, al guardar, la Portada
+1 se refleja también en `hero` para que la vista previa al compartir (`og.js`) siga funcionando. Con una sola
+portada rellena se muestra fija; con dos o más, pase automático cada 5 segundos con flechas y puntos.
+
+**Mi carrito** (`#carrito`) y **Checkout** (`#checkout`) son páginas completas de la SPA, con su cabecera y su
+pie. El carrito lateral se mantiene como vista rápida y ahora lleva dos botones: «Finalizar compra» y «Ver
+página del carrito».
+
+La página de carrito tiene barra de progreso de envío gratis desde 50 €, líneas editables (cantidad y
+eliminar) y resumen con cupón (`BIJOUX10` o `BIENVENIDA10`, −10 %), envío (gratis desde 50 €, si no 3,95 €)
+y total con IVA incluido.
+
+El checkout pide datos de contacto y envío con provincia española, **sin DNI/NIF obligatorio** (solo la
+casilla «Necesito factura»), permite elegir entre envío a domicilio o recogida gratuita en una de las tiendas
+del cliente, y despliega los campos de cada método de pago: Bizum (recomendado), tarjeta, PayPal y Apple/Google
+Pay. Al confirmar muestra una página de pedido con referencia del tipo `#BM-2026-8421`, el método de pago, la
+dirección o tienda elegida y el total, y vacía el carrito.
+
+Todos los cambios de vista hacen `scrollTo(0, 0)` y cierran el carrito lateral, el menú y el buscador.
