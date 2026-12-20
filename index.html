@@ -288,6 +288,54 @@ body.bq{padding-bottom:calc(var(--nb) + 1rem)}
 .bq-fade{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
 .bq-fade.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.bq-fade,.bq-img,.bq-panel{transition:none!important}}
+/* ── Cabecera de la tienda: navegación por vistas, buscador y menú móvil ── */
+body.bq .hbar{gap:.6rem}
+.bq-nav{display:flex;align-items:center;gap:.2rem}
+.bq-nav a{padding:.45rem .9rem;border-radius:999px;font-weight:600;font-size:.875rem;white-space:nowrap}
+.bq-nav a[aria-current="page"]{background:var(--ink);color:#fff}
+.bq-nav a:not([aria-current="page"]):hover{background:var(--sand)}
+.bq-demo{display:flex;align-items:center;gap:.1rem;padding-left:.55rem;margin-left:.35rem;border-left:1px solid var(--line2)}
+.bq-demo a{font-size:.75rem;color:#8b857b;padding:.35rem .55rem;border-radius:999px;white-space:nowrap}
+.bq-demo a:hover{background:var(--sand);color:var(--ink)}
+.bq-ico{width:2.5rem;height:2.5rem;border-radius:999px;display:grid;place-items:center;flex:none}
+.bq-ico:hover{background:var(--sand)}
+@media(max-width:959px){.bq-nav,.bq-demo{display:none}}
+@media(min-width:960px){#bqBurger{display:none}}
+#bqDrawer{position:fixed;top:0;bottom:0;left:0;width:84%;max-width:20rem;background:#fff;color:var(--ink);z-index:96;transform:translateX(-100%);transition:transform .3s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+#bqDrawer.on{transform:none}
+#bqDrawer a,#bqDrawer button{display:block;width:100%;text-align:left;padding:.85rem 1.15rem;font-weight:600;font-size:.95rem;border-radius:.65rem}
+#bqDrawer a[aria-current="page"]{background:var(--ink);color:#fff}
+#bqDrawer .bq-dgrp{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:#a8a299;padding:1.1rem 1.15rem .3rem;font-weight:700}
+#bqSearch{position:fixed;left:0;right:0;top:0;z-index:93;background:#fff;border-bottom:1px solid var(--line2);display:none;max-height:100dvh;overflow-y:auto}
+#bqSearch.on{display:block}
+#bqSearch input{width:100%;border:0;outline:0;font-size:1.15rem;padding:1.1rem 0;background:transparent;color:var(--ink)}
+.bq-res{display:flex;align-items:center;gap:.85rem;width:100%;text-align:left;padding:.6rem;border-radius:.7rem}
+.bq-res:hover{background:var(--sand)}
+.bq-res img{width:3.25rem;height:4rem;object-fit:contain;background:#fff;border:1px solid var(--line2);border-radius:.45rem;flex:none}
+/* ── Hero slider ── */
+.bq-slider{position:relative;overflow:hidden;background:var(--sand);height:clamp(23rem,66vh,36rem)}
+.bq-slide{position:absolute;inset:0;opacity:0;transition:opacity .85s ease;pointer-events:none}
+.bq-slide.on{opacity:1;pointer-events:auto}
+.bq-slide>img{width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block}
+.bq-shade{position:absolute;inset:0;background:linear-gradient(to top right,rgba(0,0,0,.76) 0%,rgba(0,0,0,.52) 32%,rgba(0,0,0,.18) 64%,rgba(0,0,0,.04) 100%)}
+.bq-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:2.75rem;height:2.75rem;border-radius:999px;display:grid;place-items:center;background:rgba(255,255,255,.22);color:#fff;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.3);transition:background .15s}
+.bq-arrow:hover{background:rgba(255,255,255,.4)}
+.bq-dots{position:absolute;left:0;right:0;bottom:1rem;z-index:3;display:flex;justify-content:center;gap:.4rem}
+.bq-dot{width:1.9rem;height:3px;border-radius:2px;background:rgba(255,255,255,.45);transition:background .2s}
+.bq-dot[aria-current="true"]{background:#fff}
+@media(prefers-reduced-motion:reduce){.bq-slide{transition:none}}
+/* ── Filtros, reseñas, tiendas, legales ── */
+.bq-sel{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:.5rem 2rem .5rem .9rem;font-size:.82rem;font-weight:600;color:var(--ink);appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 1rem) 54%,calc(100% - .72rem) 54%;background-size:.28rem .28rem,.28rem .28rem;background-repeat:no-repeat}
+.bq-stars{color:#C9A227;letter-spacing:.08em}
+.bq-paychip{display:inline-block;border:1px solid var(--line2);border-radius:.4rem;padding:.25rem .55rem;font-size:.68rem;font-weight:800;letter-spacing:.04em;color:#55514a;background:#fff}
+#lgModal{position:fixed;inset:0;z-index:97;display:none;background:rgba(24,24,27,.5);padding:0}
+#lgModal.on{display:block}
+#lgBox{position:absolute;inset:0;background:#fff;color:var(--ink);display:flex;flex-direction:column}
+@media(min-width:800px){#lgModal{padding:4vh 6vw}#lgBox{border-radius:1rem;overflow:hidden;box-shadow:0 40px 100px -20px rgba(0,0,0,.45)}}
+.lg-doc h3{font-weight:800;font-size:.95rem;margin:1.4rem 0 .4rem}
+.lg-doc p,.lg-doc li{font-size:.86rem;line-height:1.65;color:#44403c}
+.lg-doc ul{list-style:disc;padding-left:1.1rem;margin:.4rem 0}
+.lg-doc p+p{margin-top:.6rem}
 /* Mini-CMS (solo panel de administración) */
 #csModal{position:fixed;inset:0;z-index:120;display:none;background:rgba(15,15,18,.55);padding:0}
 #csModal.on{display:block}
@@ -1823,38 +1871,95 @@ window.DMX = (() => {
   </div>
 </div></div>
 <script>
-/* Mini-CMS: construye el formulario, devuelve el objeto custom_store. No toca nada de la plantilla si no se usa. */
+/* Mini-CMS: construye el formulario y devuelve el objeto custom_store. No toca nada de la plantilla si no se usa. */
 window.CSX = (() => {
   const $ = s => document.querySelector(s);
   const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const CATS = ['Mujer', 'Hombre', 'Calzado', 'Complementos'];
+
+  // ── Listas repetibles: una sola plantilla para slides, productos, tiendas y reseñas ──
+  const LISTS = {
+    slides: { one: 'Slide', add: '+ Añadir slide', empty: 'Sin slides propios: se usará la portada del apartado 2.',
+      f: [{ k: 'img', l: 'URL de la imagen', p: 'https://…', full: 1 },
+          { k: 'eyebrow', l: 'Etiqueta superior', p: 'Nueva temporada' },
+          { k: 'title', l: 'Título', p: 'Nueva Colección' },
+          { k: 'subtitle', l: 'Subtítulo', p: 'Piezas seleccionadas para esta temporada', full: 1 },
+          { k: 'cta', l: 'Texto del botón', p: 'Ver la colección' },
+          { k: 'link', l: 'Enlace del botón', p: '#tienda' }],
+      blank: { img: '', eyebrow: '', title: '', subtitle: '', cta: 'Ver la colección', link: '#tienda' } },
+    products: { one: 'Producto', add: '+ Añadir producto', empty: 'Todavía no hay productos. Añade al menos uno para activar la tienda personalizada.',
+      f: [{ k: 'img', l: 'URL de la imagen', p: 'https://…', full: 1 },
+          { k: 'name', l: 'Nombre comercial (sin códigos de TPV)', p: 'Vestido midi plisado' },
+          { k: 'cat', l: 'Categoría', t: 'select', o: CATS },
+          { k: 'price', l: 'Precio (€)', p: '49,95' },
+          { k: 'sizes', l: 'Tallas (separadas por comas)', p: 'XS, S, M, L, XL' },
+          { k: 'desc', l: 'Descripción breve', t: 'area', p: 'Tejido fluido, corte midi y cintura elástica.', full: 1 }],
+      blank: { img: '', name: '', cat: 'Mujer', price: '', sizes: 'XS, S, M, L, XL', desc: '' } },
+    stores: { one: 'Tienda', add: '+ Añadir tienda física', empty: 'Sin tiendas: se usará la dirección del apartado de contacto.',
+      f: [{ k: 'name', l: 'Nombre de la tienda', p: 'Bijoux Vinaròs' },
+          { k: 'phone', l: 'Teléfono', p: '+34 964 00 00 00' },
+          { k: 'address', l: 'Dirección', p: 'C/ Ricardo Santos 7, 12500 Vinaròs', full: 1 },
+          { k: 'hours', l: 'Horario', p: 'L-S 10:00–13:30 y 17:00–20:30' },
+          { k: 'maps', l: 'Enlace de Google Maps', p: 'https://maps.app.goo.gl/…' }],
+      blank: { name: '', address: '', phone: '', hours: '', maps: '' } },
+    reviews: { one: 'Reseña', add: '+ Añadir reseña', empty: 'Sin reseñas propias: se mostrarán cuatro opiniones de ejemplo sobrias.',
+      f: [{ k: 'name', l: 'Nombre', p: 'Marta G.' },
+          { k: 'city', l: 'Ciudad', p: 'Castellón' },
+          { k: 'stars', l: 'Estrellas', t: 'select', o: ['5', '4', '3'] },
+          { k: 'text', l: 'Opinión', t: 'area', p: 'Pedí un jueves y el viernes lo tenía en casa.', full: 1 }],
+      blank: { name: '', city: '', stars: '5', text: '' } }
+  };
+
   const EMPTY = () => ({
     on: false,
     brand: { name: '', tagline: '', logo: '', primary: '#18181B', secondary: '#F5F2ED' },
     hero: { img: '', title: 'Nueva Colección', subtitle: '', topbar: 'Envío 24/48h · 5 tiendas físicas: Peñíscola, Alcossebre, Vinaròs, Castellón y Monzón' },
-    products: [],
+    slides: [], products: [], stores: [],
+    reviews: { avg: '4,8', items: [] },
     contact: { whatsapp: '', phone: '', email: '', address: '', instagram: '' },
-    tpv: { on: true, text: 'Stock sincronizado en tiempo real con TPV de tienda física' }
+    tpv: { on: true, text: 'Stock sincronizado en tiempo real con TPV de tienda física' },
+    legal: { company: '', nif: '' }
   });
-  const NEWP = () => ({ img: '', name: '', cat: 'Mujer', price: '', sizes: 'XS, S, M, L, XL', desc: '' });
   let st = EMPTY(), cb = null;
+  const arr = k => k === 'reviews' ? st.reviews.items : st[k];
 
   const fld = (p, k, l, ph, t) => `<label class="block"><span class="cs-lb">${l}</span><input data-p="${p}" data-k="${k}" type="${t || 'text'}" placeholder="${E(ph)}" class="cs-in"></label>`;
   const col = (p, k, l) => `<label class="block"><span class="cs-lb">${l}</span><span class="mt-1 flex items-center gap-2"><input type="color" data-sw="${p}.${k}" class="h-9 w-11 shrink-0 rounded-lg border border-stone-300 bg-white p-1 cursor-pointer" aria-label="${l}"><input data-p="${p}" data-k="${k}" data-hex class="cs-in !mt-0 font-mono uppercase" maxlength="7" spellcheck="false"></span></label>`;
 
-  function prodRow(p, i) {
-    return `<div class="cs-sec !bg-white" data-row="${i}">
-      <div class="flex items-center justify-between mb-2"><p class="font-bold text-sm">Producto ${i + 1}</p>
+  function rowHTML(list, it, i) {
+    const L = LISTS[list];
+    return `<div class="cs-sec !bg-white" data-list="${list}" data-row="${i}">
+      <div class="flex items-center justify-between mb-2"><p class="font-bold text-sm">${L.one} ${i + 1}</p>
       <span class="flex gap-1"><button type="button" data-mv="-1" class="w-7 h-7 rounded-lg border border-stone-300 text-xs" aria-label="Subir">&#8593;</button><button type="button" data-mv="1" class="w-7 h-7 rounded-lg border border-stone-300 text-xs" aria-label="Bajar">&#8595;</button><button type="button" data-del class="w-7 h-7 rounded-lg border border-red-300 text-red-600 text-xs" aria-label="Eliminar">&#10005;</button></span></div>
-      <div class="grid sm:grid-cols-2 gap-2.5">
-        <label class="block sm:col-span-2"><span class="cs-lb">URL de la imagen</span><input data-f="img" value="${E(p.img)}" placeholder="https://…" class="cs-in"></label>
-        <label class="block"><span class="cs-lb">Nombre comercial (sin códigos de TPV)</span><input data-f="name" value="${E(p.name)}" placeholder="Vestido midi plisado" class="cs-in"></label>
-        <label class="block"><span class="cs-lb">Categoría</span><select data-f="cat" class="cs-in">${CATS.map(c => `<option${c === p.cat ? ' selected' : ''}>${c}</option>`).join('')}</select></label>
-        <label class="block"><span class="cs-lb">Precio (€)</span><input data-f="price" value="${E(p.price)}" placeholder="49,95" inputmode="decimal" class="cs-in"></label>
-        <label class="block"><span class="cs-lb">Tallas (separadas por comas)</span><input data-f="sizes" value="${E(p.sizes)}" placeholder="XS, S, M, L, XL" class="cs-in"></label>
-        <label class="block sm:col-span-2"><span class="cs-lb">Descripción breve</span><textarea data-f="desc" rows="2" placeholder="Tejido fluido, corte midi y cintura elástica." class="cs-in">${E(p.desc)}</textarea></label>
-      </div></div>`;
+      <div class="grid sm:grid-cols-2 gap-2.5">${L.f.map(f => {
+        const v = it[f.k] == null ? '' : it[f.k];
+        const inner = f.t === 'area' ? `<textarea data-f="${f.k}" rows="2" placeholder="${E(f.p || '')}" class="cs-in">${E(v)}</textarea>`
+          : f.t === 'select' ? `<select data-f="${f.k}" class="cs-in">${f.o.map(o => `<option${String(o) === String(v) ? ' selected' : ''}>${E(o)}</option>`).join('')}</select>`
+          : `<input data-f="${f.k}" value="${E(v)}" placeholder="${E(f.p || '')}" class="cs-in">`;
+        return `<label class="block${f.full ? ' sm:col-span-2' : ''}"><span class="cs-lb">${E(f.l)}</span>${inner}</label>`;
+      }).join('')}</div></div>`;
   }
+
+  function paintList(list) {
+    const box = $('#cs_' + list), items = arr(list);
+    box.innerHTML = items.length ? items.map((it, i) => rowHTML(list, it, i)).join('') : `<p class="text-sm text-stone-500">${E(LISTS[list].empty)}</p>`;
+    box.querySelectorAll('[data-row]').forEach(row => {
+      const i = +row.dataset.row;
+      row.querySelectorAll('[data-f]').forEach(el => el.addEventListener('input', () => { items[i][el.dataset.f] = el.value; }));
+      row.querySelector('[data-del]').addEventListener('click', () => { items.splice(i, 1); paintList(list); });
+      row.querySelectorAll('[data-mv]').forEach(b => b.addEventListener('click', () => {
+        const j = i + (+b.dataset.mv);
+        if (j < 0 || j >= items.length) return;
+        [items[i], items[j]] = [items[j], items[i]]; paintList(list);
+      }));
+    });
+  }
+
+  const listBlock = (list, n, title, extra) => `<details class="cs-sec"${list === 'products' ? ' open' : ''}><summary class="font-extrabold text-sm cursor-pointer">${n} · ${title}</summary>
+      ${extra || ''}
+      <div id="cs_${list}" class="space-y-3 mt-3"></div>
+      <button type="button" data-add="${list}" class="mt-3 rounded-full border border-stone-400 px-4 py-2 font-bold text-sm">${E(LISTS[list].add)}</button>
+    </details>`;
 
   function paint() {
     $('#csBody').innerHTML = `
@@ -1869,7 +1974,7 @@ window.CSX = (() => {
         <p class="text-xs text-stone-500 mt-2">Paleta editorial por defecto: blanco #FFFFFF · antracita #18181B · arena #F5F2ED.</p>
       </details>
 
-      <details open class="cs-sec"><summary class="font-extrabold text-sm cursor-pointer">2 · Portada (Hero)</summary>
+      <details open class="cs-sec"><summary class="font-extrabold text-sm cursor-pointer">2 · Portada principal</summary>
         <div class="grid sm:grid-cols-2 gap-2.5 mt-3">
           <label class="block sm:col-span-2"><span class="cs-lb">URL de la imagen principal</span><input data-p="hero" data-k="img" placeholder="https://…" class="cs-in"></label>
           ${fld('hero', 'title', 'Título de campaña', 'Nueva Colección')}
@@ -1878,12 +1983,12 @@ window.CSX = (() => {
         </div>
       </details>
 
-      <details open class="cs-sec"><summary class="font-extrabold text-sm cursor-pointer">3 · Catálogo de productos</summary>
-        <div id="csProds" class="space-y-3 mt-3"></div>
-        <button type="button" id="csAdd" class="mt-3 rounded-full border border-stone-400 px-4 py-2 font-bold text-sm">+ Añadir producto</button>
-      </details>
+      ${listBlock('slides', 3, 'Slides del hero (pase automático)', '<p class="text-xs text-stone-500 mt-2">Si no añades ninguno, el hero muestra la portada del apartado 2. Con dos o más, se convierte en un pase automático cada 5 segundos.</p>')}
+      ${listBlock('products', 4, 'Catálogo de productos')}
+      ${listBlock('stores', 5, 'Tiendas físicas')}
+      ${listBlock('reviews', 6, 'Reseñas de clientes', `<div class="mt-3 max-w-[12rem]">${fld('reviews', 'avg', 'Valoración media', '4,8')}</div>`)}
 
-      <details open class="cs-sec"><summary class="font-extrabold text-sm cursor-pointer">4 · Contacto y redes</summary>
+      <details class="cs-sec"><summary class="font-extrabold text-sm cursor-pointer">7 · Contacto y redes</summary>
         <div class="grid sm:grid-cols-2 gap-2.5 mt-3">
           ${fld('contact', 'whatsapp', 'WhatsApp (con prefijo)', '+34 600 000 000', 'tel')}
           ${fld('contact', 'phone', 'Teléfono clicable', '+34 964 00 00 00', 'tel')}
@@ -1893,18 +1998,26 @@ window.CSX = (() => {
         </div>
       </details>
 
-      <details open class="cs-sec"><summary class="font-extrabold text-sm cursor-pointer">5 · Sincronización con TPV</summary>
+      <details class="cs-sec"><summary class="font-extrabold text-sm cursor-pointer">8 · Sincronización con TPV</summary>
         <label class="flex items-center gap-2 text-sm font-semibold mt-3"><input type="checkbox" data-p="tpv" data-k="on" class="w-4 h-4"> Mostrar el aviso de stock sincronizado en la ficha de producto</label>
         <label class="block mt-2.5"><span class="cs-lb">Texto del aviso</span><input data-p="tpv" data-k="text" class="cs-in"></label>
+      </details>
+
+      <details class="cs-sec"><summary class="font-extrabold text-sm cursor-pointer">9 · Datos para los textos legales</summary>
+        <p class="text-xs text-stone-500 mt-2">Con estos datos se rellenan el Aviso Legal, la Política de Privacidad, la de Cookies y las Condiciones de compra del pie. Si los dejas vacíos se usa el nombre de la marca.</p>
+        <div class="grid sm:grid-cols-2 gap-2.5 mt-3">
+          ${fld('legal', 'company', 'Razón social', 'Bijoux Moda, S.L.')}
+          ${fld('legal', 'nif', 'NIF / CIF', 'B12345678')}
+        </div>
       </details>`;
 
-    // valores
     $('#csBody').querySelectorAll('[data-p]').forEach(el => {
-      const v = (st[el.dataset.p] || {})[el.dataset.k];
+      const src = el.dataset.p === 'reviews' ? st.reviews : (st[el.dataset.p] || {});
+      const v = src[el.dataset.k];
       if (el.type === 'checkbox') el.checked = v !== false; else el.value = v == null ? '' : v;
       el.addEventListener('input', () => {
-        st[el.dataset.p] = st[el.dataset.p] || {};
-        st[el.dataset.p][el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value;
+        const o = el.dataset.p === 'reviews' ? st.reviews : (st[el.dataset.p] = st[el.dataset.p] || {});
+        o[el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value;
         if (el.dataset.hex !== undefined) { const sw = $(`[data-sw="${el.dataset.p}.${el.dataset.k}"]`); if (/^#[0-9a-f]{6}$/i.test(el.value)) sw.value = el.value; }
       });
     });
@@ -1913,27 +2026,16 @@ window.CSX = (() => {
       if (/^#[0-9a-f]{6}$/i.test(t.value)) sw.value = t.value;
       sw.addEventListener('input', () => { t.value = sw.value.toUpperCase(); st[p][k] = t.value; });
     });
-    prods();
+    $('#csBody').querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => {
+      const list = b.dataset.add;
+      arr(list).push(Object.assign({}, LISTS[list].blank));
+      paintList(list);
+      const box = $('#cs_' + list); if (box.lastElementChild) box.lastElementChild.scrollIntoView({ block: 'nearest' });
+    }));
+    Object.keys(LISTS).forEach(paintList);
   }
 
-  function prods() {
-    const box = $('#csProds');
-    box.innerHTML = st.products.length ? st.products.map(prodRow).join('') : '<p class="text-sm text-stone-500">Todavía no hay productos. Añade al menos uno para activar la tienda personalizada.</p>';
-    box.querySelectorAll('[data-row]').forEach(row => {
-      const i = +row.dataset.row;
-      row.querySelectorAll('[data-f]').forEach(el => el.addEventListener('input', () => { st.products[i][el.dataset.f] = el.value; }));
-      row.querySelector('[data-del]').addEventListener('click', () => { st.products.splice(i, 1); prods(); });
-      row.querySelectorAll('[data-mv]').forEach(b => b.addEventListener('click', () => {
-        const j = i + (+b.dataset.mv);
-        if (j < 0 || j >= st.products.length) return;
-        [st.products[i], st.products[j]] = [st.products[j], st.products[i]]; prods();
-      }));
-    });
-    const add = $('#csAdd');
-    if (add) add.onclick = () => { st.products.push(NEWP()); prods(); $('#csProds').lastElementChild.scrollIntoView({ block: 'nearest' }); };
-  }
-
-  // Nombres comerciales limpios: quita codigos crudos de TPV y suaviza las MAYUSCULAS (mismo criterio que la tienda publica)
+  // Nombres comerciales limpios: quita códigos crudos de TPV y suaviza las MAYÚSCULAS (mismo criterio que la tienda pública)
   const STOP = new Set(['de', 'del', 'la', 'las', 'el', 'los', 'un', 'una', 'y', 'o', 'u', 'con', 'sin', 'en', 'para', 'por', 'a', 'al', 'sobre']);
   const nice = (w, i) => {
     if (w !== w.toUpperCase() || !/[A-ZÁÉÍÓÚÜÑ]/.test(w)) return w;
@@ -1942,7 +2044,6 @@ window.CSX = (() => {
     if (w.replace(/[^A-ZÁÉÍÓÚÜÑ]/g, '').length <= 3) return w;
     return low.charAt(0).toUpperCase() + low.slice(1);
   };
-  // Nombres duplicados por volcados de TPV/scraping: "Camisa azul Camisa azul" → "Camisa azul"
   const dedup = s => {
     const t = s.replace(/\s{2,}/g, ' ').trim();
     for (let i = Math.max(6, Math.floor(t.length * 0.3)); i <= Math.floor(t.length / 2) + 1; i++) {
@@ -1960,9 +2061,19 @@ window.CSX = (() => {
 
   function open(initial, onSave) {
     const base = EMPTY();
-    st = initial && typeof initial === 'object'
-      ? { on: !!initial.on, brand: Object.assign(base.brand, initial.brand), hero: Object.assign(base.hero, initial.hero), products: Array.isArray(initial.products) ? initial.products.map(p => Object.assign(NEWP(), p)) : [], contact: Object.assign(base.contact, initial.contact), tpv: Object.assign(base.tpv, initial.tpv) }
-      : base;
+    const list = (v, blank) => Array.isArray(v) ? v.map(x => Object.assign({}, blank, x)) : [];
+    st = initial && typeof initial === 'object' ? {
+      on: !!initial.on,
+      brand: Object.assign(base.brand, initial.brand),
+      hero: Object.assign(base.hero, initial.hero),
+      slides: list(initial.slides, LISTS.slides.blank),
+      products: list(initial.products, LISTS.products.blank),
+      stores: list(initial.stores, LISTS.stores.blank),
+      reviews: { avg: (initial.reviews && initial.reviews.avg) || base.reviews.avg, items: list(initial.reviews && initial.reviews.items, LISTS.reviews.blank) },
+      contact: Object.assign(base.contact, initial.contact),
+      tpv: Object.assign(base.tpv, initial.tpv),
+      legal: Object.assign(base.legal, initial.legal)
+    } : base;
     cb = onSave;
     paint();
     $('#csOn').checked = !!st.on;
@@ -1975,9 +2086,12 @@ window.CSX = (() => {
     $('#csX').addEventListener('click', x);
     $('#csCancel').addEventListener('click', x);
     $('#csOk').addEventListener('click', () => {
+      st.products = st.products.filter(p => (p.name || '').trim());
+      st.slides = st.slides.filter(s => (s.img || '').trim() || (s.title || '').trim());
+      st.stores = st.stores.filter(s => (s.name || '').trim() || (s.address || '').trim());
+      st.reviews.items = st.reviews.items.filter(r => (r.text || '').trim());
       st.on = $('#csOn').checked && st.products.length > 0;
       if ($('#csOn').checked && !st.products.length) alert('Añade al menos un producto para activar la tienda personalizada.');
-      st.products = st.products.filter(p => (p.name || '').trim());
       if (cb) cb(JSON.parse(JSON.stringify(st)));
       close();
     });
@@ -2003,6 +2117,7 @@ window.CSX = (() => {
   const H = Object.assign({ img: '', title: 'Nueva Colección', subtitle: '', topbar: '' }, CS.hero);
   const C = Object.assign({ whatsapp: '', phone: '', email: '', address: '', instagram: '' }, CS.contact);
   const TPV = Object.assign({ on: true, text: 'Stock sincronizado en tiempo real con TPV de tienda física' }, CS.tpv);
+  const LG = Object.assign({ company: '', nif: '' }, CS.legal);
   const HEX = (v, d) => /^#?[0-9a-f]{6}$/i.test(String(v || '').trim()) ? '#' + String(v).trim().replace('#', '') : d;
   const ink = B.primary = HEX(B.primary, '#18181B');
   const sand = B.secondary = HEX(B.secondary, '#F5F2ED');
@@ -2021,17 +2136,14 @@ window.CSX = (() => {
   const NF = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
   const num = s => { const m = String(s == null ? '' : s).replace(/[^\d.,-]/g, '').replace(/\.(?=\d{3}\b)/g, '').replace(',', '.'); const n = parseFloat(m); return isFinite(n) ? n : 0; };
   const eur = n => NF.format(n);
-  // Palabras que nunca se escriben con mayúscula dentro de un nombre comercial
   const STOP = new Set(['de', 'del', 'la', 'las', 'el', 'los', 'un', 'una', 'y', 'o', 'u', 'con', 'sin', 'en', 'para', 'por', 'a', 'al', 'sobre']);
   const nice = (w, i) => {
-    if (w !== w.toUpperCase() || !/[A-ZÁÉÍÓÚÜÑ]/.test(w)) return w;   // ya viene bien escrito: no se toca
+    if (w !== w.toUpperCase() || !/[A-ZÁÉÍÓÚÜÑ]/.test(w)) return w;
     const low = w.toLowerCase();
     if (i && STOP.has(low)) return low;
-    if (w.replace(/[^A-ZÁÉÍÓÚÜÑ]/g, '').length <= 3) return w;          // siglas y tallas cortas se respetan
+    if (w.replace(/[^A-ZÁÉÍÓÚÜÑ]/g, '').length <= 3) return w;
     return low.charAt(0).toUpperCase() + low.slice(1);
   };
-  // Quita códigos crudos de TPV ("REF-00123", "ART.4421") y suaviza los nombres escritos a gritos en mayúsculas.
-  // Nombres duplicados por volcados de TPV/scraping: "Camisa azul Camisa azul" → "Camisa azul"
   const dedup = s => {
     const t = s.replace(/\s{2,}/g, ' ').trim();
     for (let i = Math.max(6, Math.floor(t.length * 0.3)); i <= Math.floor(t.length / 2) + 1; i++) {
@@ -2045,12 +2157,45 @@ window.CSX = (() => {
     .replace(/\b[A-Z]{0,3}\d{4,}[A-Z0-9-]*\b/g, ' ').replace(/[_|]+/g, ' ').replace(/\s{2,}/g, ' ').replace(/^[\s.\-·/]+|[\s.\-·/]+$/g, ''))
     .split(' ').map(nice).join(' ').trim();
 
+  // ---------- Datos normalizados ----------
   const P = CS.products.map((p, i) => ({
     id: i, img: img(p.img), name: clean(p.name) || 'Producto ' + (i + 1), cat: p.cat || 'Mujer',
     price: num(p.price), sizes: String(p.sizes || '').split(/[,/|]+/).map(s => s.trim()).filter(Boolean),
     desc: String(p.desc || '').trim()
   })).filter(p => p.name);
   const CATS = [...new Set(P.map(p => p.cat))];
+  const SIZES = [...new Set(P.flatMap(p => p.sizes))];
+
+  // Slides: lo guardado en el CMS y, si no hay nada, la portada de siempre (compatibilidad con demos antiguas)
+  let SL = (Array.isArray(CS.slides) ? CS.slides : []).filter(s => s && (s.img || s.title));
+  if (!SL.length) SL = [{ img: H.img, eyebrow: B.tagline || B.name, title: H.title, subtitle: H.subtitle, cta: 'Ver la colección', link: '#tienda' }];
+  SL = SL.map(s => ({
+    img: img(s.img || H.img), eyebrow: (s.eyebrow || '').trim() || B.tagline || B.name,
+    title: (s.title || '').trim() || H.title || 'Nueva Colección', subtitle: (s.subtitle || '').trim(),
+    cta: (s.cta || '').trim() || 'Ver la colección', link: (s.link || '').trim() || '#tienda'
+  }));
+
+  // Tiendas físicas: si no hay lista, la dirección de contacto hace de tienda única
+  let ST = (Array.isArray(CS.stores) ? CS.stores : []).filter(s => s && (s.name || s.address));
+  if (!ST.length && C.address) ST = [{ name: B.name, address: C.address, phone: C.phone, hours: '', maps: '' }];
+  ST = ST.map(s => ({ name: (s.name || B.name).trim(), address: (s.address || '').trim(), phone: (s.phone || '').trim(), hours: (s.hours || '').trim(), maps: (s.maps || '').trim() }));
+
+  // Reseñas: opcionales, con valores por defecto sobrios
+  const RVD = [
+    { name: 'Marta G.', city: 'Castellón', stars: 5, text: 'Pedí un jueves y el viernes lo tenía en casa. La talla no me convencía y la cambié en tienda sin ningún problema.' },
+    { name: 'Javier R.', city: 'Vinaròs', stars: 5, text: 'Pregunté la talla por WhatsApp y me contestaron en minutos. Acerté a la primera.' },
+    { name: 'Lucía P.', city: 'Peñíscola', stars: 4, text: 'La web va muy rápida en el móvil y pagar con Bizum fue cuestión de segundos.' },
+    { name: 'Andrés M.', city: 'Monzón', stars: 5, text: 'Compré online y recogí en tienda el mismo día. Trato de diez.' }
+  ];
+  const rvRaw = CS.reviews && typeof CS.reviews === 'object' ? CS.reviews : {};
+  const rvItems = (Array.isArray(rvRaw.items) ? rvRaw.items : []).filter(r => r && (r.text || '').trim());
+  const RV = {
+    avg: String(rvRaw.avg || '').trim() || '4,8',
+    items: (rvItems.length ? rvItems : RVD).slice(0, 4).map(r => ({
+      name: (r.name || 'Cliente').trim(), city: (r.city || '').trim(),
+      stars: Math.max(1, Math.min(5, parseInt(r.stars, 10) || 5)), text: (r.text || '').trim()
+    }))
+  };
 
   // ---------- Paleta editorial ----------
   const r = document.documentElement.style;
@@ -2067,7 +2212,6 @@ window.CSX = (() => {
   const wa = txt => waNum ? 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(txt) : '';
   const telH = String(C.phone || '').replace(/[^\d+]/g, '');
   const IG = /^https?:\/\//i.test(C.instagram || '') ? C.instagram : (C.instagram ? 'https://instagram.com/' + String(C.instagram).replace(/^@/, '') : '');
-  // Handle real a partir de la dirección (https://instagram.com/bijoux.es → @bijoux.es)
   let IGh = '';
   if (IG) { try { IGh = '@' + (new URL(IG).pathname.replace(/^\/+|\/+$/g, '').split('/')[0] || ''); } catch (e) { IGh = ''; } if (IGh === '@') IGh = ''; }
   if (!IGh && C.instagram) IGh = '@' + String(C.instagram).replace(/^@/, '');
@@ -2075,7 +2219,53 @@ window.CSX = (() => {
   // ---------- SEO: un solo <h1> en el documento ----------
   $$('#v-panel h1, #v-flujo h1').forEach(h => { const n = document.createElement('h2'); n.className = h.className; n.innerHTML = h.innerHTML; h.replaceWith(n); });
 
-  // ---------- Vista pública: TIENDA ----------
+  // ════════ CABECERA: navegación por vistas, buscador y menú móvil ════════
+  const nav = document.querySelector('header.hdr nav');
+  const VIEWS = [['inicio', 'Inicio'], ['tienda', 'Tienda'], ['contacto', 'Contacto']];
+  nav.className = 'order-4 md:order-2 bq-nav';
+  nav.innerHTML = VIEWS.map(([k, l]) => `<a href="#${k}" data-v="${k}">${l}</a>`).join('')
+    + `<span class="bq-demo"><a href="#panel" data-nav="panel">Panel del asistente</a><a href="#flujo" data-nav="flujo">Cómo funciona</a></span>`;
+
+  const hbar = document.querySelector('header.hdr .hbar');
+  const burger = document.createElement('button');
+  burger.id = 'bqBurger'; burger.type = 'button'; burger.className = 'bq-ico order-1'; burger.setAttribute('aria-label', 'Abrir el menú');
+  burger.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';
+  hbar.prepend(burger);
+  const sBtn = document.createElement('button');
+  sBtn.id = 'bqSBtn'; sBtn.type = 'button'; sBtn.className = 'bq-ico order-2 md:order-4 ml-auto'; sBtn.setAttribute('aria-label', 'Buscar productos');
+  sBtn.innerHTML = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>';
+  $('#cartBtn').before(sBtn);
+
+  // Menú lateral (móvil)
+  const drawer = document.createElement('aside');
+  drawer.id = 'bqDrawer'; drawer.setAttribute('aria-hidden', 'true'); drawer.setAttribute('aria-label', 'Menú');
+  drawer.innerHTML = `<div class="flex items-center justify-between px-4 h-16 border-b" style="border-color:var(--line2)">
+      <span class="bq-serif text-xl truncate pr-2">${E(B.name)}</span>
+      <button type="button" id="bqDX" class="bq-ico" aria-label="Cerrar el menú">&#10005;</button></div>
+    <nav class="flex-1 overflow-y-auto p-2" aria-label="Menú principal">
+      ${VIEWS.map(([k, l]) => `<a href="#${k}" data-v="${k}">${l}</a>`).join('')}
+      <p class="bq-dgrp">Demo del asistente</p>
+      <a href="#panel">Panel del asistente</a><a href="#flujo">Cómo funciona</a>
+    </nav>
+    ${waNum ? `<div class="p-3 border-t" style="border-color:var(--line2)"><a href="${E(wa('Hola ' + B.name + ', tengo una consulta.'))}" target="_blank" rel="noopener" class="bq-btn !block text-center">Escríbenos por WhatsApp</a></div>` : ''}`;
+  document.body.appendChild(drawer);
+
+  // Buscador en vivo
+  const search = document.createElement('div');
+  search.id = 'bqSearch';
+  search.innerHTML = `<div class="max-w-3xl mx-auto px-4">
+      <div class="flex items-center gap-3 border-b" style="border-color:var(--line2)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="flex-none" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input id="bqSIn" type="search" autocomplete="off" placeholder="Buscar por nombre, categoría o talla…" aria-label="Buscar productos">
+        <button type="button" id="bqSX" class="bq-ico flex-none" aria-label="Cerrar la búsqueda">&#10005;</button>
+      </div>
+      <div id="bqSRes" class="py-3" role="listbox" aria-label="Resultados"></div>
+    </div>`;
+  document.body.appendChild(search);
+
+  // ════════ VISTAS ════════
+  const stars = n => '<span class="bq-stars" aria-hidden="true">' + '★'.repeat(n) + '<span style="color:#d9d4cb">' + '★'.repeat(5 - n) + '</span></span>';
+
   const card = p => `<article class="bq-card bq-fade">
       <button type="button" data-open="${p.id}" class="bq-ph" aria-label="Ver ${E(p.name)}">
         <img class="bq-im bq-img" src="${E(p.img)}" alt="${E(p.name)} · ${E(p.cat)} de ${E(B.name)}" loading="lazy" decoding="async">
@@ -2090,93 +2280,272 @@ window.CSX = (() => {
         </div>
       </div></article>`;
 
-  $('#v-tienda').innerHTML = `
-  <section class="relative">
-    <div class="relative w-full overflow-hidden" style="background:var(--sand)">
-      <img class="bq-im bq-hero w-full object-cover" style="height:clamp(22rem,62vh,34rem)" src="${E(img(H.img))}" alt="Campaña ${E(H.title)} de ${E(B.name)}" fetchpriority="high" decoding="async">
-      <div class="absolute inset-0" style="background:linear-gradient(to top right,rgba(0,0,0,.78) 0%,rgba(0,0,0,.55) 30%,rgba(0,0,0,.2) 62%,rgba(0,0,0,.05) 100%)"></div>
-      <div class="absolute inset-x-0 bottom-0 p-6 md:p-12 max-w-6xl mx-auto text-white">
-        <p class="bq-eyebrow opacity-90">${E(B.tagline || B.name)}</p>
-        <h1 class="bq-serif text-5xl md:text-7xl leading-[1.02] mt-2">${E(H.title)}</h1>
-        ${H.subtitle ? `<p class="mt-3 max-w-md text-sm md:text-base opacity-95">${E(H.subtitle)}</p>` : ''}
-        <a href="#productos" class="inline-block mt-6 rounded-full bg-white text-black px-7 py-3.5 font-bold text-sm">Ver la colección</a>
+  const benefits = `<section aria-label="Garantías" class="border-y" style="border-color:var(--line2);background:var(--sand)">
+      <div class="max-w-6xl mx-auto px-4 py-4 grid grid-cols-2 md:grid-cols-4 gap-3 text-xs md:text-sm font-semibold text-center">
+        <p>Envío en 24/48 h</p><p>Devolución en tienda u online</p><p>Pago 100% seguro</p><p>Atención por WhatsApp</p>
+      </div></section>`;
+
+  const storeBlock = () => !ST.length ? '' : `<section class="max-w-6xl mx-auto px-4 pb-16">
+      <div class="rounded-2xl p-7 md:p-10" style="background:var(--sand)">
+        <div class="md:flex md:items-end md:justify-between gap-6 mb-6">
+          <div><h2 class="bq-serif text-3xl md:text-4xl">Compra online, pruébatelo en tienda</h2>
+          <p class="mt-2 text-sm max-w-xl" style="color:#55514a">El stock de la web está sincronizado con el TPV de nuestras tiendas: lo que ves disponible, está disponible.</p></div>
+          ${waNum ? `<a href="${E(wa('Hola ' + B.name + ', tengo una consulta sobre la colección.'))}" target="_blank" rel="noopener" class="bq-btn !w-auto mt-4 md:mt-0 inline-block whitespace-nowrap">Escríbenos por WhatsApp</a>` : ''}
+        </div>
+        <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          ${ST.map(s => `<li class="bg-white rounded-xl p-4 border" style="border-color:var(--line2)">
+            <p class="font-bold text-sm">${E(s.name)}</p>
+            ${s.address ? `<p class="text-xs mt-1" style="color:#55514a">${E(s.address)}</p>` : ''}
+            ${s.hours ? `<p class="text-xs mt-1" style="color:#8b857b">${E(s.hours)}</p>` : ''}
+            <p class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs font-semibold">
+              ${s.phone ? `<a href="tel:${E(s.phone.replace(/[^\d+]/g, ''))}" class="underline">${E(s.phone)}</a>` : ''}
+              ${s.maps ? `<a href="${E(s.maps)}" target="_blank" rel="noopener" class="underline">Cómo llegar</a>` : ''}
+            </p></li>`).join('')}
+        </ul>
+      </div></section>`;
+
+  const reviewBlock = () => `<section class="max-w-6xl mx-auto px-4 pb-16">
+      <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+        <h2 class="bq-serif text-3xl md:text-4xl">Lo que dicen nuestros clientes</h2>
+        <p class="text-sm font-semibold">${stars(Math.round(parseFloat(String(RV.avg).replace(',', '.')) || 5))} <span class="ml-1">${E(RV.avg)}/5</span> <span style="color:#8b857b">· ${RV.items.length} opiniones</span></p>
       </div>
-    </div>
-  </section>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        ${RV.items.map(v => `<figure class="bq-card p-4 bq-fade"><p>${stars(v.stars)}</p>
+          <blockquote class="text-sm leading-relaxed mt-2" style="color:#44403c">${E(v.text)}</blockquote>
+          <figcaption class="mt-3 text-xs font-semibold">${E(v.name)}${v.city ? ' · <span style="color:#8b857b">' + E(v.city) + '</span>' : ''}</figcaption>
+        </figure>`).join('')}
+      </div></section>`;
 
-  <section aria-label="Garantías" class="border-y" style="border-color:var(--line2);background:var(--sand)">
-    <div class="max-w-6xl mx-auto px-4 py-4 grid grid-cols-2 md:grid-cols-4 gap-3 text-xs md:text-sm font-semibold text-center">
-      <p>Envío en 24/48 h</p><p>Devolución en tienda u online</p><p>Pago 100% seguro</p><p>Atención por WhatsApp</p>
-    </div>
-  </section>
-
-  <section id="productos" class="max-w-6xl mx-auto px-4 pt-10 pb-16 scroll-mt-24">
-    <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
-      <h2 class="bq-serif text-3xl md:text-4xl">La colección</h2>
-      <p class="text-sm" style="color:#8b857b"><span id="bqCount">${P.length}</span> piezas disponibles</p>
-    </div>
-    <div class="flex gap-2 overflow-x-auto pb-2 -mx-1 px-1 mb-6" role="group" aria-label="Filtrar por categoría">
-      <button type="button" class="bq-chip" data-cat="" aria-pressed="true">Todo</button>
-      ${CATS.map(c => `<button type="button" class="bq-chip" data-cat="${E(c)}" aria-pressed="false">${E(c)}</button>`).join('')}
-    </div>
-    <div id="bqGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">${P.map(card).join('')}</div>
-  </section>
-
-  <section class="max-w-6xl mx-auto px-4 pb-16">
-    <div class="rounded-2xl p-7 md:p-12 grid md:grid-cols-2 gap-8 items-center" style="background:var(--sand)">
-      <div>
-        <h2 class="bq-serif text-3xl md:text-4xl">Compra online, pruébatelo en tienda</h2>
-        <p class="mt-3 text-sm md:text-base" style="color:#55514a">${E(B.tagline || 'Atendemos online y en nuestras tiendas físicas. El stock de la web está sincronizado con el TPV, así que lo que ves disponible, está disponible.')}</p>
-        ${waNum ? `<a href="${E(wa('Hola ' + B.name + ', tengo una consulta sobre la nueva colección.'))}" target="_blank" rel="noopener" class="inline-block mt-5 bq-btn !w-auto">Escríbenos por WhatsApp</a>` : ''}
-      </div>
-      <dl class="grid grid-cols-2 gap-4 text-sm">
-        <div><dt class="bq-eyebrow" style="color:#8b857b">Envío</dt><dd class="font-semibold mt-1">24/48 h a toda España</dd></div>
-        <div><dt class="bq-eyebrow" style="color:#8b857b">Devoluciones</dt><dd class="font-semibold mt-1">En tienda física u online</dd></div>
-        <div><dt class="bq-eyebrow" style="color:#8b857b">Pago</dt><dd class="font-semibold mt-1">Bizum, tarjeta y PayPal</dd></div>
-        <div><dt class="bq-eyebrow" style="color:#8b857b">Atención</dt><dd class="font-semibold mt-1">Asesoramiento de tallas por WhatsApp</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section id="contacto" class="max-w-6xl mx-auto px-4 pb-20 scroll-mt-24">
-    <h2 class="bq-serif text-3xl md:text-4xl mb-5">Dónde encontrarnos</h2>
-    <ul class="grid sm:grid-cols-2 gap-3 text-sm">
-      ${C.address ? `<li class="bq-card p-4"><span class="bq-eyebrow" style="color:#8b857b">Dirección</span><p class="font-semibold mt-1">${E(C.address)}</p></li>` : ''}
-      ${telH ? `<li class="bq-card p-4"><span class="bq-eyebrow" style="color:#8b857b">Teléfono</span><p class="font-semibold mt-1"><a href="tel:${E(telH)}" class="underline">${E(C.phone)}</a></p></li>` : ''}
-      ${C.email ? `<li class="bq-card p-4"><span class="bq-eyebrow" style="color:#8b857b">Correo</span><p class="font-semibold mt-1"><a href="mailto:${E(C.email)}" class="underline">${E(C.email)}</a></p></li>` : ''}
-      ${IG ? `<li class="bq-card p-4"><span class="bq-eyebrow" style="color:#8b857b">Instagram</span><p class="font-semibold mt-1"><a href="${E(IG)}" target="_blank" rel="noopener" class="underline">${E(IGh || 'Síguenos')}</a></p></li>` : ''}
-    </ul>
-  </section>`;
-
-  // Pie: los enlaces del pie apuntan a las secciones que existen en esta tienda
-  const fx = document.querySelector('footer ul');
-  if (fx) fx.innerHTML = '<li><a href="#productos" class="hover:underline">Colección</a></li><li><a href="#contacto" class="hover:underline">Contacto</a></li>' + (IG ? `<li><a href="${E(IG)}" target="_blank" rel="noopener" class="hover:underline">${E(IGh || 'Instagram')}</a></li>` : '');
-  // Pie: el texto de marca, no el de la plantilla de demostración
-  const ftag = document.querySelector('footer p.muted');
-  if (ftag) ftag.textContent = B.tagline || ('Moda y complementos en ' + B.name + '. Compra online y recoge o cambia en tienda física.');
-  // Selector de idioma: solo tiene sentido si la demo arranca en inglés
-  const lb = $('#langBtn');
-  if (lb && (SB.q ? SB.q.get('lang') : '') !== 'en' && (typeof DEFAULTS === 'undefined' || DEFAULTS.lang !== 'en')) lb.remove();
-
-  // ---------- Filtro por categoría ----------
-  $$('[data-cat]').forEach(b => b.addEventListener('click', () => {
-    $$('[data-cat]').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
-    const c = b.dataset.cat, list = c ? P.filter(p => p.cat === c) : P;
-    $('#bqGrid').innerHTML = list.map(card).join('');
-    $('#bqCount').textContent = list.length;
-    reveal();
-  }));
-
-  // ---------- Botón flotante de WhatsApp ----------
-  if (waNum) {
-    const a = document.createElement('a');
-    a.id = 'bqWa'; a.href = wa('Hola ' + B.name + ', vengo de la web y me interesa una pieza de la colección.');
-    a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', 'Escribir por WhatsApp');
-    a.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.3 14c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.2-4.3-3.9-4.5-4.1-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2 0 .4-.1.5l-.3.4c-.1.1-.3.3-.1.6.1.2.6 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.2.2.1.4.1.5-.1l.7-.8c.2-.2.4-.1.6 0l1.8.9c.2.1.4.2.4.3.1.2.1.7-.1 1.3Z"/></svg>';
-    document.body.appendChild(a);
+  function viewInicio() {
+    const destacados = P.slice(0, 4);
+    return `<section class="relative">
+        <div class="bq-slider" id="bqSlider">
+          ${SL.map((s, i) => `<div class="bq-slide${i ? '' : ' on'}" data-slide="${i}" ${i ? 'aria-hidden="true"' : ''}>
+            <img class="bq-im" src="${E(s.img)}" alt="${E(s.title)} · ${E(B.name)}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async">
+            <div class="bq-shade"></div>
+            <div class="absolute inset-x-0 bottom-0 p-6 md:p-12 max-w-6xl mx-auto text-white">
+              <p class="bq-eyebrow opacity-90">${E(s.eyebrow)}</p>
+              ${i === 0
+                ? `<h1 class="bq-serif text-5xl md:text-7xl leading-[1.02] mt-2">${E(s.title)}</h1>`
+                : `<p class="bq-serif text-5xl md:text-7xl leading-[1.02] mt-2">${E(s.title)}</p>`}
+              ${s.subtitle ? `<p class="mt-3 max-w-md text-sm md:text-base opacity-95">${E(s.subtitle)}</p>` : ''}
+              <a href="${E(s.link)}" class="inline-block mt-6 rounded-full bg-white text-black px-7 py-3.5 font-bold text-sm">${E(s.cta)}</a>
+            </div></div>`).join('')}
+          ${SL.length > 1 ? `<button type="button" class="bq-arrow left-3" data-sl="-1" aria-label="Slide anterior">&#8249;</button>
+          <button type="button" class="bq-arrow right-3" data-sl="1" aria-label="Slide siguiente">&#8250;</button>
+          <div class="bq-dots" role="tablist" aria-label="Slides">${SL.map((s, i) => `<button type="button" class="bq-dot" data-go="${i}" role="tab" aria-current="${i === 0}" aria-label="Slide ${i + 1}"></button>`).join('')}</div>` : ''}
+        </div>
+      </section>
+      ${benefits}
+      <section class="max-w-6xl mx-auto px-4 pt-10 pb-16">
+        <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+          <h2 class="bq-serif text-3xl md:text-4xl">Selección destacada</h2>
+          <a href="#tienda" class="text-sm font-semibold underline">Ver toda la colección</a>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">${destacados.map(card).join('')}</div>
+      </section>
+      ${storeBlock()}
+      ${reviewBlock()}`;
   }
 
-  // ---------- Ficha de producto + cesta ----------
+  function viewTienda() {
+    return `<section class="max-w-6xl mx-auto px-4 pt-8 pb-16">
+        <h1 class="bq-serif text-4xl md:text-5xl">La colección</h1>
+        <p class="mt-2 text-sm" style="color:#8b857b">Todas las piezas disponibles ahora mismo, con stock sincronizado con nuestras tiendas.</p>
+        <div class="mt-6 flex flex-wrap gap-2 items-center">
+          <select id="fCat" class="bq-sel" aria-label="Filtrar por categoría"><option value="">Todas las categorías</option>${CATS.map(c => `<option value="${E(c)}">${E(c)}</option>`).join('')}</select>
+          ${SIZES.length ? `<select id="fSize" class="bq-sel" aria-label="Filtrar por talla"><option value="">Todas las tallas</option>${SIZES.map(s => `<option value="${E(s)}">Talla ${E(s)}</option>`).join('')}</select>` : ''}
+          <select id="fSort" class="bq-sel" aria-label="Ordenar"><option value="">Orden recomendado</option><option value="asc">Precio: de menor a mayor</option><option value="desc">Precio: de mayor a menor</option></select>
+          <button type="button" id="fClear" class="bq-chip">Quitar filtros</button>
+          <p id="fCount" class="text-sm ml-auto" style="color:#8b857b" role="status"></p>
+        </div>
+        <div id="bqGrid" class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5"></div>
+      </section>`;
+  }
+
+  function viewContacto() {
+    return `<section class="max-w-6xl mx-auto px-4 pt-8 pb-16">
+        <h1 class="bq-serif text-4xl md:text-5xl">Contacto</h1>
+        <p class="mt-2 text-sm max-w-xl" style="color:#8b857b">¿Dudas con una talla, un cambio o un pedido? Escríbenos y te contestamos el mismo día laborable.</p>
+        <div class="mt-8 grid lg:grid-cols-[1.15fr_1fr] gap-8">
+          <form id="bqCF" class="bq-card p-5 md:p-6" novalidate>
+            <h2 class="bq-serif text-2xl mb-4">Escríbenos</h2>
+            <div class="space-y-2.5">
+              <input class="bq-inp" name="nombre" required placeholder="Nombre y apellidos" autocomplete="name">
+              <div class="grid sm:grid-cols-2 gap-2.5">
+                <input class="bq-inp" name="email" type="email" required placeholder="Correo electrónico" autocomplete="email">
+                <input class="bq-inp" name="tel" type="tel" placeholder="Teléfono (opcional)" autocomplete="tel">
+              </div>
+              <select class="bq-inp" name="motivo" required aria-label="Tienda o motivo de la consulta">
+                <option value="">Tienda o motivo de la consulta…</option>
+                ${ST.map(s => `<option>${E(s.name)}${s.address ? ' · ' + E(s.address.split(',')[0]) : ''}</option>`).join('')}
+                <option>Consulta sobre un pedido online</option><option>Cambio o devolución</option><option>Disponibilidad y tallas</option><option>Otra consulta</option>
+              </select>
+              <textarea class="bq-inp" name="mensaje" rows="5" required placeholder="Cuéntanos en qué podemos ayudarte"></textarea>
+            </div>
+            <label class="flex items-start gap-2.5 mt-4 text-xs leading-relaxed" style="color:#55514a">
+              <input type="checkbox" id="bqCFok" class="mt-0.5 w-4 h-4 flex-none" required>
+              <span>He leído y acepto la <button type="button" class="underline font-semibold" data-legal="privacidad">Política de Privacidad</button>. Tus datos se usan solo para responder a esta consulta.</span>
+            </label>
+            <div id="bqCFerr" role="alert" class="hidden mt-3 text-sm font-semibold text-red-600"></div>
+            <button type="button" id="bqCFgo" class="bq-btn mt-4">Enviar mensaje</button>
+            <div id="bqCFok2" class="hidden mt-4 rounded-xl p-4 text-sm" style="background:var(--sand)">
+              <p class="font-bold">✓ Mensaje enviado</p>
+              <p class="mt-1" style="color:#55514a">Gracias por escribirnos. Te responderemos al correo indicado en menos de 24 horas laborables. <span class="block mt-1" style="color:#8b857b">(Formulario de demostración: no se envía nada realmente.)</span></p>
+            </div>
+          </form>
+          <div>
+            <h2 class="bq-serif text-2xl mb-4">Atención directa</h2>
+            <ul class="space-y-2.5 text-sm">
+              ${waNum ? `<li class="bq-card p-4"><span class="bq-eyebrow" style="color:#8b857b">WhatsApp</span><p class="font-semibold mt-1"><a href="${E(wa('Hola ' + B.name + ', tengo una consulta.'))}" target="_blank" rel="noopener" class="underline">${E(C.whatsapp)}</a></p></li>` : ''}
+              ${telH ? `<li class="bq-card p-4"><span class="bq-eyebrow" style="color:#8b857b">Teléfono</span><p class="font-semibold mt-1"><a href="tel:${E(telH)}" class="underline">${E(C.phone)}</a></p></li>` : ''}
+              ${C.email ? `<li class="bq-card p-4"><span class="bq-eyebrow" style="color:#8b857b">Correo</span><p class="font-semibold mt-1"><a href="mailto:${E(C.email)}" class="underline">${E(C.email)}</a></p></li>` : ''}
+              ${IG ? `<li class="bq-card p-4"><span class="bq-eyebrow" style="color:#8b857b">Instagram</span><p class="font-semibold mt-1"><a href="${E(IG)}" target="_blank" rel="noopener" class="underline">${E(IGh || 'Síguenos')}</a></p></li>` : ''}
+            </ul>
+            ${ST.length ? `<h2 class="bq-serif text-2xl mt-8 mb-4">Nuestras tiendas</h2>
+            <ul class="space-y-2.5 text-sm">${ST.map(s => `<li class="bq-card p-4">
+              <p class="font-bold">${E(s.name)}</p>
+              ${s.address ? `<p class="text-xs mt-1" style="color:#55514a">${E(s.address)}</p>` : ''}
+              ${s.hours ? `<p class="text-xs mt-1" style="color:#8b857b">${E(s.hours)}</p>` : ''}
+              <p class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs font-semibold">
+                ${s.phone ? `<a href="tel:${E(s.phone.replace(/[^\d+]/g, ''))}" class="underline">${E(s.phone)}</a>` : ''}
+                ${s.maps ? `<a href="${E(s.maps)}" target="_blank" rel="noopener" class="underline">Cómo llegar</a>` : ''}
+              </p></li>`).join('')}</ul>` : ''}
+          </div>
+        </div>
+      </section>`;
+  }
+
+  // ════════ ROUTER DE LA TIENDA (misma SPA, sin recargar) ════════
+  const host = $('#v-tienda');
+  let view = '', slideTimer = null;
+
+  function render(v) {
+    if (v === view) return;
+    view = v;
+    if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
+    host.innerHTML = v === 'tienda' ? viewTienda() : v === 'contacto' ? viewContacto() : viewInicio();
+    $$('.bq-nav a[data-v], #bqDrawer a[data-v]').forEach(a => a.setAttribute('aria-current', a.dataset.v === v ? 'page' : 'false'));
+    if (v === 'inicio') slider();
+    if (v === 'tienda') filtros();
+    if (v === 'contacto') contacto();
+    reveal();
+  }
+  const hashView = () => { const h = (location.hash || '').slice(1); return h === 'tienda' ? 'tienda' : h === 'contacto' ? 'contacto' : (h === 'panel' || h === 'flujo') ? view || 'inicio' : 'inicio'; };
+  addEventListener('hashchange', () => { render(hashView()); closeDrawer(); closeSearch(); });
+  render(hashView());
+
+  // ════════ HERO SLIDER ════════
+  function slider() {
+    const box = $('#bqSlider'); if (!box || SL.length < 2) return;
+    const slides = [...box.querySelectorAll('[data-slide]')], dots = [...box.querySelectorAll('[data-go]')];
+    let cur = 0, paused = false;
+    const go = i => {
+      cur = (i + slides.length) % slides.length;
+      slides.forEach((s, k) => { s.classList.toggle('on', k === cur); s.setAttribute('aria-hidden', k === cur ? 'false' : 'true'); });
+      dots.forEach((d, k) => d.setAttribute('aria-current', String(k === cur)));
+    };
+    box.querySelectorAll('[data-sl]').forEach(b => b.addEventListener('click', () => { go(cur + (+b.dataset.sl)); restart(); }));
+    dots.forEach(d => d.addEventListener('click', () => { go(+d.dataset.go); restart(); }));
+    const start = () => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; slideTimer = setInterval(() => { if (!paused && !document.hidden) go(cur + 1); }, 5000); };
+    const restart = () => { if (slideTimer) clearInterval(slideTimer); start(); };
+    box.addEventListener('mouseenter', () => { paused = true; });
+    box.addEventListener('mouseleave', () => { paused = false; });
+    box.addEventListener('focusin', () => { paused = true; });
+    box.addEventListener('focusout', () => { paused = false; });
+    // Gesto táctil
+    let x0 = null;
+    box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener('touchend', e => {
+      if (x0 == null) return;
+      const d = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(d) > 45) { go(cur + (d < 0 ? 1 : -1)); restart(); }
+    }, { passive: true });
+    start();
+  }
+
+  // ════════ CATÁLOGO CON FILTROS ════════
+  function filtros() {
+    const grid = $('#bqGrid'), cnt = $('#fCount');
+    const fc = $('#fCat'), fs = $('#fSize'), fo = $('#fSort');
+    function apply() {
+      let list = P.slice();
+      if (fc && fc.value) list = list.filter(p => p.cat === fc.value);
+      if (fs && fs.value) list = list.filter(p => p.sizes.includes(fs.value));
+      if (fo && fo.value) list.sort((a, b) => fo.value === 'asc' ? a.price - b.price : b.price - a.price);
+      grid.innerHTML = list.length ? list.map(card).join('')
+        : `<p class="col-span-2 lg:col-span-4 text-sm py-10 text-center" style="color:#8b857b">No hay piezas con estos filtros. <button type="button" id="fClear2" class="underline font-semibold">Quitar filtros</button></p>`;
+      cnt.textContent = list.length === 1 ? '1 pieza' : list.length + ' piezas';
+      const c2 = $('#fClear2'); if (c2) c2.addEventListener('click', clear);
+      reveal();
+    }
+    function clear() { if (fc) fc.value = ''; if (fs) fs.value = ''; if (fo) fo.value = ''; apply(); }
+    [fc, fs, fo].forEach(el => el && el.addEventListener('change', apply));
+    $('#fClear').addEventListener('click', clear);
+    apply();
+  }
+
+  // ════════ FORMULARIO DE CONTACTO ════════
+  function contacto() {
+    const f = $('#bqCF'), err = $('#bqCFerr');
+    $('#bqCFgo').addEventListener('click', () => {
+      const miss = [...f.querySelectorAll('[required]')].find(i => i.type !== 'checkbox' && (!i.value.trim() || (i.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value))));
+      if (miss) { err.textContent = 'Revisa este dato: ' + (miss.placeholder || 'campo obligatorio').replace('…', '') + '.'; err.classList.remove('hidden'); miss.focus(); return; }
+      if (!$('#bqCFok').checked) { err.textContent = 'Para poder contestarte necesitamos que aceptes la Política de Privacidad.'; err.classList.remove('hidden'); $('#bqCFok').focus(); return; }
+      err.classList.add('hidden');
+      f.querySelectorAll('input,select,textarea,#bqCFgo').forEach(el => { el.disabled = true; });
+      $('#bqCFok2').classList.remove('hidden');
+      $('#bqCFok2').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  }
+
+  // ════════ BUSCADOR EN VIVO ════════
+  const sIn = $('#bqSIn'), sRes = $('#bqSRes');
+  const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  // Tolerante a erratas y a singulares/plurales: "bota" encuentra "botín", "camisas" encuentra "camisa"
+  const lev = (a, b) => {
+    const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[a.length][b.length];
+  };
+  function match(p, v) {
+    const hay = norm(p.name + ' ' + p.cat + ' ' + p.sizes.join(' '));
+    const words = hay.split(/[\s,\-/]+/).filter(Boolean);
+    return v.split(/\s+/).filter(Boolean).every(t =>
+      hay.includes(t) || words.some(w => w.startsWith(t)) ||
+      (t.length > 3 && words.some(w => lev(t, w.slice(0, t.length)) <= 1)));
+  }
+  function openSearch() { search.classList.add('on'); document.body.style.overflow = 'hidden'; sIn.value = ''; paintSearch(); setTimeout(() => sIn.focus(), 60); }
+  function closeSearch() { search.classList.remove('on'); if (!drawer.classList.contains('on') && !panel.classList.contains('on')) document.body.style.overflow = ''; }
+  function paintSearch() {
+    const v = norm(sIn.value.trim());
+    const list = v ? P.filter(p => match(p, v)) : P.slice(0, 6);
+    sRes.innerHTML = (v && !list.length)
+      ? `<p class="text-sm py-6 text-center" style="color:#8b857b">Sin resultados para «${E(sIn.value.trim())}». Prueba con una categoría (${E(CATS.slice(0, 2).join(', '))}) o una talla.</p>`
+      : `<p class="bq-eyebrow py-2" style="color:#8b857b">${v ? list.length + (list.length === 1 ? ' resultado' : ' resultados') : 'Sugerencias'}</p>`
+        + list.map(p => `<button type="button" class="bq-res" data-open="${p.id}" role="option">
+            <img class="bq-im" src="${E(p.img)}" alt="" loading="lazy" decoding="async">
+            <span class="min-w-0 flex-1">
+              <span class="block bq-eyebrow" style="color:#8b857b">${E(p.cat)}</span>
+              <span class="block font-semibold text-sm truncate">${E(p.name)}</span>
+              <span class="block text-sm mt-0.5">${eur(p.price)}${p.sizes.length ? ' <span style="color:#8b857b">· ' + E(p.sizes.join(' · ')) + '</span>' : ''}</span>
+            </span></button>`).join('');
+  }
+  sIn.addEventListener('input', paintSearch);
+  sBtn.addEventListener('click', openSearch);
+  $('#bqSX').addEventListener('click', closeSearch);
+  sIn.addEventListener('keydown', e => { if (e.key === 'Escape') closeSearch(); });
+
+  // ════════ MENÚ LATERAL ════════
+  function openDrawer() { drawer.classList.add('on'); drawer.setAttribute('aria-hidden', 'false'); ov.style.display = 'block'; document.body.style.overflow = 'hidden'; }
+  function closeDrawer() { drawer.classList.remove('on'); drawer.setAttribute('aria-hidden', 'true'); if (!panel.classList.contains('on')) { ov.style.display = 'none'; document.body.style.overflow = ''; } }
+  burger.addEventListener('click', openDrawer);
+  $('#bqDX').addEventListener('click', closeDrawer);
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
+
+  // ════════ FICHA DE PRODUCTO, CESTA Y CHECKOUT ════════
   const ov = document.createElement('div'); ov.id = 'bqOv'; document.body.appendChild(ov);
   const panel = document.createElement('aside');
   panel.className = 'bq-panel'; panel.setAttribute('aria-hidden', 'true');
@@ -2192,12 +2561,17 @@ window.CSX = (() => {
     c.textContent = nCart(); c.classList.toggle('hidden', !nCart());
   }
   function openPanel() { ov.style.display = 'block'; panel.classList.add('on'); panel.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }
-  function closePanel() { ov.style.display = 'none'; panel.classList.remove('on'); panel.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+  function closePanel() { panel.classList.remove('on'); panel.setAttribute('aria-hidden', 'true'); if (!drawer.classList.contains('on')) { ov.style.display = 'none'; document.body.style.overflow = ''; } }
   panel.querySelector('#bqX').addEventListener('click', closePanel);
-  ov.addEventListener('click', closePanel);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('on')) closePanel(); });
+  ov.addEventListener('click', () => { closePanel(); closeDrawer(); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (panel.classList.contains('on')) closePanel();
+    else if (drawer.classList.contains('on')) closeDrawer();
+    else if (search.classList.contains('on')) closeSearch();
+    else if ($('#lgModal') && $('#lgModal').classList.contains('on')) closeLegal();
+  });
 
-  // ····· Ficha de producto ·····
   function sheet(p) {
     ttl.textContent = 'Ficha de producto';
     body.innerHTML = `
@@ -2227,10 +2601,9 @@ window.CSX = (() => {
   }
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-open]');
-    if (b) { const p = P.find(x => x.id === +b.dataset.open); if (p) sheet(p); }
+    if (b) { const p = P.find(x => x.id === +b.dataset.open); if (p) { closeSearch(); sheet(p); } }
   });
 
-  // ····· Cesta ·····
   function cartView() {
     ttl.textContent = 'Tu cesta';
     if (!cart.length) {
@@ -2266,7 +2639,6 @@ window.CSX = (() => {
     openPanel(); body.scrollTop = 0;
   }
 
-  // ····· Checkout en 1 paso ·····
   function checkout() {
     ttl.textContent = 'Finalizar pedido';
     body.innerHTML = `<form id="bqForm" novalidate>
@@ -2291,7 +2663,7 @@ window.CSX = (() => {
       <div id="bqErr" role="alert" class="hidden mt-3 text-sm font-semibold text-red-600"></div>
       <ul class="mt-5 pt-4 border-t space-y-1.5 text-xs leading-relaxed" style="border-color:var(--line2);color:#55514a">
         <li><b>Envío en 24/48 h</b> · gratis a partir de 30 €, con seguimiento por WhatsApp.</li>
-        <li><b>Devolución sencilla</b> · 30 días, en cualquiera de nuestras tiendas físicas o por mensajería.</li>
+        <li><b>Devolución sencilla</b> · 14 días de desistimiento y 30 para cambios, en tienda física o por mensajería.</li>
         <li><b>Pago 100% seguro</b> · conexión cifrada y verificación del banco.</li>
       </ul>
     </form>`;
@@ -2316,7 +2688,6 @@ window.CSX = (() => {
     openPanel(); body.scrollTop = 0;
   }
 
-  // ····· Confirmación ·····
   function done(pay) {
     const label = { bizum: 'Bizum', tarjeta: 'tarjeta', wallet: 'Apple Pay / Google Pay', paypal: 'PayPal' }[pay] || 'Bizum';
     const ref = 'ES-' + String(Math.floor(100000 + Math.random() * 899999));
@@ -2332,6 +2703,118 @@ window.CSX = (() => {
     foot.innerHTML = '<button type="button" id="bqEnd" class="bq-btn">Seguir comprando</button>';
     foot.querySelector('#bqEnd').addEventListener('click', () => { cart = []; badge(); closePanel(); });
     openPanel();
+  }
+
+  // ════════ TEXTOS LEGALES (RGPD · LSSI-CE) GENERADOS CON LOS DATOS DE LA MARCA ════════
+  const titular = (LG.company || '').trim() || B.name;
+  const dirLegal = (ST[0] && ST[0].address) || C.address || '';
+  const idBlock = `<h3>Identificación del titular</h3><ul>
+      <li><b>Titular:</b> ${E(titular)}</li>
+      ${LG.nif ? `<li><b>NIF / CIF:</b> ${E(LG.nif)}</li>` : ''}
+      ${dirLegal ? `<li><b>Domicilio:</b> ${E(dirLegal)}</li>` : ''}
+      ${C.email ? `<li><b>Correo electrónico:</b> ${E(C.email)}</li>` : ''}
+      ${C.phone ? `<li><b>Teléfono:</b> ${E(C.phone)}</li>` : ''}
+      <li><b>Nombre comercial:</b> ${E(B.name)}</li></ul>`;
+  const nota = '<p class="mt-8 pt-4 border-t text-xs" style="border-color:var(--line2);color:#8b857b">Texto modelo generado automáticamente a partir de los datos de la ficha. Antes de publicarlo en la tienda real, revísalo y adáptalo con tu asesoría legal.</p>';
+
+  const DOCS = {
+    aviso: { t: 'Aviso Legal', h: () => `${idBlock}
+      <h3>1. Objeto</h3><p>Este aviso regula el acceso y uso del sitio web de ${E(B.name)}, en cumplimiento de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE). La navegación por el sitio atribuye la condición de usuario e implica la aceptación de estas condiciones.</p>
+      <h3>2. Condiciones de uso</h3><p>El usuario se compromete a hacer un uso diligente del sitio y de los servicios ofrecidos, y a no emplearlos con fines ilícitos, lesivos de derechos de terceros o que puedan dañar, inutilizar o sobrecargar el sitio.</p>
+      <h3>3. Propiedad intelectual e industrial</h3><p>Los contenidos del sitio (textos, fotografías, logotipos, diseño y código) son titularidad de ${E(titular)} o de terceros que han autorizado su uso. Queda prohibida su reproducción, distribución o transformación sin autorización expresa.</p>
+      <h3>4. Responsabilidad</h3><p>${E(titular)} no se hace responsable de los daños derivados de un uso indebido del sitio ni de las interrupciones del servicio por causas ajenas a su control. Se reserva el derecho a modificar los contenidos sin previo aviso.</p>
+      <h3>5. Enlaces</h3><p>El sitio puede incluir enlaces a páginas de terceros sobre cuyos contenidos ${E(titular)} no ejerce control alguno ni asume responsabilidad.</p>
+      <h3>6. Legislación aplicable</h3><p>Esta relación se rige por la legislación española. Para cualquier controversia serán competentes los juzgados del domicilio del consumidor.</p>${nota}` },
+
+    privacidad: { t: 'Política de Privacidad', h: () => `<p>Esta política explica cómo ${E(titular)} trata los datos personales de quienes visitan la tienda, compran o contactan, conforme al Reglamento (UE) 2016/679 (RGPD) y a la Ley Orgánica 3/2018 (LOPDGDD).</p>
+      ${idBlock}
+      <h3>Finalidades y bases jurídicas</h3><ul>
+        <li><b>Gestionar pedidos, envíos y devoluciones</b> — base: ejecución del contrato.</li>
+        <li><b>Responder a consultas</b> recibidas por el formulario, teléfono, correo o WhatsApp — base: consentimiento del interesado.</li>
+        <li><b>Cumplir obligaciones fiscales y contables</b>, incluida la emisión de facturas — base: obligación legal.</li>
+        <li><b>Enviar comunicaciones comerciales</b>, solo si se ha solicitado — base: consentimiento, revocable en cualquier momento.</li></ul>
+      <h3>Conservación</h3><p>Los datos se conservan mientras dure la relación comercial y, después, durante los plazos legales de prescripción (con carácter general, seis años para la documentación mercantil y cuatro para las obligaciones fiscales). Las consultas sin compra se eliminan cuando dejan de ser necesarias.</p>
+      <h3>Destinatarios</h3><p>Se comunican datos a las empresas de transporte para entregar el pedido, a las entidades de pago para procesar el cobro y a la asesoría para la gestión contable. No se realizan transferencias internacionales fuera del Espacio Económico Europeo salvo con las garantías previstas en el RGPD.</p>
+      <h3>Derechos</h3><p>Cualquier persona puede ejercer sus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a ${C.email ? E(C.email) : 'el correo de contacto'}${dirLegal ? ' o a ' + E(dirLegal) : ''}, adjuntando copia de un documento identificativo. También puede retirar el consentimiento prestado y presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es).</p>
+      <h3>Seguridad</h3><p>Se aplican medidas técnicas y organizativas apropiadas para proteger los datos frente a accesos no autorizados, pérdida o alteración. La tienda funciona sobre conexión cifrada y los datos de pago los tratan directamente las pasarelas correspondientes.</p>${nota}` },
+
+    cookies: { t: 'Política de Cookies', h: () => `<p>Una cookie es un pequeño archivo que el sitio guarda en el navegador para recordar información sobre la visita.</p>
+      <h3>Cookies que utiliza esta tienda</h3><ul>
+        <li><b>Técnicas o necesarias:</b> mantienen la sesión, la cesta de la compra y las preferencias de idioma. No requieren consentimiento.</li>
+        <li><b>De preferencias:</b> recuerdan opciones elegidas, como la talla o los filtros aplicados.</li>
+        <li><b>Analíticas:</b> permiten medir de forma agregada cómo se navega para mejorar el catálogo. Solo se activan con el consentimiento del usuario.</li></ul>
+      <h3>Gestión y retirada del consentimiento</h3><p>El consentimiento puede modificarse o retirarse en cualquier momento desde la configuración del navegador, donde también es posible eliminar las cookies ya almacenadas. Desactivar las cookies técnicas puede impedir finalizar una compra.</p>
+      <h3>Terceros</h3><p>Algunas cookies pueden ser instaladas por proveedores de pago o de analítica, que las tratan conforme a sus propias políticas.</p>${nota}` },
+
+    compra: { t: 'Condiciones de Compra, Envíos y Devoluciones', h: () => `<h3>1. Precios e impuestos</h3><p>Todos los precios se muestran en euros e incluyen el IVA aplicable. ${E(titular)} se reserva el derecho a modificar los precios; el precio aplicable es el vigente en el momento de confirmar el pedido.</p>
+      <h3>2. Formas de pago</h3><p>Se acepta Bizum, tarjeta (Visa y Mastercard), Apple Pay, Google Pay y PayPal. El cobro se realiza a través de pasarelas seguras: la tienda no almacena los datos de la tarjeta.</p>
+      <h3>3. Envíos</h3><p>Los pedidos se preparan el mismo día laborable si se confirman antes del cierre y se entregan en 24/48 horas en península. Los gastos de envío se indican antes de finalizar la compra y son gratuitos a partir del importe señalado en la cesta. Los plazos pueden variar en Baleares, Canarias, Ceuta y Melilla.</p>
+      <h3>4. Derecho de desistimiento</h3><p>El consumidor dispone de <b>14 días naturales</b> desde la recepción del pedido para desistir de la compra sin necesidad de justificación, conforme al artículo 102 del Real Decreto Legislativo 1/2007. Para ejercerlo basta comunicarlo a ${C.email ? E(C.email) : 'nuestro correo de contacto'}${C.phone ? ' o al ' + E(C.phone) : ''}. El reembolso se realiza por el mismo medio de pago en un plazo máximo de 14 días desde la recepción de la devolución.</p><p>Quedan excluidos del desistimiento los productos precintados no aptos para devolución por razones de higiene que hayan sido desprecintados, como la ropa interior o la cosmética abierta.</p>
+      <h3>5. Cambios en tienda física</h3><p>Los artículos comprados online pueden cambiarse en cualquiera de nuestras tiendas${ST.length > 1 ? ' (' + E(ST.map(s => s.name).join(', ')) + ')' : ''}, presentando el justificante del pedido y con la prenda en perfecto estado y con su etiqueta.</p>
+      <h3>6. Garantía legal</h3><p>Los productos cuentan con la garantía legal de conformidad de <b>tres años</b> desde la entrega prevista en el Real Decreto Legislativo 1/2007, tras la reforma operada por el Real Decreto-ley 7/2021.</p>
+      <h3>7. Reclamaciones</h3><p>Puede dirigir cualquier reclamación a ${C.email ? E(C.email) : 'nuestro correo de contacto'}. Existen hojas oficiales de reclamación a disposición del consumidor en nuestras tiendas. La Comisión Europea pone además a disposición una plataforma de resolución de litigios en línea accesible en ec.europa.eu/consumers/odr.</p>${nota}` }
+  };
+
+  const lg = document.createElement('div');
+  lg.id = 'lgModal'; lg.setAttribute('role', 'dialog'); lg.setAttribute('aria-modal', 'true');
+  lg.innerHTML = `<div id="lgBox">
+      <div class="flex items-center justify-between px-5 h-16 border-b flex-none" style="border-color:var(--line2)">
+        <h2 id="lgT" class="font-extrabold text-base"></h2>
+        <button type="button" id="lgX" class="bq-ico" aria-label="Cerrar">&#10005;</button>
+      </div>
+      <div class="flex-1 overflow-y-auto px-5 py-5"><div id="lgC" class="lg-doc max-w-2xl mx-auto"></div></div>
+      <div class="flex-none border-t px-5 py-3 flex flex-wrap gap-1.5" style="border-color:var(--line2)">
+        ${Object.keys(DOCS).map(k => `<button type="button" class="bq-chip" data-doc="${k}">${E(DOCS[k].t)}</button>`).join('')}
+      </div></div>`;
+  document.body.appendChild(lg);
+  function openLegal(k) {
+    const d = DOCS[k] || DOCS.aviso;
+    lg.querySelector('#lgT').textContent = d.t;
+    lg.querySelector('#lgC').innerHTML = d.h();
+    lg.querySelectorAll('[data-doc]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.doc === k)));
+    lg.classList.add('on'); document.body.style.overflow = 'hidden';
+    lg.querySelector('#lgC').parentElement.scrollTop = 0;
+  }
+  function closeLegal() { lg.classList.remove('on'); if (!panel.classList.contains('on') && !drawer.classList.contains('on')) document.body.style.overflow = ''; }
+  lg.querySelector('#lgX').addEventListener('click', closeLegal);
+  lg.addEventListener('click', e => { if (e.target === lg) closeLegal(); });
+  lg.querySelectorAll('[data-doc]').forEach(b => b.addEventListener('click', () => openLegal(b.dataset.doc)));
+  document.addEventListener('click', e => { const b = e.target.closest('[data-legal]'); if (b) { e.preventDefault(); openLegal(b.dataset.legal); } });
+
+  // ════════ PIE PROFESIONAL EN 4 COLUMNAS ════════
+  const fgrid = document.querySelector('footer > div.max-w-6xl');
+  if (fgrid) {
+    fgrid.className = 'max-w-6xl mx-auto px-4 grid sm:grid-cols-2 md:grid-cols-4 gap-8 text-sm';
+    fgrid.innerHTML = `
+      <div><p class="text-lg font-extrabold">${E(B.name)}</p>
+        <p class="muted mt-2 max-w-xs">${E(B.tagline || ('Moda y complementos. Compra online y recoge o cambia en cualquiera de nuestras tiendas.'))}</p>
+        ${C.email ? `<p class="mt-3"><a href="mailto:${E(C.email)}" class="hover:underline">${E(C.email)}</a></p>` : ''}
+        ${telH ? `<p class="mt-1"><a href="tel:${E(telH)}" class="hover:underline">${E(C.phone)}</a></p>` : ''}</div>
+      <div><p class="font-bold mb-3">Explora</p><ul class="space-y-2 muted">
+        <li><a href="#inicio" class="hover:underline">Inicio</a></li>
+        <li><a href="#tienda" class="hover:underline">Tienda</a></li>
+        <li><a href="#contacto" class="hover:underline">Contacto</a></li>
+        ${IG ? `<li><a href="${E(IG)}" target="_blank" rel="noopener" class="hover:underline">Instagram ${E(IGh)}</a></li>` : ''}</ul></div>
+      <div><p class="font-bold mb-3">Información legal</p><ul class="space-y-2 muted">
+        ${Object.keys(DOCS).map(k => `<li><button type="button" data-legal="${k}" class="hover:underline text-left">${E(DOCS[k].t)}</button></li>`).join('')}</ul></div>
+      <div><p class="font-bold mb-3">La demo</p><ul class="space-y-2 muted">
+        <li><a href="#panel" class="hover:underline">Panel del asistente</a></li>
+        <li><a href="#flujo" class="hover:underline">Cómo funciona</a></li></ul></div>`;
+    const pay = document.createElement('div');
+    pay.className = 'max-w-6xl mx-auto px-4 mt-10 pt-5 border-t flex flex-wrap items-center justify-between gap-3';
+    pay.style.borderColor = 'color-mix(in srgb,var(--fg) 12%,transparent)';
+    pay.innerHTML = `<p class="text-xs muted">Pago seguro con los métodos más usados en España</p>
+      <p class="flex flex-wrap gap-1.5">${['Bizum', 'Visa', 'Mastercard', 'Apple Pay', 'PayPal'].map(m => `<span class="bq-paychip">${m}</span>`).join('')}</p>`;
+    fgrid.after(pay);
+  }
+
+  // ════════ FLOTANTES, CESTA Y REMATE ════════
+  if (waNum) {
+    const a = document.createElement('a');
+    a.id = 'bqWa'; a.href = wa('Hola ' + B.name + ', vengo de la web y me interesa una pieza de la colección.');
+    a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', 'Escribir por WhatsApp');
+    a.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.3 14c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.2-4.3-3.9-4.5-4.1-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2 0 .4-.1.5l-.3.4c-.1.1-.3.3-.1.6.1.2.6 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.2.2.1.4.1.5-.1l.7-.8c.2-.2.4-.1.6 0l1.8.9c.2.1.4.2.4.3.1.2.1.7-.1 1.3Z"/></svg>';
+    document.body.appendChild(a);
   }
 
   // La barra fija de la demo sobra en la tienda editorial (y dejaba una imagen sin texto alternativo)
@@ -2356,20 +2839,22 @@ window.CSX = (() => {
   if (cb) { const n = cb.cloneNode(true); cb.replaceWith(n); n.addEventListener('click', cartView); }
   badge();
 
-  // Aparición suave
   function reveal() {
-    // Si el navegador es antiguo (sin IntersectionObserver), se muestra todo de golpe: nunca un cat\u00e1logo invisible
-    if (typeof IntersectionObserver !== 'function') { $$('.bq-fade').forEach(e => e.classList.add('in')); return; }
+    const all = () => $$('.bq-fade').forEach(e => e.classList.add('in'));
+    if (typeof IntersectionObserver !== 'function') return all();
     try {
       const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .06 });
       $$('.bq-fade').forEach(e => io.observe(e));
-    } catch (e) { $$('.bq-fade').forEach(x => x.classList.add('in')); }
+    } catch (e) { return all(); }
+    setTimeout(all, 1600);   // red de seguridad: ninguna sección puede quedarse en blanco
   }
-  reveal();
 
-  // Metadatos de la pestaña
-  document.title = B.name + ' · ' + H.title;
+  // Pie heredado de la plantilla: idioma y textos de demostración
+  const lb = $('#langBtn');
+  if (lb && (SB.q ? SB.q.get('lang') : '') !== 'en' && (typeof DEFAULTS === 'undefined' || DEFAULTS.lang !== 'en')) lb.remove();
+  document.title = B.name + ' · ' + SL[0].title;
 })();
+
 </script>
 
 <script>

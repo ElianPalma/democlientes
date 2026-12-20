@@ -44,3 +44,26 @@ Requiere ejecutar una vez `supabase-gestor-demos.sql` en el SQL Editor de Supaba
 `listar_demos(p_pin)` y `borrar_demo(p_slug, p_pin)`. No toca tus tablas ni tus funciones actuales y
 reutiliza tu propia validación de PIN. Mientras no se ejecute, el gestor avisa y muestra como respaldo
 las demos guardadas desde ese navegador.
+
+## Vista pública: Inicio · Tienda · Contacto
+
+Cuando una demo tiene «Apartados puntuales» activos, la pestaña de tienda se divide en tres vistas dentro
+de la misma página (sin recargar), accesibles desde el menú y desde el menú lateral en móvil:
+
+- **Inicio** — hero con pase automático de slides (5 s, pausa al pasar el cursor, flechas, indicadores y
+  gesto táctil), barra de beneficios, selección destacada, bloque de tiendas físicas y reseñas.
+- **Tienda** — catálogo completo con filtros de categoría, talla y orden de precio, y contador de resultados.
+- **Contacto** — formulario completo con aceptación obligatoria de la Política de Privacidad y confirmación
+  visual, datos clicables (teléfono, correo, WhatsApp, Instagram) y listado de tiendas físicas.
+
+El header incluye un buscador en vivo (lupa) que filtra por nombre, categoría o talla y abre la ficha del
+producto directamente. Las pestañas del Agente IA («Panel del asistente» y «Cómo funciona») siguen
+accesibles, en un grupo discreto a la derecha del menú.
+
+El pie se organiza en cuatro columnas e incluye Aviso Legal, Política de Privacidad, Política de Cookies y
+Condiciones de Compra, Envíos y Devoluciones. Son textos modelo que se generan con los datos guardados
+(razón social, NIF, dirección, correo y teléfono) y llevan una nota para revisarlos con una asesoría antes
+de publicarlos en una tienda real.
+
+Todo ello (slides, tiendas, reseñas y datos legales) se edita desde «Apartados puntuales» y se guarda en la
+misma clave `custom_store`: **no hace falta ningún cambio de esquema en Supabase**.

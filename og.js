@@ -47,9 +47,13 @@ export function rewrite(html, url, cfg = {}) {
   const cs = cfg && typeof cfg.custom_store === 'object' && cfg.custom_store && cfg.custom_store.on === true ? cfg.custom_store : null;
   const csv = (o, k) => (cs && cs[o] && cs[o][k] != null && String(cs[o][k]).trim()) ? String(cs[o][k]).trim().replace(/[\u0000-\u001f]/g, ' ').slice(0, 90) : '';
   const csProd = cs && Array.isArray(cs.products) && cs.products[0] && cs.products[0].name ? String(cs.products[0].name).trim().slice(0, 90) : '';
+  // El hero puede venir del pase de slides: se usa el primero si no hay portada fija
+  const csSlide = cs && Array.isArray(cs.slides) && cs.slides[0] ? cs.slides[0] : null;
+  const csSlideImg = csSlide && /^https:\/\//i.test(csSlide.img || '') ? String(csSlide.img).trim() : '';
+  const csSlideTitle = csSlide && (csSlide.title || '').trim() ? String(csSlide.title).trim().slice(0, 90) : '';
 
   const marca = clean('marca') || csv('brand', 'name');
-  const producto = clean('producto') || csv('hero', 'title') || csProd;
+  const producto = clean('producto') || csv('hero', 'title') || csSlideTitle || csProd;
   if (!marca && !producto) return html;
 
   const title = marca && producto ? `${marca} | ${producto}` : (marca || producto);
@@ -57,7 +61,7 @@ export function rewrite(html, url, cfg = {}) {
     ? `${csv('brand', 'tagline') || producto} en ${marca || 'nuestra tienda'}. Envío 24/48 h, pago con Bizum o tarjeta y devolución en tienda física.`
     : `${producto ? producto + ' en ' : ''}${marca || 'nuestra tienda'}. Compra en 1 clic, pago seguro y asistente con IA 24/7.`;
   const https = v => /^https:\/\//i.test(v || '') ? v : '';
-  const img = https(p.get('img_prod')) || https(csv('hero', 'img')) || https(get('img_prod')) || https(csv('brand', 'logo')) || `${url.origin}/og-preview.jpg`;
+  const img = https(p.get('img_prod')) || https(csv('hero', 'img')) || csSlideImg || https(get('img_prod')) || https(csv('brand', 'logo')) || `${url.origin}/og-preview.jpg`;
 
   const set = (k, v) => { html = html.replace(new RegExp(`(<meta (?:property|name)="${k}" content=")[^"]*(")`), (m, a, b) => a + esc(v) + b); };
   html = html.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(title)}</title>`);
