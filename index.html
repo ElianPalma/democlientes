@@ -337,6 +337,31 @@ body.bq .hbar{gap:.6rem}
 .bq-sel{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:.5rem 2rem .5rem .9rem;font-size:.82rem;font-weight:600;color:var(--ink);appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 1rem) 54%,calc(100% - .72rem) 54%;background-size:.28rem .28rem,.28rem .28rem;background-repeat:no-repeat}
 .bq-stars{color:#C9A227;letter-spacing:.08em}
 .bq-paychip{display:inline-block;border:1px solid var(--line2);border-radius:.4rem;padding:.25rem .55rem;font-size:.68rem;font-weight:800;letter-spacing:.04em;color:#55514a;background:#fff}
+/* ── Aviso de cookies ── */
+#bqCk{position:fixed;left:0;right:0;bottom:0;z-index:99;padding:0 1rem calc(1rem + env(safe-area-inset-bottom,0px));display:none}
+#bqCk.on{display:block}
+#bqCkBox{max-width:48rem;margin:0 auto;background:#fff;color:var(--ink);border:1px solid var(--line2);border-radius:1rem;box-shadow:0 24px 60px -20px rgba(24,24,27,.4);padding:1.1rem 1.25rem}
+#bqCk .bq-ckb{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+#bqCk .bq-ckb button{flex:1 1 9rem;border-radius:999px;padding:.7rem 1rem;font-weight:700;font-size:.85rem;white-space:nowrap}
+#bqCkAll{background:var(--ink);color:#fff}
+#bqCkNo,#bqCkCfg{border:1px solid var(--line2);background:#fff;color:var(--ink)}
+#bqCkNo:hover,#bqCkCfg:hover{background:var(--sand)}
+#bqCkPanel{margin-top:.9rem;border-top:1px solid var(--line2);padding-top:.9rem}
+.bq-sw{display:flex;align-items:flex-start;gap:.7rem;padding:.55rem 0}
+.bq-sw input{margin-top:.2rem;width:1.05rem;height:1.05rem;flex:none}
+/* ── Blog ── */
+.bq-post{display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid var(--line2);border-radius:1rem;overflow:hidden}
+.bq-post .bq-cover{aspect-ratio:16/10;width:100%;object-fit:cover;display:block;background:var(--sand);transition:transform .6s ease}
+.bq-post:hover .bq-cover{transform:scale(1.04)}
+.bq-cover-t{aspect-ratio:16/10;display:grid;place-items:center;background:var(--sand);padding:1.25rem;text-align:center}
+.bq-ptt{font-family:'Plus Jakarta Sans','Sora',system-ui,sans-serif;font-size:1.05rem;font-weight:600;line-height:1.3;letter-spacing:-.01em;color:#18181B;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bq-exc{font-size:.85rem;line-height:1.6;color:#55514a;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bq-art{max-width:44rem;margin:0 auto}
+.bq-art p{font-size:1rem;line-height:1.8;color:#3f3b36;margin-top:1.1rem}
+.bq-art h2{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:1.6rem;margin-top:2.2rem;line-height:1.25}
+.bq-art ul{list-style:disc;padding-left:1.3rem;margin-top:1rem}
+.bq-art li{font-size:1rem;line-height:1.75;color:#3f3b36;margin-top:.4rem}
+.bq-art>p:first-of-type{font-size:1.1rem;color:#2a2724}
 /* ── Mapa de la tienda ── */
 .bq-map{width:100%;height:300px;border:0;border-radius:16px;display:block;background:var(--sand)}
 /* ── Carrito y checkout a página completa ── */
@@ -1980,6 +2005,14 @@ window.CSX = (() => {
           { k: 'hours', l: 'Horario', p: 'L-S 10:00–13:30 y 17:00–20:30' },
           { k: 'maps', l: 'Enlace de Google Maps', p: 'https://maps.app.goo.gl/…' }],
       blank: { name: '', address: '', phone: '', hours: '', maps: '' } },
+    posts: { one: 'Artículo', add: '+ Añadir artículo', empty: 'Sin artículos propios: el blog muestra cuatro ejemplos listos para enseñar.',
+      f: [{ k: 'title', l: 'Título del artículo', p: 'Cómo acertar con la talla al comprar online', full: 1 },
+          { k: 'tag', l: 'Categoría', p: 'Guía' },
+          { k: 'date', l: 'Fecha', p: '12 de diciembre de 2026' },
+          { k: 'img', l: 'URL de la imagen de portada (opcional)', p: 'https://…', full: 1 },
+          { k: 'excerpt', l: 'Entradilla (resumen corto)', t: 'area', p: 'Tres comprobaciones rápidas antes de añadir una prenda a la cesta.', full: 1 },
+          { k: 'body', l: 'Cuerpo del artículo (deja una línea en blanco entre párrafos; «## » para subtítulos y «- » para listas)', t: 'area', p: 'Primer párrafo…', full: 1 }],
+      blank: { title: '', tag: 'Guía', date: '', img: '', excerpt: '', body: '' } },
     reviews: { one: 'Reseña', add: '+ Añadir reseña', empty: 'Sin reseñas propias: se mostrarán cuatro opiniones de ejemplo sobrias.',
       f: [{ k: 'name', l: 'Nombre', p: 'Marta G.' },
           { k: 'city', l: 'Ciudad', p: 'Castellón' },
@@ -1992,7 +2025,7 @@ window.CSX = (() => {
     on: false,
     brand: { name: '', tagline: '', logo: '', primary: '#18181B', secondary: '#F5F2ED' },
     hero: { img: '', title: 'Nueva Colección', subtitle: '', topbar: 'Envío 24/48h · 5 tiendas físicas: Peñíscola, Alcossebre, Vinaròs, Castellón y Monzón' },
-    slides: [], products: [], stores: [],
+    slides: [], products: [], stores: [], posts: [],
     reviews: { avg: '4,8', items: [] },
     contact: { whatsapp: '', phone: '', email: '', address: '', instagram: '' },
     tpv: { on: true, text: 'Stock sincronizado en tiempo real con TPV de tienda física' },
@@ -2058,9 +2091,10 @@ window.CSX = (() => {
       ${listBlock('slides', 2, 'Portadas (Hero Slider)', '<p class="text-xs text-stone-500 mt-2">Rellena la <b>Portada 1</b> para una portada fija. Si rellenas también la <b>Portada 2</b>, el inicio alterna entre ambas cada 5 segundos, con flechas y puntos. Una portada cuenta si tiene imagen o título.</p>')}
       ${listBlock('products', 3, 'Catálogo de productos', `<label class="block mt-3"><span class="cs-lb">Accesos rápidos del buscador (separados por comas)</span><input data-p="search" data-k="quick" placeholder="Hombre, Mujer, Jack &amp; Jones, Vero Moda" class="cs-in"></label><p class="text-xs text-stone-500 mt-1">Si lo dejas vacío se generan solos con las categorías y un tramo de precio.</p>`)}
       ${listBlock('stores', 4, 'Tiendas físicas')}
-      ${listBlock('reviews', 5, 'Reseñas de clientes', `<div class="mt-3 max-w-[12rem]">${fld('reviews', 'avg', 'Valoración media', '4,8')}</div>`)}
+      ${listBlock('posts', 5, 'Blog (artículos)', '<p class="text-xs text-stone-500 mt-2">Si no escribes ninguno, el blog muestra cuatro artículos de ejemplo con el nombre de la marca. En cuanto añadas uno, se publican solo los tuyos.</p>')}
+      ${listBlock('reviews', 6, 'Reseñas de clientes', `<div class="mt-3 max-w-[12rem]">${fld('reviews', 'avg', 'Valoración media', '4,8')}</div>`)}
 
-      <details class="cs-sec"><summary class="font-extrabold text-sm cursor-pointer">6 · Contacto y redes</summary>
+      <details class="cs-sec"><summary class="font-extrabold text-sm cursor-pointer">7 · Contacto y redes</summary>
         <div class="grid sm:grid-cols-2 gap-2.5 mt-3">
           ${fld('contact', 'whatsapp', 'WhatsApp (con prefijo)', '+34 600 000 000', 'tel')}
           ${fld('contact', 'phone', 'Teléfono clicable', '+34 964 00 00 00', 'tel')}
@@ -2070,12 +2104,12 @@ window.CSX = (() => {
         </div>
       </details>
 
-      <details class="cs-sec"><summary class="font-extrabold text-sm cursor-pointer">7 · Sincronización con TPV</summary>
+      <details class="cs-sec"><summary class="font-extrabold text-sm cursor-pointer">8 · Sincronización con TPV</summary>
         <label class="flex items-center gap-2 text-sm font-semibold mt-3"><input type="checkbox" data-p="tpv" data-k="on" class="w-4 h-4"> Mostrar el aviso de stock sincronizado en la ficha de producto</label>
         <label class="block mt-2.5"><span class="cs-lb">Texto del aviso</span><input data-p="tpv" data-k="text" class="cs-in"></label>
       </details>
 
-      <details class="cs-sec"><summary class="font-extrabold text-sm cursor-pointer">8 · Datos para los textos legales</summary>
+      <details class="cs-sec"><summary class="font-extrabold text-sm cursor-pointer">9 · Datos para los textos legales</summary>
         <p class="text-xs text-stone-500 mt-2">Con estos datos se rellenan el Aviso Legal, la Política de Privacidad, la de Cookies y las Condiciones de compra del pie. Si los dejas vacíos se usa el nombre de la marca.</p>
         <div class="grid sm:grid-cols-2 gap-2.5 mt-3">
           ${fld('legal', 'company', 'Razón social', 'Bijoux Moda, S.L.')}
@@ -2141,6 +2175,7 @@ window.CSX = (() => {
       slides: list(initial.slides, LISTS.slides.blank),   // se rellena hasta el mínimo justo debajo
       products: list(initial.products, LISTS.products.blank),
       stores: list(initial.stores, LISTS.stores.blank),
+      posts: list(initial.posts, LISTS.posts.blank),
       reviews: { avg: (initial.reviews && initial.reviews.avg) || base.reviews.avg, items: list(initial.reviews && initial.reviews.items, LISTS.reviews.blank) },
       contact: Object.assign(base.contact, initial.contact),
       tpv: Object.assign(base.tpv, initial.tpv),
@@ -2171,6 +2206,7 @@ window.CSX = (() => {
         st.hero.subtitle = st.slides[0].subtitle || '';
       }
       st.stores = st.stores.filter(s => (s.name || '').trim() || (s.address || '').trim());
+      st.posts = st.posts.filter(a => (a.title || '').trim());
       st.reviews.items = st.reviews.items.filter(r => (r.text || '').trim());
       st.on = $('#csOn').checked && st.products.length > 0;
       if ($('#csOn').checked && !st.products.length) alert('Añade al menos un producto para activar la tienda personalizada.');
@@ -2315,7 +2351,7 @@ window.CSX = (() => {
 
   // ════════ CABECERA: navegación por vistas, buscador y menú móvil ════════
   const nav = document.querySelector('header.hdr nav');
-  const VIEWS = [['inicio', 'Inicio'], ['tienda', 'Tienda'], ['contacto', 'Contacto']];
+  const VIEWS = [['inicio', 'Inicio'], ['tienda', 'Tienda'], ['blog', 'Blog'], ['contacto', 'Contacto']];
   nav.className = 'order-4 md:order-2 bq-nav';
   nav.innerHTML = VIEWS.map(([k, l]) => `<a href="#${k}" data-v="${k}">${l}</a>`).join('')
     + `<span class="bq-demo"><a href="#panel" data-nav="panel">Panel del asistente</a><a href="#flujo" data-nav="flujo">Cómo funciona</a></span>`;
@@ -2513,20 +2549,22 @@ window.CSX = (() => {
   const host = $('#v-tienda');
   let view = '', curPid = null, slideTimer = null, pendingCat = '';
 
-  const TITULOS = { tienda: 'La colección', contacto: 'Contacto', carrito: 'Mi carrito', checkout: 'Finalizar compra', gracias: 'Pedido confirmado' };
+  const TITULOS = { tienda: 'La colección', blog: 'Blog', contacto: 'Contacto', carrito: 'Mi carrito', checkout: 'Finalizar compra', gracias: 'Pedido confirmado' };
   function render(v, pid) {
-    if (v === view && !(v === 'producto' && pid !== curPid)) return;
+    if (v === view && !((v === 'producto' || v === 'post') && pid !== curPid)) return;
     const prod = v === 'producto' ? P.find(x => x.id === pid) : null;
     if (v === 'producto' && !prod) { location.hash = '#tienda'; return; }   // enlace a un producto que ya no existe
+    const post = v === 'post' ? BLOG.find(x => x.id === pid) : null;
+    if (v === 'post' && !post) { location.hash = '#blog'; return; }
     if (v === 'checkout' && !cart.length) { location.hash = '#carrito'; return; }
     if (v === 'gracias' && !pedido) { location.hash = '#inicio'; return; }
-    view = v; curPid = prod ? prod.id : null;
+    view = v; curPid = prod ? prod.id : (post ? post.id : null);
     if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
-    host.innerHTML = prod ? viewProducto(prod)
-      : v === 'tienda' ? viewTienda() : v === 'contacto' ? viewContacto()
+    host.innerHTML = prod ? viewProducto(prod) : post ? viewPost(post)
+      : v === 'tienda' ? viewTienda() : v === 'blog' ? viewBlog() : v === 'contacto' ? viewContacto()
       : v === 'carrito' ? viewCarrito() : v === 'checkout' ? viewCheckout() : v === 'gracias' ? viewGracias()
       : viewInicio();
-    const act = v === 'producto' ? 'tienda' : v;
+    const act = v === 'producto' ? 'tienda' : v === 'post' ? 'blog' : v;
     $$('.bq-nav a[data-v], #bqDrawer a[data-v]').forEach(a => a.setAttribute('aria-current', a.dataset.v === act ? 'page' : 'false'));
     if (v === 'inicio') slider();
     if (v === 'tienda') filtros();
@@ -2535,7 +2573,7 @@ window.CSX = (() => {
     if (v === 'checkout') checkout();
     if (v === 'gracias') { cart = []; badge(); }
     if (prod) producto(prod);
-    document.title = (prod ? prod.name : TITULOS[v] || SL[0].title) + ' · ' + B.name;
+    document.title = (prod ? prod.name : post ? post.title : TITULOS[v] || SL[0].title) + ' · ' + B.name;
     try { scrollTo(0, 0); } catch (e) {}
     reveal();
   }
@@ -2543,7 +2581,9 @@ window.CSX = (() => {
     const s = (location.hash || '').slice(1);
     const m = /^producto-(\d+)$/.exec(s);
     if (m) return ['producto', +m[1]];
-    if (s === 'tienda' || s === 'contacto' || s === 'carrito' || s === 'checkout' || s === 'gracias') return [s, null];
+    const b = /^post-(\d+)$/.exec(s);
+    if (b) return ['post', +b[1]];
+    if (s === 'tienda' || s === 'contacto' || s === 'blog' || s === 'carrito' || s === 'checkout' || s === 'gracias') return [s, null];
     if (s === 'panel' || s === 'flujo') return [view || 'inicio', curPid];   // las vistas de la demo no cambian la tienda
     return ['inicio', null];
   }
@@ -3104,6 +3144,192 @@ window.CSX = (() => {
       </section>`;
   }
 
+  // ════════ BLOG ════════
+  const hoy = new Date();
+  const fechaEs = d => d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+  const haceDias = n => fechaEs(new Date(hoy.getTime() - n * 864e5));
+  const POSTS_DEF = [
+    { tag: 'Guía', title: 'Cómo acertar con la talla al comprar online', date: haceDias(4),
+      excerpt: 'Tres comprobaciones rápidas antes de añadir una prenda a la cesta, y qué hacer cuando estás entre dos tallas.',
+      body: `Comprar ropa online tiene una única pega: no puedes probártela antes. La buena noticia es que acertar con la talla es mucho más fácil de lo que parece si dedicas dos minutos a tres comprobaciones.
+
+## Mide, no adivines
+Coge una cinta métrica y toma tres medidas: pecho por la parte más ancha, cintura por la más estrecha y cadera por la más ancha. Apunta los números y compáralos con la guía de tallas que aparece en cada ficha de producto. La talla que llevas en una marca no tiene por qué ser la misma en otra.
+
+## Fíjate en el tejido
+Una prenda de punto o con elastano perdona mucho más que una de lino o de sarga rígida. Si el tejido no cede y estás justa de medidas, sube una talla.
+
+## Si dudas entre dos, pregunta
+Nadie conoce mejor una prenda que quien la tiene delante. Escríbenos por WhatsApp con el nombre del artículo y tus medidas y te decimos cuál te va a quedar mejor. Contestamos el mismo día laborable.
+
+Y si al final no acierta, no pasa nada: puedes cambiarla en cualquiera de nuestras tiendas físicas o devolverla por mensajería sin complicaciones.` },
+
+    { tag: 'Tendencias', title: 'Cinco prendas que combinan con todo', date: haceDias(12),
+      excerpt: 'El fondo de armario que funciona de lunes a domingo, con o sin planes. Menos piezas, más combinaciones.',
+      body: `Un armario que funciona no es el que más ropa tiene, sino el que mejor combina. Estas cinco piezas se llevan bien entre ellas y con casi todo lo que ya tienes.
+
+- **Camisa blanca de algodón o lino.** Por dentro con vaqueros, por fuera con pantalón ancho, abierta sobre una camiseta básica.
+- **Pantalón recto en tono neutro.** Negro, arena o azul marino. Sube de registro con unos botines y lo baja con unas zapatillas.
+- **Prenda de punto fina.** Abriga sin abultar y es la respuesta a los cambios de temperatura de la tarde.
+- **Blazer entallada.** Convierte un conjunto cómodo en uno arreglado sin que parezca que lo has intentado.
+- **Un buen par de botines de piel.** Si eliges una horma cómoda, acabarás poniéndotelos cinco días de cada siete.
+
+## La regla de las tres combinaciones
+Antes de comprar una prenda nueva, piensa en tres conjuntos concretos que puedas montar con lo que ya tienes. Si no se te ocurren, probablemente no la vas a usar tanto como crees.` },
+
+    { tag: 'Cuidados', title: 'Cuidar tus prendas para que duren más', date: haceDias(23),
+      excerpt: 'Lavar menos y mejor, secar a la sombra y guardar con criterio. Pequeños gestos que alargan la vida de la ropa.',
+      body: `La mayoría de las prendas no se estropean por usarlas, sino por cómo las lavamos y las guardamos. Unos cuantos hábitos marcan la diferencia.
+
+## Lava menos y a menos temperatura
+Salvo ropa interior y prendas deportivas, casi todo aguanta varios usos. Cuando toque lavar, 30 grados y programa corto bastan para el uso diario: ensucia menos el tejido, gasta menos luz y mantiene el color.
+
+## Del revés y sin prisa
+Dar la vuelta a las prendas protege los estampados y el color. Carga la lavadora a tres cuartos: si va llena, la ropa no se mueve y no se enjuaga bien.
+
+## Seca a la sombra
+El sol directo apaga los tonos oscuros y amarillea los blancos. Tender a la sombra y en horizontal las prendas de punto evita que se deformen los hombros.
+
+## Guarda con criterio
+Percha de madera o acolchada para camisas, blazers y abrigos; doblado para punto y vaqueros. Y antes de guardar la ropa de temporada, lávala: las manchas invisibles son las que atraen a las polillas.` },
+
+    { tag: 'Tienda', title: 'Compra online, recoge o cambia en tienda', date: haceDias(31),
+      excerpt: 'Cómo funciona nuestro stock sincronizado y por qué lo que ves disponible en la web está disponible de verdad.',
+      body: `Una de las cosas que más desconfianza genera al comprar online es pedir algo y recibir un correo diciendo que, en realidad, no había existencias. Eso aquí no pasa, y tiene una explicación técnica sencilla.
+
+## Un solo inventario
+La web no tiene un almacén propio ni una lista de productos aparte: lee el mismo stock que el TPV de nuestras tiendas físicas. Cuando alguien compra la última unidad de una talla en mostrador, desaparece de la web en el momento.
+
+## Recoge en la tienda que te pille mejor
+Al finalizar el pedido puedes elegir entre recibirlo en casa en 24/48 horas o recogerlo gratis en cualquiera de nuestras tiendas. Si lo pides antes del cierre, suele estar listo en un par de horas.
+
+## Cambios sin mensajería
+Esta es la ventaja de comprar en una tienda que también existe en la calle: si la talla no acierta, te acercas con el justificante del pedido y lo cambias en el momento. Y si te viene mejor por mensajería, también.` }
+  ];
+
+  const mdLinea = s => E(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  // Se lee línea a línea: así un subtítulo nunca se traga el párrafo que viene debajo,
+  // escriba el cliente con línea en blanco o sin ella.
+  function cuerpoHTML(txt) {
+    let html = '', parr = [], lista = [];
+    const cierraP = () => { if (parr.length) { html += `<p>${mdLinea(parr.join(' '))}</p>`; parr = []; } };
+    const cierraL = () => { if (lista.length) { html += '<ul>' + lista.map(l => `<li>${mdLinea(l)}</li>`).join('') + '</ul>'; lista = []; } };
+    String(txt || '').split('\n').forEach(raw => {
+      const l = raw.trim();
+      if (!l) { cierraP(); cierraL(); return; }
+      if (/^#{2,3}\s+/.test(l)) { cierraP(); cierraL(); html += `<h2>${mdLinea(l.replace(/^#{2,3}\s+/, ''))}</h2>`; return; }
+      if (/^[-•*]\s+/.test(l)) { cierraP(); lista.push(l.replace(/^[-•*]\s+/, '')); return; }
+      cierraL(); parr.push(l);
+    });
+    cierraP(); cierraL();
+    return html;
+  }
+
+  const postsRaw = (Array.isArray(CS.posts) ? CS.posts : []).filter(p => p && (p.title || '').trim());
+  const BLOG = (postsRaw.length ? postsRaw : POSTS_DEF).map((p, i) => ({
+    id: i, tag: (p.tag || 'Diario').trim(), title: (p.title || '').trim(), date: (p.date || '').trim(),
+    excerpt: (p.excerpt || '').trim(), body: (p.body || '').trim(), img: /^https?:\/\//i.test(p.img || '') ? p.img.trim() : ''
+  }));
+
+  const portadaPost = p => p.img
+    ? `<img class="bq-im bq-cover" src="${E(p.img)}" alt="${E(p.title)}" loading="lazy" decoding="async">`
+    : `<div class="bq-cover-t"><span class="bq-serif text-2xl leading-tight" style="color:#8b857b">${E(p.tag)}</span></div>`;
+
+  const postCard = p => `<article class="bq-post bq-fade">
+      <a href="#post-${p.id}" aria-label="Leer ${E(p.title)}">${portadaPost(p)}</a>
+      <div class="p-4 flex flex-col flex-1">
+        <p class="bq-eyebrow" style="color:#8b857b">${E(p.tag)}${p.date ? ' · ' + E(p.date) : ''}</p>
+        <h3 class="bq-ptt mt-1.5"><a href="#post-${p.id}" class="hover:underline">${E(p.title)}</a></h3>
+        ${p.excerpt ? `<p class="bq-exc mt-2">${E(p.excerpt)}</p>` : ''}
+        <p class="mt-auto pt-3"><a href="#post-${p.id}" class="text-sm font-semibold underline">Leer el artículo</a></p>
+      </div></article>`;
+
+  function viewBlog() {
+    return `<section class="max-w-6xl mx-auto px-4 pt-8 pb-16">
+        <h1 class="bq-serif text-4xl md:text-5xl">Diario de ${E(B.name)}</h1>
+        <p class="mt-2 text-sm max-w-xl" style="color:#8b857b">Guías de talla, ideas para combinar y trucos para que la ropa te dure más. Sin postureo.</p>
+        <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">${BLOG.map(postCard).join('')}</div>
+      </section>`;
+  }
+
+  function viewPost(p) {
+    const otros = BLOG.filter(x => x.id !== p.id).slice(0, 3);
+    return `<div class="max-w-6xl mx-auto px-4 pt-5 flex flex-wrap items-center justify-between gap-3">
+        <nav class="bq-crumbs" aria-label="Ruta de navegación">
+          <a href="#inicio">Inicio</a><span aria-hidden="true">/</span>
+          <a href="#blog">Blog</a><span aria-hidden="true">/</span>
+          <span class="bq-cur" aria-current="page">${E(p.title)}</span>
+        </nav>
+        <a href="#blog" class="bq-chip">&#8592; Volver al blog</a>
+      </div>
+      <article class="max-w-6xl mx-auto px-4 pt-6 pb-14">
+        <div class="bq-art">
+          <p class="bq-eyebrow" style="color:#8b857b">${E(p.tag)}${p.date ? ' · ' + E(p.date) : ''}</p>
+          <h1 class="bq-serif text-4xl md:text-5xl leading-[1.12] mt-2">${E(p.title)}</h1>
+        </div>
+        ${p.img ? `<img class="bq-im w-full rounded-2xl mt-7" style="aspect-ratio:16/8;object-fit:cover" src="${E(p.img)}" alt="${E(p.title)}" decoding="async">` : ''}
+        <div class="bq-art mt-7">${cuerpoHTML(p.body)}</div>
+        <div class="bq-art mt-10 pt-6 border-t" style="border-color:var(--line2)">
+          <div class="flex flex-wrap gap-3">
+            <a href="#tienda" class="bq-btn !w-auto">Ver la colección</a>
+            ${waNum ? `<a href="${E(wa('Hola ' + B.name + ', he leído «' + p.title + '» y tengo una consulta.'))}" target="_blank" rel="noopener" class="bq-btn2 !w-auto">Preguntar por WhatsApp</a>` : ''}
+          </div>
+        </div>
+      </article>
+      ${otros.length ? `<section class="max-w-6xl mx-auto px-4 pb-16">
+        <h2 class="bq-serif text-3xl mb-6">Sigue leyendo</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">${otros.map(postCard).join('')}</div>
+      </section>` : ''}`;
+  }
+
+  // ════════ AVISO DE COOKIES (RGPD · LSSI-CE) ════════
+  const CKEY = 'bq_cookies_v1';
+  const leeCk = () => { try { return JSON.parse(localStorage.getItem(CKEY) || 'null'); } catch (e) { return null; } };
+  const guardaCk = o => { try { localStorage.setItem(CKEY, JSON.stringify(o)); } catch (e) {} };
+
+  const ck = document.createElement('div');
+  ck.id = 'bqCk'; ck.setAttribute('role', 'dialog'); ck.setAttribute('aria-live', 'polite'); ck.setAttribute('aria-label', 'Aviso de cookies');
+  ck.innerHTML = `<div id="bqCkBox">
+      <p class="font-extrabold text-sm">Usamos cookies</p>
+      <p class="text-sm mt-1.5 leading-relaxed" style="color:#55514a">Las técnicas son necesarias para que funcionen la cesta y el pago. Las demás solo se activan si nos das permiso, y puedes cambiar de idea cuando quieras. Tienes el detalle en la <button type="button" data-legal="cookies" class="underline font-semibold">Política de Cookies</button>.</p>
+      <div id="bqCkPanel" class="hidden">
+        <label class="bq-sw"><input type="checkbox" checked disabled>
+          <span><b class="text-sm">Técnicas (necesarias)</b><br><span class="text-xs" style="color:#8b857b">Mantienen la sesión, la cesta y el proceso de compra. No se pueden desactivar.</span></span></label>
+        <label class="bq-sw"><input type="checkbox" id="bqCkPref">
+          <span><b class="text-sm">Preferencias</b><br><span class="text-xs" style="color:#8b857b">Recuerdan tu talla, los filtros y el idioma elegidos.</span></span></label>
+        <label class="bq-sw"><input type="checkbox" id="bqCkAna">
+          <span><b class="text-sm">Analíticas</b><br><span class="text-xs" style="color:#8b857b">Nos dicen de forma agregada qué se mira más, para mejorar el catálogo.</span></span></label>
+      </div>
+      <div class="bq-ckb">
+        <button type="button" id="bqCkAll">Aceptar todas</button>
+        <button type="button" id="bqCkNo">Rechazar</button>
+        <button type="button" id="bqCkCfg">Configurar</button>
+      </div>
+    </div>`;
+  document.body.appendChild(ck);
+
+  function cierraCk(pref, ana) {
+    guardaCk({ v: 1, pref: !!pref, ana: !!ana, ts: Date.now() });
+    ck.classList.remove('on');
+  }
+  function abreCk() {
+    const c = leeCk();
+    $('#bqCkPref').checked = !!(c && c.pref);
+    $('#bqCkAna').checked = !!(c && c.ana);
+    $('#bqCkPanel').classList.add('hidden');
+    $('#bqCkCfg').textContent = 'Configurar';
+    ck.classList.add('on');
+  }
+  $('#bqCkAll').addEventListener('click', () => cierraCk(true, true));
+  $('#bqCkNo').addEventListener('click', () => cierraCk(false, false));
+  $('#bqCkCfg').addEventListener('click', () => {
+    const panel = $('#bqCkPanel'), btn = $('#bqCkCfg');
+    if (panel.classList.contains('hidden')) { panel.classList.remove('hidden'); btn.textContent = 'Guardar preferencias'; }
+    else cierraCk($('#bqCkPref').checked, $('#bqCkAna').checked);
+  });
+  document.addEventListener('click', e => { if (e.target.closest('#bqCkOpen')) { e.preventDefault(); abreCk(); } });
+  if (!leeCk()) setTimeout(abreCk, 900);   // solo la primera visita
+
   // ════════ FICHA DE PRODUCTO A PÁGINA COMPLETA ════════
   const TALLAS = [['XS', '34 – 36', '82 – 86', '62 – 66'], ['S', '36 – 38', '86 – 90', '66 – 70'], ['M', '38 – 40', '90 – 96', '70 – 76'],
                   ['L', '42 – 44', '96 – 102', '76 – 82'], ['XL', '46 – 48', '102 – 110', '82 – 90'], ['XXL', '50 – 52', '110 – 118', '90 – 98']];
@@ -3321,10 +3547,12 @@ window.CSX = (() => {
       <div><p class="font-bold mb-3">Explora</p><ul class="space-y-2 muted">
         <li><a href="#inicio" class="hover:underline">Inicio</a></li>
         <li><a href="#tienda" class="hover:underline">Tienda</a></li>
+        <li><a href="#blog" class="hover:underline">Blog</a></li>
         <li><a href="#contacto" class="hover:underline">Contacto</a></li>
         ${IG ? `<li><a href="${E(IG)}" target="_blank" rel="noopener" class="hover:underline">Instagram ${E(IGh)}</a></li>` : ''}</ul></div>
       <div><p class="font-bold mb-3">Información legal</p><ul class="space-y-2 muted">
-        ${Object.keys(DOCS).map(k => `<li><button type="button" data-legal="${k}" class="hover:underline text-left">${E(DOCS[k].t)}</button></li>`).join('')}</ul></div>
+        ${Object.keys(DOCS).map(k => `<li><button type="button" data-legal="${k}" class="hover:underline text-left">${E(DOCS[k].t)}</button></li>`).join('')}
+        <li><button type="button" id="bqCkOpen" class="hover:underline text-left">Preferencias de cookies</button></li></ul></div>
       <div><p class="font-bold mb-3">La demo</p><ul class="space-y-2 muted">
         <li><a href="#panel" class="hover:underline">Panel del asistente</a></li>
         <li><a href="#flujo" class="hover:underline">Cómo funciona</a></li></ul></div>`;

@@ -136,3 +136,25 @@ ubicación en una pestaña nueva.
 La dirección no está escrita a mano: se arma con los datos guardados de la primera tienda física del cliente
 (nombre + dirección) y, si no hay tiendas, con la dirección del apartado de contacto. Si el cliente no tiene
 ninguna dirección, el mapa no se dibuja. No requiere clave de API de Google.
+
+## Aviso de cookies
+
+La tienda del cliente muestra un aviso de cookies la primera visita, con tres opciones de igual peso:
+**Aceptar todas**, **Rechazar** y **Configurar**. El panel de configuración distingue cookies técnicas
+(siempre activas y no desactivables), de preferencias y analíticas, y enlaza con la Política de Cookies del
+pie. La decisión se guarda en el navegador y el aviso no vuelve a aparecer, pero puede cambiarse en cualquier
+momento desde «Preferencias de cookies», en la columna de Información legal del pie.
+
+## Blog
+
+Nueva vista `#blog` con listado de artículos y página individual por artículo (`#post-N`), con migas de pan
+Inicio / Blog / Artículo, botón «Volver al blog» y bloque «Sigue leyendo».
+
+Si el cliente no escribe nada, el blog muestra **cuatro artículos de ejemplo** listos para enseñar (guía de
+tallas, fondo de armario, cuidado de prendas y stock sincronizado con tienda), fechados de forma relativa a
+hoy para que nunca queden desfasados.
+
+Los artículos propios se escriben en «Apartados puntuales» → *5 · Blog (artículos)*: título, categoría, fecha,
+imagen de portada opcional, entradilla y cuerpo. El cuerpo acepta párrafos separados por una línea en blanco,
+subtítulos con `## ` y listas con `- `, además de **negritas** con dobles asteriscos. Si un artículo no lleva
+imagen, se genera una portada tipográfica con el color de la marca, así que nunca hay huecos rotos.
