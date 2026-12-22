@@ -1085,7 +1085,76 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
     bot(rich(L('Claro, te conecto con una persona del equipo 🧑‍💼', 'Sure, I’ll connect you with someone from the team 🧑‍💼')));
     typing(() => { card('<div class="flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-p grid place-items-center font-extrabold">S</span><div><p class="font-bold text-sm">' + L('Sofía se unió al chat', 'Sofía joined the chat') + '</p><p class="text-xs text-stone-500"><span class="text-emerald-600">●</span> ' + L('En línea · responde en ~2 min', 'Online · replies in ~2 min') + '</p></div></div><p class="text-xs text-stone-500 mt-2">' + L('Verá todo el historial, no tendrás que repetir nada.', 'They will see the whole history, so you won’t have to repeat anything.') + '</p>'); setTimeout(menu, 500); }, 1400);
   }
-  function respond(t) {
+  /* ══════════════════════════════════════════════════════════════════════
+     AGENTES IA REALES  ·  /.netlify/functions/agente  (motor: Gemini)
+     Tres agentes: carrito abandonado · venta · pago fallido.
+     Si la funcion no esta publicada o falla, cae solo en las respuestas de
+     demo de siempre. La demo NUNCA se queda muda delante de un cliente.
+     ══════════════════════════════════════════════════════════════════════ */
+  const AGENTE_URL = '/.netlify/functions/agente';
+  let agenteVivo = true;      // se apaga solo si la funcion no responde
+  let agenteActivo = '';      // 'carrito' | 'venta' | 'pago'
+  const histIA = [];          // memoria de la conversacion
+
+  function pensando() {
+    const d = document.createElement('div');
+    d.className = 'w-fit bg-white border border-stone-200 rounded-2xl rounded-bl-sm px-4 py-3 flex gap-1';
+    d.innerHTML = '<span class="dot w-2 h-2 rounded-full bg-stone-400"></span>'.repeat(3);
+    msgs.append(d); scroll(); return d;
+  }
+
+  async function llamarAgente(carga) {
+    const ctl = new AbortController();
+    const corte = setTimeout(() => ctl.abort(), 20000);
+    try {
+      const r = await fetch(AGENTE_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.assign({ slug: (window.__SB && window.__SB.slug) || '' }, carga)),
+        signal: ctl.signal
+      });
+      if (r.status === 404) { agenteVivo = false; throw new Error('funcion no publicada'); }
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const data = await r.json();
+      if (!data.respuesta) throw new Error('respuesta vacia');
+      return data;
+    } finally { clearTimeout(corte); }
+  }
+
+  async function arrancarAgente(clave) {
+    agenteActivo = clave; histIA.length = 0;
+    const d = pensando();
+    try {
+      const data = await llamarAgente({ agente: clave, inicio: true });
+      d.remove();
+      bot(rich(data.respuesta));
+      histIA.push({ rol: 'model', texto: data.respuesta });
+      // Dos accesos rapidos segun el agente: abren las tarjetas visuales de la demo
+      const RAPIDOS = { carrito: ['pay', 'prods'], venta: ['prods', 'price'], pago: ['pay', 'methods'] };
+      setTimeout(() => chips((RAPIDOS[clave] || []).map(id => ({ id, label: OL[id][EN() ? 1 : 0], fn: OPT[id][1] }))), 700);
+    } catch (e) {
+      d.remove(); agenteActivo = '';
+      console.warn('[agente] no disponible:', e.message);
+      startLocal();
+    }
+  }
+
+  async function respond(t) {
+    if (!agenteVivo || !agenteActivo) return respondLocal(t);
+    const d = pensando();
+    try {
+      const data = await llamarAgente({ agente: agenteActivo, mensaje: t, historial: histIA.slice(-10) });
+      d.remove();
+      histIA.push({ rol: 'user', texto: t }, { rol: 'model', texto: data.respuesta });
+      bot(rich(data.respuesta));
+    } catch (e) {
+      d.remove();
+      console.warn('[agente] sin IA, uso las respuestas de demo:', e.message);
+      respondLocal(t);
+    }
+  }
+
+  function respondLocal(t) {
     const x = t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     if (awaiting === 'order' && /\d/.test(x)) return track(x.replace(/\D/g, '').slice(0, 8));
     if (/^\d{3,}$/.test(x.trim())) return track(x.trim());
@@ -1102,6 +1171,19 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
     say(L('Puedo ayudarte con **precio, envío, pagos, tu pedido** o recomendarte productos. Elige una opción 👇', 'I can help with **price, shipping, payments, your order** or recommend products. Pick an option 👇'));
   }
   function start() {
+    msgs.innerHTML = ''; used.clear(); awaiting = ''; histIA.length = 0; agenteActivo = '';
+    if (!agenteVivo) return startLocal();
+    bot(rich(L(
+      `¡Hola! 👋 Soy el asistente con IA de **${marca}**. Tengo tres agentes en marcha: elige uno y háblale como si fueras un cliente.`,
+      `Hi! 👋 I’m the AI assistant for **${marca}**. Three agents are live — pick one and talk to it as if you were a customer.`)));
+    chips([
+      { label: L('🛒 Carrito abandonado', '🛒 Abandoned cart'), fn: () => arrancarAgente('carrito') },
+      { label: L('💰 Venta',              '💰 Sales'),          fn: () => arrancarAgente('venta')   },
+      { label: L('💳 Pago fallido',       '💳 Failed payment'), fn: () => arrancarAgente('pago')    }
+    ]);
+  }
+
+  function startLocal() {
     msgs.innerHTML = ''; used.clear(); awaiting = '';
     bot(rich(L(`¡Hola! 👋 Soy el asistente con IA de **${marca}**. Veo que estás revisando **${producto}**. Me quedan solo 3 unidades en inventario a **${precio}**. ¿Quieres que te aplique un 10% de descuento y te genere el link de pago directo por aquí?`, `Hi! 👋 I’m the AI assistant for **${marca}**. I see you’re looking at **${producto}**. I only have 3 units left in stock at **${precio}**. Want me to apply a 10% discount and generate a direct payment link right here?`)));
     chips(['pay', 'order', 'price', 'prods', 'methods', 'human'].map(id => ({ id, label: OL[id][EN() ? 1 : 0], fn: OPT[id][1] })));
