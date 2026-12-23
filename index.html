@@ -2203,15 +2203,15 @@ window.CSX = (() => {
           { k: 'title', l: '3 · Título principal', p: esServ() ? 'Soluciones que funcionan' : 'Mujer' },
           { k: 'subtitle', l: '4 · Subtítulo', p: esServ() ? 'Acompañamos a tu equipo de principio a fin' : 'Colección 2026' },
           { k: 'cta', l: '5 · Texto del botón', p: esServ() ? 'Ver servicios' : 'Ver colección Mujer' },
-          { k: 'goCat', l: '6 · ' + (esServ() ? 'Área destino del botón' : 'Categoría destino del botón'), t: 'select', o: ['Todo'].concat(V().opts) }],
+          { k: 'goCat', l: '6 · ' + (esServ() ? 'Área destino del botón' : 'Categoría destino del botón'), t: 'combo', p: 'Todo', o: ['Todo'].concat(V().opts) }],
       blank: { img: '', eyebrow: '', title: '', subtitle: '', cta: '', goCat: 'Todo' } },
     products: { one: V().uno, add: V().add, empty: V().vacio,
       f: [{ k: 'img', l: 'URL de la imagen', p: 'https://…', full: 1 },
           { k: 'name', l: V().nombre, p: V().nombrePh },
-          { k: 'cat', l: V().catLbl, t: 'select', o: V().opts },
+          { k: 'cat', l: V().catLbl + ' (escribe la tuya o elige una)', t: 'combo', p: V().opts[0], o: V().opts },
           { k: 'price', l: V().precio, p: V().precioPh },
           esServ()
-            ? { k: 'bullets', l: 'Qué incluye (separado por comas)', p: 'Diagnóstico inicial, Plan de acción, Informe final', full: 1 }
+            ? { k: 'bullets', l: 'Qué incluye (separa con ; para que quepan comas dentro)', p: 'Revisión de procesos, datos e integraciones; Informe de diagnóstico; Plan priorizado', full: 1 }
             : { k: 'sizes', l: 'Tallas (separadas por comas)', p: 'XS, S, M, L, XL' },
           { k: 'desc', l: 'Descripción breve', t: 'area', p: esServ() ? 'Revisamos tu situación actual y te entregamos un plan priorizado.' : 'Tejido fluido, corte midi y cintura elástica.', full: 1 },
           { k: 'imgs', l: 'Más fotos para la ficha (una URL por línea)', t: 'area', p: 'https://…', full: 1 }],
@@ -2267,6 +2267,7 @@ window.CSX = (() => {
         const v = it[f.k] == null ? '' : it[f.k];
         const inner = f.t === 'area' ? `<textarea data-f="${f.k}" rows="2" placeholder="${E(f.p || '')}" class="cs-in">${E(v)}</textarea>`
           : f.t === 'select' ? `<select data-f="${f.k}" class="cs-in">${f.o.map(o => `<option${String(o) === String(v) ? ' selected' : ''}>${E(o)}</option>`).join('')}</select>`
+          : f.t === 'combo' ? (() => { const dl = 'dl_' + list + '_' + f.k; return `<input data-f="${f.k}" value="${E(v)}" list="${dl}" placeholder="${E(f.p || '')}" class="cs-in"><datalist id="${dl}">${f.o.map(o => `<option value="${E(o)}"></option>`).join('')}</datalist>`; })()
           : `<input data-f="${f.k}" value="${E(v)}" placeholder="${E(f.p || '')}" class="cs-in">`;
         return `<label class="block${f.full ? ' sm:col-span-2' : ''}"><span class="cs-lb">${E(f.l)}</span>${inner}</label>`;
       }).join('')}</div></div>`;
@@ -2583,7 +2584,8 @@ window.CSX = (() => {
     id: i, img: img(p.img), name: clean(p.name) || 'Producto ' + (i + 1), cat: p.cat || 'Mujer',
     price: num(p.price), sizes: String(p.sizes || '').split(/[,/|]+/).map(s => s.trim()).filter(Boolean),
     desc: String(p.desc || '').trim(),
-    bullets: String(p.bullets || '').split(/[,;\n]+/).map(s => s.trim()).filter(Boolean),
+    // Si hay ; o saltos de línea, mandan ellos: así un bullet puede llevar comas dentro
+    bullets: (b => b.split(/[;\n]/.test(b) ? /[;\n]+/ : /,+/).map(s => s.trim()).filter(Boolean))(String(p.bullets || '')),
     gallery: [img(p.img)].concat(String(p.imgs || '').split(/[\n,;]+/).map(s => s.trim()).filter(u => /^https?:\/\//i.test(u))).filter((u, k, a) => a.indexOf(u) === k)
   })).filter(p => p.name);
   const CATS = [...new Set(P.map(p => p.cat))];
@@ -2619,7 +2621,13 @@ window.CSX = (() => {
   ST = ST.map(s => ({ name: (s.name || B.name).trim(), address: (s.address || '').trim(), phone: (s.phone || '').trim(), hours: (s.hours || '').trim(), maps: (s.maps || '').trim() }));
 
   // Reseñas: opcionales, con valores por defecto sobrios
-  const RVD = [
+  const RVD_S = [
+    { name: 'Marta G.', city: 'Responsable de operaciones', stars: 5, text: 'Nos escucharon antes de proponer nada. Empezamos por un solo proceso y de ahí fuimos creciendo.' },
+    { name: 'Javier R.', city: 'Dirección financiera', stars: 5, text: 'Alcance y plazos por escrito antes de empezar. Ni una sorpresa a mitad de proyecto.' },
+    { name: 'Lucía P.', city: 'Marketing', stars: 5, text: 'Respuesta el mismo día y un responsable asignado con nombre y apellido.' },
+    { name: 'Andrés M.', city: 'Dirección general', stars: 4, text: 'Siguen ahí después de la puesta en marcha, que era justo lo que nos preocupaba.' }
+  ];
+  const RVD = SERV ? RVD_S : [
     { name: 'Marta G.', city: 'Castellón', stars: 5, text: 'Pedí un jueves y el viernes lo tenía en casa. La talla no me convencía y la cambié en tienda sin ningún problema.' },
     { name: 'Javier R.', city: 'Vinaròs', stars: 5, text: 'Pregunté la talla por WhatsApp y me contestaron en minutos. Acerté a la primera.' },
     { name: 'Lucía P.', city: 'Peñíscola', stars: 4, text: 'La web va muy rápida en el móvil y pagar con Bizum fue cuestión de segundos.' },
@@ -3695,7 +3703,7 @@ No es una cuestión de tamaño del proveedor, sino de cómo se organiza. Un equi
   ck.id = 'bqCk'; ck.setAttribute('role', 'dialog'); ck.setAttribute('aria-live', 'polite'); ck.setAttribute('aria-label', 'Aviso de cookies');
   ck.innerHTML = `<div id="bqCkBox">
       <p class="font-extrabold text-sm">Usamos cookies</p>
-      <p class="text-sm mt-1.5 leading-relaxed" style="color:#55514a">Las técnicas son necesarias para que funcionen la cesta y el pago. Las demás solo se activan si nos das permiso, y puedes cambiar de idea cuando quieras. Tienes el detalle en la <button type="button" data-legal="cookies" class="underline font-semibold">Política de Cookies</button>.</p>
+      <p class="text-sm mt-1.5 leading-relaxed" style="color:#55514a">${SERV ? 'Las técnicas son necesarias para que funcionen el formulario y la navegación.' : 'Las técnicas son necesarias para que funcionen la cesta y el pago.'} Las demás solo se activan si nos das permiso, y puedes cambiar de idea cuando quieras. Tienes el detalle en la <button type="button" data-legal="cookies" class="underline font-semibold">Política de Cookies</button>.</p>
       <div id="bqCkPanel" class="hidden">
         <label class="bq-sw"><input type="checkbox" checked disabled>
           <span><b class="text-sm">Técnicas (necesarias)</b><br><span class="text-xs" style="color:#8b857b">Mantienen la sesión, la cesta y el proceso de compra. No se pueden desactivar.</span></span></label>

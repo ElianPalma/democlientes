@@ -55,6 +55,16 @@ En modo servicios, el botón **Solicitar presupuesto** lleva a Contacto con el m
 mensaje ya rellenados con el nombre del servicio, y las rutas de carrito y checkout
 redirigen a Contacto.
 
+### Categorías y áreas libres
+
+El campo de categoría (tienda) y de área (servicios) es un cuadro de texto con
+sugerencias: puedes escribir las del cliente («Odoo · ERP», «Web & CMS») o elegir
+una de la lista. Los filtros del listado se generan solos con lo que escribas.
+
+En «Qué incluye» separa con **punto y coma** cuando un punto lleve comas dentro:
+`Revisión de procesos, datos e integraciones; Informe de diagnóstico; Plan priorizado`.
+Si no hay ningún `;` ni salto de línea, se sigue partiendo por comas, como antes.
+
 ## Demos personalizadas (gestor de clientes)
 
 En el panel `⚙️ Personalizar demo` → **📁 Demos personalizadas** se abre la lista de todos los clientes
