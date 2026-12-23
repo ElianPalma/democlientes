@@ -159,40 +159,17 @@ imagen de portada opcional, entradilla y cuerpo. El cuerpo acepta párrafos sepa
 subtítulos con `## ` y listas con `- `, además de **negritas** con dobles asteriscos. Si un artículo no lleva
 imagen, se genera una portada tipográfica con el color de la marca, así que nunca hay huecos rotos.
 
-## Agentes de IA reales (carrito · venta · pago fallido)
+## Panel del asistente con el catálogo del cliente
 
-La burbuja de chat ya no es un simulador: habla con **Google Gemini** y responde con el
-catálogo real de cada demo (productos, precios, tallas, tiendas y contacto que haya
-guardado ese cliente en Supabase). No hay que configurar nada por cliente.
+Cuando la demo tiene «Apartados puntuales», el Panel del asistente deja de usar los productos de ejemplo de
+la plantilla y se construye con el catálogo real guardado en Supabase:
 
-Al abrir el chat aparecen los tres agentes y se elige uno:
+- **Conversaciones** con los nombres, precios y tallas reales: consulta de talla de madrugada, comprobación
+  de stock en una tienda concreta, carrito abandonado, pedido de empresa escalado a una persona, incidencia
+  de calidad y seguimiento de pedido.
+- **Carritos recuperados** con los importes exactos del catálogo, con céntimos.
+- **Tickets** propios de una tienda de moda (cambio de talla, factura con NIF, reserva para recoger).
+- **Base de conocimiento** con los documentos de la marca, incluido el catálogo sincronizado con el TPV.
+- Un indicador más, «Consultas de talla resueltas», y las ventas calculadas sobre el ticket medio real.
 
-| Agente | Qué hace |
-|---|---|
-| 🛒 **Carrito abandonado** | Escribe primero, nombra el producto que quedó en la cesta y resuelve lo que frenó la compra |
-| 💰 **Venta** | Pregunta la ocasión, recomienda productos concretos del catálogo y cierra |
-| 💳 **Pago fallido** | Avisa de que el cobro no pasó, tranquiliza y ofrece otra vía de pago |
-
-### Puesta en marcha (una sola vez)
-
-1. Saca una clave en **Google AI Studio** → `aistudio.google.com/apikey`. La capa gratuita
-   cubre de sobra una demo.
-2. En Netlify, *Site configuration → Environment variables*, crea tres variables:
-   - `GEMINI_API_KEY` — la clave de AI Studio
-   - `SUPABASE_URL` — la misma que está en `index.html`
-   - `SUPABASE_ANON_KEY` — la misma que está en `index.html`
-3. Haz commit y push. Netlify publica la función sola.
-
-La clave **nunca** va en el `index.html`: vive solo en las variables de Netlify, así que no
-se ve en el código fuente de la página.
-
-### Red de seguridad
-
-Si la función no está publicada, falta la clave, se acaba la cuota o se cae internet,
-el chat vuelve **solo** a las respuestas de demo de siempre. Delante de un cliente la
-burbuja nunca se queda muda ni muestra un error.
-
-### Archivo
-
-- `netlify/functions/agente.js` — el cerebro. Modelo `gemini-flash-lite-latest`
-  (responde en menos de un segundo) con `gemini-3.5-flash-lite` de reserva.
+Si la demo no tiene apartados puntuales, el panel sigue mostrando exactamente el contenido de siempre.

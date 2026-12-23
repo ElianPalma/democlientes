@@ -767,8 +767,9 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
   const cx = k => EN() ? CTEN[k] : ct[k];
   const NF = {};
   function money(n) {
-    const f = n % 1 ? 2 : 0;
-    return (NF[f] = NF[f] || new Intl.NumberFormat(loc, { style: 'currency', currency: cc, maximumFractionDigits: cc === 'MXN' || cc === 'COP' ? 0 : 2, minimumFractionDigits: f })).format(n) + (cc === 'EUR' ? '' : ' ' + cc);
+    const max = cc === 'MXN' || cc === 'COP' ? 0 : 2;     // estas monedas se escriben sin céntimos
+    const f = (n % 1 && max) ? 2 : 0;                      // los mínimos nunca pueden superar al máximo
+    return (NF[f] = NF[f] || new Intl.NumberFormat(loc, { style: 'currency', currency: cc, maximumFractionDigits: max, minimumFractionDigits: f })).format(n) + (cc === 'EUR' ? '' : ' ' + cc);
   }
   const PR = { MXN: [890, 1190, 1690], COP: [199000, 269000, 379000], USD: [49, 65, 92], EUR: [45, 59, 85] };
   const pr0 = parsePrice(text('precio', D.precio));
@@ -1488,28 +1489,100 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
     $('#pSub').textContent = T[k]; $('#rg').classList.toggle('hidden', k !== 'res');
     ({ res, conv, tk, kb })[k](true);
   }
-  const K = [['Conversaciones atendidas', [118, 412, 1190]], ['Fuera de horario', [36, 38, 37], ' %'], ['Pedidos cerrados por el asistente', [16, 57, 163]], ['Carritos recuperados', [5, 19, 54]], ['Ventas del asistente', [16, 57, 163], 'm'], ['Pasadas a una persona', [9, 31, 88]]];
-  const HR = [9, 5, 3, 2, 2, 4, 6, 10, 18, 24, 28, 30, 26, 22, 20, 24, 27, 29, 31, 38, 46, 52, 40, 22];
-  const FN = [['Mensajes recibidos', 100], ['Recomendación enviada', 72], ['Pedido iniciado', 38], ['Pago completado', 21]];
-  function res() {
-    const r = +$('#rg').value;
-    const rows = [['Laia S.', producto, 1, 'Pagado', 'open'], ['Pau R.', B.P[2].n, .82, 'Respondió', 'human'], ['Nuria C.', producto + ' · 2 uds', 2, 'Pagado', 'open'], ['Eric T.', B.P[3].n, 1.17, 'Mensaje enviado', 'closed']];
-    body.innerHTML = `<div class="grid grid-cols-2 lg:grid-cols-3 gap-3 mb-4">${K.map(k => `<div class="card2"><b class="block text-2xl md:text-3xl font-extrabold">${k[2] === 'm' ? money(Math.round(k[1][r] * num)) : k[1][r].toLocaleString('es-ES') + (k[2] || '')}</b><span class="muted text-xs">${k[0]}</span></div>`).join('')}</div>
-    <div class="grid lg:grid-cols-[1.4fr_1fr] gap-4 mb-4">
-      <div class="card2"><h3 class="font-bold mb-3">Conversaciones por hora del día</h3><div class="flex items-end gap-1 h-40">${HR.map((v, h) => `<i class="flex-1 rounded-t ${h < 9 || h >= 21 ? 'nt' : 'dy'}" style="height:${v * 2.6}px" title="${h}h: ${v}"></i>`).join('')}</div><div class="flex justify-between muted text-[11px] mt-1"><span>00h</span><span>06h</span><span>12h</span><span>18h</span><span>23h</span></div><p class="muted text-xs mt-2">En naranja: con la tienda cerrada. Aquí es donde el asistente trabaja solo.</p></div>
-      <div class="card2"><h3 class="font-bold mb-3">Del mensaje a la venta</h3>${FN.map(f => `<div class="mb-2"><div class="bg-p rounded px-3 py-1.5 text-xs whitespace-nowrap overflow-hidden" style="width:${f[1]}%">${f[0]} · ${f[1]} %</div></div>`).join('')}<p class="muted text-xs mt-3">Cifras de ejemplo, no son resultados reales.</p></div>
-    </div>
-    <div class="card2 overflow-x-auto"><h3 class="font-bold mb-3">Carritos recuperados</h3><table class="w-full text-sm min-w-[460px]"><thead class="muted text-xs text-left"><tr><th class="py-2">Cliente</th><th>Producto</th><th>Importe</th><th>Estado</th></tr></thead><tbody>${rows.map(x => `<tr class="border-t line"><td class="py-2.5">${x[0]}</td><td>${x[1]}</td><td>${money(Math.round(x[2] * num))}</td><td>${tg(x[4], x[3])}</td></tr>`).join('')}</tbody></table></div>`;
-  }
-  $('#rg').addEventListener('change', res);
+  // ---------- Datos del cliente para el panel (si la demo tiene "Apartados puntuales") ----------
+  const CSP = (window.__SB.cfg && window.__SB.cfg.custom_store) || (typeof DEFAULTS !== 'undefined' && DEFAULTS.custom_store) || null;
+  const limpiaN = s => (window.CSX && window.CSX.clean) ? window.CSX.clean(s) : String(s || '').trim();
+  const numEur = s => { const n = parseFloat(String(s == null ? '' : s).replace(/[^\d.,-]/g, '').replace(/\.(?=\d{3}\b)/g, '').replace(',', '.')); return isFinite(n) ? n : 0; };
+  const RP = (CSP && CSP.on && Array.isArray(CSP.products) ? CSP.products : []).map(p => ({
+    n: limpiaN(p.name), p: numEur(p.price), cat: (p.cat || '').trim(),
+    t: String(p.sizes || '').split(/[,/|]+/).map(s => s.trim()).filter(Boolean)
+  })).filter(x => x.n);
+  const REAL = RP.length > 0;
+  const nombresTienda = (CSP && Array.isArray(CSP.stores) ? CSP.stores : []).filter(s => s && (s.name || s.address)).map(s => (s.name || '').trim()).filter(Boolean);
+  const TDA = nombresTienda[0] || marca;
+  const TDA2 = nombresTienda[1] || TDA;
+  const px = i => RP[i % RP.length];
+  const esTalla = t => /^(XS|S|M|L|XL|XXL|[2-5]XL|\d{2})$/i.test(String(t).trim());
+  const talla = p => (p.t.find(t => /^(M|L|38|40|42)$/i.test(t)) || p.t.find(esTalla) || p.t[0] || 'única');
+  // Prendas con tallas de verdad: son las que dan pie a la consulta estrella de una tienda de moda
+  const CT = RP.filter(x => x.t.some(esTalla));
+  const pt = i => CT.length ? CT[i % CT.length] : px(i);
+  const TICKET = REAL ? RP.reduce((a, x) => a + x.p, 0) / RP.length : num;
+  const eu = v => money(Math.round(v * 100) / 100);
 
-  let C = [
+  // Indicadores: con catálogo propio se añade la consulta estrella de una tienda de moda
+  const K_DEF = [['Conversaciones atendidas', [118, 412, 1190]], ['Fuera de horario', [36, 38, 37], ' %'], ['Pedidos cerrados por el asistente', [16, 57, 163]], ['Carritos recuperados', [5, 19, 54]], ['Ventas del asistente', [16, 57, 163], 'm'], ['Pasadas a una persona', [9, 31, 88]]];
+  const K_REAL = [['Conversaciones atendidas', [118, 412, 1190]], ['Fuera de horario', [36, 38, 37], ' %'], ['Consultas de talla resueltas', [41, 148, 430]], ['Pedidos cerrados por el asistente', [16, 57, 163]], ['Carritos recuperados', [5, 19, 54]], ['Ventas del asistente', [16, 57, 163], 'm']];
+
+  // Conversaciones construidas con el catálogo real: nombres, precios y tallas del cliente
+  function convReales() {
+    const a = pt(0), b = pt(1), c = pt(2), d = px(3);
+    return [
+      { n: 'Marta G.', s: 'open', t: '23:47', m: [
+        ['c', `Hola, ¿tenéis el ${a.n} en talla ${talla(a)}?`],
+        ['a', `Sí, queda stock en talla ${talla(a)}. Son ${eu(a.p)} con IVA incluido y sale mañana mismo.`],
+        ['c', '¿Y si luego no me queda bien?'],
+        ['a', `Lo cambias en cualquiera de nuestras tiendas o nos lo devuelves por mensajería, sin coste. ¿Te dejo el pedido listo con el enlace de pago?`]] },
+      { n: 'Jordi P.', s: 'open', t: '19:22', m: [
+        ['c', `¿El ${b.n} lo tenéis en ${TDA}?`],
+        ['a', `Acabo de comprobarlo en el TPV de la tienda: sí, queda disponible. Te lo reservo para recoger hoy mismo si quieres.`],
+        ['c', 'Perfecto, me paso esta tarde'],
+        ['a', `Reservado a tu nombre, ${eu(b.p)}. Te aviso por aquí en cuanto esté en mostrador.`]] },
+      { n: 'Laia S.', s: 'open', t: '21:10', m: [
+        ['a', `Hola Laia, dejaste el ${c.n} en la cesta. Si terminas el pedido hoy, el envío corre de nuestra parte.`],
+        ['c', `Se me fue el santo al cielo. ¿Queda la talla ${talla(c)}?`],
+        ['a', `Queda. Te dejo el enlace de pago preparado: ${eu(c.p)}, envío incluido y lo tienes en 24/48 h.`]] },
+      { n: 'Hotel Mar Blau', s: 'human', t: '12:40', m: [
+        ['c', 'Necesitamos 20 unidades para el personal, ¿hacéis precio por volumen?'],
+        ['a', 'Es un pedido al por mayor con factura a empresa. Lo paso a una persona del equipo para darte condiciones y plazos.'],
+        ['n', 'Conversación en manos del equipo']] },
+      { n: 'Anna V.', s: 'human', t: '10:05', m: [
+        ['c', `El ${d.n} me llegó con una costura abierta`],
+        ['a', 'Lo siento. Esto lo lleva una persona del equipo para resolverlo hoy: te cambiamos la prenda o te devolvemos el importe, lo que prefieras.'],
+        ['n', 'Conversación en manos del equipo']] },
+      { n: 'David R.', s: 'closed', t: 'Ayer', m: [
+        ['c', '¿Cuándo me llega el pedido?'],
+        ['a', 'Salió ayer por la tarde. Lo tendrás mañana antes de las 14 h; te paso el seguimiento por aquí.'],
+        ['c', 'Genial, gracias']] }];
+  }
+
+  const C_DEF = [
     { n: 'Marta G.', s: 'open', t: '23:47', m: [['c', 'Hola, ¿qué es ' + marca + ' exactamente?'], ['a', 'Somos una tienda online con envío en 24–48 h. ¿Buscas algo en especial?'], ['c', 'Me interesa ' + producto], ['a', 'Hay stock y sale hoy mismo. ¿Te dejo el pedido listo con el link de pago?']] },
     { n: 'Restaurante La Barca', s: 'human', t: '21:10', m: [['c', 'Queremos 24 unidades para el negocio, ¿hay precio por mayoreo?'], ['a', 'Es un pedido al por mayor. Lo paso a una persona del equipo para darte las condiciones.'], ['n', 'Conversación en manos del equipo']] },
     { n: 'Jordi P.', s: 'closed', t: '18:32', m: [['c', 'Quiero ' + producto], ['a', 'Te dejo el pedido listo con el enlace de pago.'], ['c', 'Pagado, gracias'], ['a', 'Pedido #1047 confirmado. Te aviso con el seguimiento por aquí.']] },
     { n: 'Laia S.', s: 'open', t: '19:10', m: [['a', 'Hola Laia, dejaste ' + producto + ' en tu carrito. Si lo terminas hoy, el envío corre de nuestra parte.'], ['c', 'Uy, se me olvidó. Lo termino ahora']] },
     { n: 'Anna V.', s: 'human', t: '12:05', m: [['c', 'Mi pedido llegó con un daño'], ['a', 'Lamento lo ocurrido. Paso tu caso a una persona del equipo para solucionarlo hoy.'], ['n', 'Conversación en manos del equipo']] },
     { n: 'David R.', s: 'closed', t: 'Ayer', m: [['c', '¿Cuánto tarda el envío?'], ['a', 'Entre 24 y 48 horas. ¿Quieres que te deje el pedido listo?'], ['c', 'Vale, gracias']] }];
+
+  // Carritos recuperados, tickets y base de conocimiento, también con el catálogo del cliente
+  const ROWS = REAL ? [
+    ['Laia S.',  px(2).n,                              'Pagado',          'open',   px(2).p],
+    ['Pau R.',   px(1).n + ' · talla ' + talla(px(1)), 'Respondió',       'human',  px(1).p],
+    ['Nuria C.', px(0).n + ' · 2 uds',                 'Pagado',          'open',   px(0).p * 2],
+    ['Eric T.',  px(3).n,                              'Mensaje enviado', 'closed', px(3).p]
+  ] : null;
+
+  const TK_REAL = [['Cambio de talla de un pedido online', 'Marta G.', 'Alta', 0], ['Pedido de 20 unidades para una empresa', 'Hotel Mar Blau', 'Alta', 0], ['Prenda recibida con una costura abierta', 'Anna V.', 'Alta', 1], ['Factura con NIF de empresa', 'Jordi P.', 'Media', 1], ['Reserva para recoger en ' + TDA2, 'Laia S.', 'Media', 0], ['Consulta de composición y lavado', 'Carlos M.', 'Baja', 2]];
+  const TK_DEF = [['Pedido al por mayor · 24 unidades', 'Restaurante La Barca', 'Alta', 0], ['Producto dañado en el envío', 'Anna V.', 'Alta', 1], ['Factura con datos de empresa', 'Jordi P.', 'Media', 0], ['Solicitud de demostración para un equipo', 'Hotel Mar', 'Media', 1], ['Cambio de dirección de envío', 'David R.', 'Baja', 2], ['Duda sobre materiales', 'Carlos M.', 'Baja', 2]];
+
+  const DC_REAL = [['Catálogo con precios y tallas de ' + marca, 'Sincronizado con el TPV', 'Indexado'], ['Guía de tallas y equivalencias', 'PDF', 'Indexado'], ['Política de envíos, cambios y devoluciones', 'Word', 'Indexado'], ['Tiendas físicas, direcciones y horarios', 'Word', 'Indexado'], ['Preguntas frecuentes de clientes', 'PDF', 'Indexado']];
+  const DC_DEF = [['Catálogo y fichas de producto', 'PDF', 'Indexado'], ['Política de envíos y devoluciones', 'Word', 'Indexado'], ['Preguntas frecuentes de clientes', 'Word', 'Indexado'], ['Guía de tallas y materiales', 'PDF', 'Indexado'], ['Relato de la marca ' + marca, 'PDF', 'Indexado']];
+  const K = REAL ? K_REAL : K_DEF;
+  const HR = [9, 5, 3, 2, 2, 4, 6, 10, 18, 24, 28, 30, 26, 22, 20, 24, 27, 29, 31, 38, 46, 52, 40, 22];
+  const FN = [['Mensajes recibidos', 100], ['Recomendación enviada', 72], ['Pedido iniciado', 38], ['Pago completado', 21]];
+  function res() {
+    const r = +$('#rg').value;
+    const rows = ROWS || [['Laia S.', producto, 'Pagado', 'open', num], ['Pau R.', B.P[2].n, 'Respondió', 'human', .82 * num], ['Nuria C.', producto + ' · 2 uds', 'Pagado', 'open', 2 * num], ['Eric T.', B.P[3].n, 'Mensaje enviado', 'closed', 1.17 * num]];
+    body.innerHTML = `<div class="grid grid-cols-2 lg:grid-cols-3 gap-3 mb-4">${K.map(k => `<div class="card2"><b class="block text-2xl md:text-3xl font-extrabold">${k[2] === 'm' ? money(Math.round(k[1][r] * TICKET)) : k[1][r].toLocaleString('es-ES') + (k[2] || '')}</b><span class="muted text-xs">${k[0]}</span></div>`).join('')}</div>
+    <div class="grid lg:grid-cols-[1.4fr_1fr] gap-4 mb-4">
+      <div class="card2"><h3 class="font-bold mb-3">Conversaciones por hora del día</h3><div class="flex items-end gap-1 h-40">${HR.map((v, h) => `<i class="flex-1 rounded-t ${h < 9 || h >= 21 ? 'nt' : 'dy'}" style="height:${v * 2.6}px" title="${h}h: ${v}"></i>`).join('')}</div><div class="flex justify-between muted text-[11px] mt-1"><span>00h</span><span>06h</span><span>12h</span><span>18h</span><span>23h</span></div><p class="muted text-xs mt-2">En naranja: con la tienda cerrada. Aquí es donde el asistente trabaja solo.</p></div>
+      <div class="card2"><h3 class="font-bold mb-3">Del mensaje a la venta</h3>${FN.map(f => `<div class="mb-2 flex items-center gap-2"><div class="bg-p rounded px-3 py-1.5 text-xs whitespace-nowrap overflow-hidden" style="width:${f[1]}%;flex:none">${f[1] >= 45 ? f[0] + ' · ' + f[1] + ' %' : '&nbsp;'}</div>${f[1] < 45 ? `<span class="text-xs whitespace-nowrap">${f[0]} · ${f[1]} %</span>` : ''}</div>`).join('')}<p class="muted text-xs mt-3">Cifras de ejemplo, no son resultados reales.</p></div>
+    </div>
+    <div class="card2 overflow-x-auto"><h3 class="font-bold mb-3">Carritos recuperados</h3><table class="w-full text-sm min-w-[460px]"><thead class="muted text-xs text-left"><tr><th class="py-2">Cliente</th><th>Producto</th><th>Importe</th><th>Estado</th></tr></thead><tbody>${rows.map(x => `<tr class="border-t line"><td class="py-2.5">${x[0]}</td><td>${x[1]}</td><td>${eu(x[4])}</td><td>${tg(x[3], x[2])}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+  $('#rg').addEventListener('change', res);
+
+  let C = REAL ? convReales() : C_DEF;
   let F = 'all', cur = 0, Q = '';
   function conv(first) {
     if (first) body.innerHTML = `<div class="grid md:grid-cols-[300px_1fr] gap-4"><div><div id="fl" class="flex flex-wrap gap-1.5 mb-3"></div><input id="cq" class="inp mb-3" placeholder="Buscar cliente o mensaje"><div id="ls" class="flex flex-col gap-1.5 max-h-72 md:max-h-[27rem] overflow-y-auto"></div></div><div id="dt" class="card2 !p-0 flex flex-col overflow-hidden min-h-[26rem]"></div></div>`;
@@ -1523,14 +1596,14 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
     <div class="p-3 border-t line">${c.s === 'human' ? '<div class="flex gap-2"><input id="rp" class="inp" placeholder="Escribe como tu equipo…"><button data-a="send:" class="btn-p rounded-full px-5 text-sm font-bold">Enviar</button></div>' : `<small class="muted">${c.s === 'open' ? 'El asistente está atendiendo esta conversación.' : 'Conversación cerrada.'}</small>`}</div>`;
     const ms = $('#ms'); ms.scrollTop = ms.scrollHeight;
   }
-  let TK = [['Pedido al por mayor · 24 unidades', 'Restaurante La Barca', 'Alta', 0], ['Producto dañado en el envío', 'Anna V.', 'Alta', 1], ['Factura con datos de empresa', 'Jordi P.', 'Media', 0], ['Solicitud de demostración para un equipo', 'Hotel Mar', 'Media', 1], ['Cambio de dirección de envío', 'David R.', 'Baja', 2], ['Duda sobre materiales', 'Carlos M.', 'Baja', 2]];
+  let TK = (REAL ? TK_REAL : TK_DEF).map(t => t.slice());
   const RL = ['Cuando el cliente pide hablar con una persona', 'Pedidos al por mayor o de más de 10 unidades', 'Quejas, devoluciones o producto dañado', 'Cuando el asistente no está seguro de la respuesta', 'Pagos con problemas o facturación especial'];
   function tk(first) {
     const CL = ['Nuevo', 'En curso', 'Resuelto'];
     body.innerHTML = `<div class="grid md:grid-cols-3 gap-4">${CL.map((n, i) => `<div class="card2 !p-3 min-h-[12rem]"><h4 class="font-bold px-1 pb-3">${n} (${TK.filter(t => t[3] === i).length})</h4>${TK.map((t, j) => t[3] === i ? `<div class="surf border line rounded-xl p-3 mb-2 text-sm"><b>${t[0]}</b><small class="muted block my-1">${t[1]}</small>${tg(t[2] === 'Alta' ? 'alta' : 'closed', t[2])}${i < 2 ? `<button data-a="mv:${j}" class="glass rounded-full px-3 py-1 text-xs font-bold float-right">Mover →</button>` : ''}</div>` : '').join('')}</div>`).join('')}</div>
     <div class="card2 mt-4"><h3 class="font-bold mb-2">Cuándo pasa el asistente a una persona</h3>${RL.map(r => `<label class="flex justify-between items-center py-2.5 border-b line text-sm last:border-0"><span>${r}</span><input type="checkbox" checked class="w-5 h-5" style="accent-color:var(--primary-color)"></label>`).join('')}</div>`;
   }
-  let DC = [['Catálogo y fichas de producto', 'PDF', 'Indexado'], ['Política de envíos y devoluciones', 'Word', 'Indexado'], ['Preguntas frecuentes de clientes', 'Word', 'Indexado'], ['Guía de tallas y materiales', 'PDF', 'Indexado'], ['Relato de la marca ' + marca, 'PDF', 'Indexado']];
+  let DC = (REAL ? DC_REAL : DC_DEF).map(d => d.slice());
   function kb() {
     body.innerHTML = `<div class="grid md:grid-cols-[1fr_1.2fr] gap-4"><div class="card2"><h3 class="font-bold mb-3">Subir conocimiento</h3><label class="block border-2 border-dashed rounded-2xl p-8 text-center cursor-pointer border-p"><b class="block text-lg">Arrastra o elige un archivo</b><span class="muted text-sm">PDF, Word, Excel o texto. El asistente lo aprende en minutos.</span><input type="file" id="fi" hidden></label><p class="muted text-xs mt-3">En esta demo el archivo no sale de tu navegador.</p></div>
     <div class="card2"><h3 class="font-bold mb-3">Lo que el asistente sabe hoy</h3><table class="w-full text-sm"><tbody>${DC.map((d, i) => `<tr class="border-t line"><td class="py-2.5"><b>${d[0]}</b><br><small class="muted">${d[1]}</small></td><td>${d[2] === 'Indexado' ? tg('open', 'Indexado') : `<div class="h-1.5 rounded bg-white/10 overflow-hidden"><i class="block h-full dy" style="width:${d[2]}%"></i></div>`}</td><td class="text-right"><button data-a="rm:${i}" class="glass rounded-full px-3 py-1 text-xs font-bold">Quitar</button></td></tr>`).join('')}</tbody></table></div></div>`;
@@ -2316,6 +2389,7 @@ window.CSX = (() => {
   const B = Object.assign({ name: 'Tienda', tagline: '', logo: '', primary: '#18181B', secondary: '#F5F2ED' }, CS.brand);
   const H = Object.assign({ img: '', title: 'Nueva Colección', subtitle: '', topbar: '' }, CS.hero);
   const C = Object.assign({ whatsapp: '', phone: '', email: '', address: '', instagram: '' }, CS.contact);
+  Object.keys(C).forEach(k => { C[k] = String(C[k] == null ? '' : C[k]).trim(); });
   const TPV = Object.assign({ on: true, text: 'Stock sincronizado en tiempo real con TPV de tienda física' }, CS.tpv);
   const LG = Object.assign({ company: '', nif: '' }, CS.legal);
   const HEX = (v, d) => /^#?[0-9a-f]{6}$/i.test(String(v || '').trim()) ? '#' + String(v).trim().replace('#', '') : d;
@@ -2365,7 +2439,17 @@ window.CSX = (() => {
     gallery: [img(p.img)].concat(String(p.imgs || '').split(/[\n,;]+/).map(s => s.trim()).filter(u => /^https?:\/\//i.test(u))).filter((u, k, a) => a.indexOf(u) === k)
   })).filter(p => p.name);
   const CATS = [...new Set(P.map(p => p.cat))];
-  const SIZES = [...new Set(P.flatMap(p => p.sizes))];
+  // Orden natural de tallas: letras, luego números (calzado) y al final las que no son talla ("U", "50 ml")
+  const ORDEN_T = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '2XL', '3XL', '4XL', '5XL'];
+  const pesoTalla = s => {
+    const u = String(s).toUpperCase().trim(), i = ORDEN_T.indexOf(u);
+    if (i > -1) return i;
+    if (/^\d+([.,]\d+)?$/.test(u)) return 100 + parseFloat(u.replace(',', '.'));
+    if (/^(U|ÚNICA|UNICA|T\.?U\.?)$/.test(u)) return 800;
+    return 900;
+  };
+  const etiquetaTalla = s => /\s|[a-z]{2}/.test(String(s)) ? String(s) : 'Talla ' + s;
+  const SIZES = [...new Set(P.flatMap(p => p.sizes))].sort((a, b) => pesoTalla(a) - pesoTalla(b) || String(a).localeCompare(String(b), 'es'));
 
   // Slides: lo guardado en el CMS y, si no hay nada, la portada de siempre (compatibilidad con demos antiguas)
   let SL = (Array.isArray(CS.slides) ? CS.slides : []).filter(s => s && (s.img || s.title));
@@ -2423,7 +2507,15 @@ window.CSX = (() => {
   if (!IGh && C.instagram) IGh = '@' + String(C.instagram).replace(/^@/, '');
 
   // ---------- Mapa de la tienda principal (se arma con los datos guardados, sin clave de API) ----------
-  const mapaQ = ((ST[0] && (ST[0].name + ' ' + (ST[0].address || ''))) || ((B.name + ' ' + (C.address || '')))).replace(/\s+/g, ' ').trim();
+  const mapaBase = (ST[0] && ST[0].address) || C.address || '';
+  const mapaNom = (ST[0] && ST[0].name) || B.name || '';
+  const sinAcentos = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  // Si la dirección ya lleva el nombre del comercio, no se repite delante
+  const yaNombrado = (dir, nom) => {
+    const t = (sinAcentos(nom).match(/[a-z0-9]{3,}/g) || [])[0];
+    return !!t && sinAcentos(dir).includes(t);
+  };
+  const mapaQ = (yaNombrado(mapaBase, mapaNom) ? mapaBase : mapaNom + ' ' + mapaBase).replace(/\s+/g, ' ').trim();
   const mapaOk = !!((ST[0] && ST[0].address) || C.address);
   const mapaEmbed = 'https://maps.google.com/maps?q=' + encodeURIComponent(mapaQ) + '&t=&z=16&ie=UTF8&iwloc=&output=embed';
   const mapaLink = (ST[0] && ST[0].maps) || ('https://maps.google.com/maps?q=' + encodeURIComponent(mapaQ));
@@ -2561,7 +2653,7 @@ window.CSX = (() => {
         <p class="mt-2 text-sm" style="color:#8b857b">Todas las piezas disponibles ahora mismo, con stock sincronizado con nuestras tiendas.</p>
         <div class="mt-6 flex flex-wrap gap-2 items-center">
           <select id="fCat" class="bq-sel" aria-label="Filtrar por categoría"><option value="">Todas las categorías</option>${CATS.map(c => `<option value="${E(c)}">${E(c)}</option>`).join('')}</select>
-          ${SIZES.length ? `<select id="fSize" class="bq-sel" aria-label="Filtrar por talla"><option value="">Todas las tallas</option>${SIZES.map(s => `<option value="${E(s)}">Talla ${E(s)}</option>`).join('')}</select>` : ''}
+          ${SIZES.length ? `<select id="fSize" class="bq-sel" aria-label="Filtrar por talla"><option value="">Todas las tallas</option>${SIZES.map(s => `<option value="${E(s)}">${E(etiquetaTalla(s))}</option>`).join('')}</select>` : ''}
           <select id="fSort" class="bq-sel" aria-label="Ordenar"><option value="">Orden recomendado</option><option value="asc">Precio: de menor a mayor</option><option value="desc">Precio: de mayor a menor</option></select>
           <button type="button" id="fClear" class="bq-chip">Quitar filtros</button>
           <p id="fCount" class="text-sm ml-auto" style="color:#8b857b" role="status"></p>
@@ -3107,7 +3199,7 @@ window.CSX = (() => {
                 <b class="text-sm">Gratis</b>
               </span></button>
             <div id="bqStoreBox" class="${envio === 'store' ? '' : 'hidden'} pl-1">
-              <select class="bq-inp" id="bqStore" aria-label="Elige la tienda de recogida">${ST.map((s, i) => `<option value="${i}"${i === tienda ? ' selected' : ''}>${E(s.name)}${s.address ? ' · ' + E(s.address) : ''}</option>`).join('')}</select>
+              <select class="bq-inp" id="bqStore" aria-label="Elige la tienda de recogida">${ST.map((s, i) => `<option value="${i}"${i === tienda ? ' selected' : ''}>${E(s.address && yaNombrado(s.address, s.name) ? s.address : s.name + (s.address ? ' \u00b7 ' + s.address : ''))}</option>`).join('')}</select>
             </div>` : ''}
           </div>
 
