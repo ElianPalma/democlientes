@@ -753,6 +753,17 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
   if (!['es', 'en'].includes(LANG)) { try { LANG = localStorage.getItem('lang'); } catch (e) { LANG = null; } }
   if (!['es', 'en'].includes(LANG)) LANG = D.lang === 'en' ? 'en' : 'es';
   const EN = () => LANG === 'en', L = (es, en) => EN() ? en : es;
+  // ¿Esta demo es una web de servicios? El asistente cambia entero si lo es.
+  const CSA = (window.__SB.cfg && window.__SB.cfg.custom_store) || (D && D.custom_store) || null;
+  const SRV = !!(CSA && CSA.on === true && CSA.kind === 'servicios' && Array.isArray(CSA.products) && CSA.products.length);
+  const SVS = SRV ? CSA.products.filter(p => p && (p.name || '').trim()).slice(0, 6).map((p, i) => ({
+    i, n: String(p.name).trim(), a: String(p.cat || '').trim(),
+    b: String(p.bullets || '').split(/[;\n]/.test(String(p.bullets || '')) ? /[;\n]+/ : /,+/).map(s => s.trim()).filter(Boolean),
+    im: String(p.img || '').trim()
+  })) : [];
+  const SV1 = SVS[0] || { n: '', a: '', b: [], im: '', i: 0 };
+  const AREAS_S = [...new Set(SVS.map(s => s.a).filter(Boolean))];
+  if (SRV) { const bb = document.getElementById('bubble'); if (bb) bb.textContent = '💬 ¿Te preparo un presupuesto?'; }
   const marca = text('marca', D.marca).replace(/\*/g, '');
   const producto = text('producto', D.producto).replace(/\*/g, '');
   const imgProd = link('img_prod', D.img_prod || 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80');
@@ -1013,7 +1024,15 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
   }
   const card = (html, on) => { const c = document.createElement('div'); c.innerHTML = html; if (on) c.addEventListener('click', on); return bot(c, true); };
   const say = (t, then) => typing(() => { bot(rich(t)); (then || menu)(); });
-  const OL = {
+  const OL = SRV ? {
+    presu:  ['📝 Pedir presupuesto', '📝 Request a quote'],
+    agenda: ['📅 Agendar una llamada', '📅 Book a call'],
+    servs:  ['🧩 Ver servicios', '🧩 See services'],
+    como:   ['⚙️ Cómo trabajamos', '⚙️ How we work'],
+    casos:  ['⭐ Opiniones de clientes', '⭐ Client reviews'],
+    estado: ['📍 Estado de mi proyecto', '📍 My project status'],
+    human:  ['🧑‍💼 Hablar con una persona', '🧑‍💼 Talk to a person']
+  } : {
     pay: ['✅ Sí, generar link de pago', '✅ Yes, generate the payment link'],
     order: ['📦 Ver estado de mi pedido', '📦 Check my order status'],
     price: ['💰 Precio y envío', '💰 Price & shipping'],
@@ -1022,7 +1041,15 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
     reviews: ['⭐ Ver reseñas', '⭐ See reviews'],
     human: ['🧑‍💼 Hablar con una persona', '🧑‍💼 Talk to a person']
   };
-  const OPT = {
+  const OPT = SRV ? {
+    presu:  [OL.presu[0],  () => typing(() => srvPresu(0))],
+    agenda: [OL.agenda[0], () => typing(srvAgenda)],
+    servs:  [OL.servs[0],  () => typing(srvLista)],
+    como:   [OL.como[0],   () => typing(srvPasos)],
+    casos:  [OL.casos[0],  () => typing(srvCasos)],
+    estado: [OL.estado[0], () => typing(srvEstado)],
+    human:  [OL.human[0],  () => typing(handoff, 1200)]
+  } : {
     pay: ['✅ Sí, generar link de pago', () => typing(payCard)],
     order: ['📦 Ver estado de mi pedido', orderAsk],
     price: ['💰 Precio y envío', () => say(L(`**${producto}** cuesta **${precio}** y el **envío es gratis**. Llega en ${ct.envio}.`, `**${producto}** costs **${precio}** and **shipping is free**. It arrives in ${cx('envio')}.`))],
@@ -1094,6 +1121,111 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
     bot(rich(L('Claro, te conecto con una persona del equipo 🧑‍💼', 'Sure, I’ll connect you with someone from the team 🧑‍💼')));
     typing(() => { card('<div class="flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-p grid place-items-center font-extrabold">S</span><div><p class="font-bold text-sm">' + L('Sofía se unió al chat', 'Sofía joined the chat') + '</p><p class="text-xs text-stone-500"><span class="text-emerald-600">●</span> ' + L('En línea · responde en ~2 min', 'Online · replies in ~2 min') + '</p></div></div><p class="text-xs text-stone-500 mt-2">' + L('Verá todo el historial, no tendrás que repetir nada.', 'They will see the whole history, so you won’t have to repeat anything.') + '</p>'); setTimeout(menu, 500); }, 1400);
   }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     ASISTENTE EN MODO SERVICIOS
+     Una web informativa no vende carritos: capta, presupuesta y acompaña.
+     Todo esto es guion local, siempre responde, no depende de ninguna API.
+     ══════════════════════════════════════════════════════════════════════ */
+  const srvNom = i => (SVS[i] || SV1).n;
+  function srvPresu(i) {
+    const s = SVS[i] || SV1;
+    card(`
+      <p class="mb-2">${L('Te preparo la solicitud de presupuesto 👇', 'Let me prepare your quote request 👇')}</p>
+      <div class="border border-stone-200 rounded-xl overflow-hidden">
+        <div class="p-3">
+          <p class="text-[10px] font-bold tracking-wider text-stone-400 uppercase">${esc(s.a || L('Servicio', 'Service'))}</p>
+          <p class="font-bold">${esc(s.n)}</p>
+          ${s.b.length ? `<ul class="mt-2 space-y-1 text-xs text-stone-600">${s.b.slice(0, 3).map(b => `<li>✓ ${esc(b)}</li>`).join('')}</ul>` : ''}
+          <div class="grid grid-cols-2 gap-2 mt-3 text-xs">
+            <div class="bg-stone-50 rounded-lg px-2 py-1.5"><span class="block text-stone-400">${L('Respuesta', 'Reply')}</span><b>${L('24/48 h', '24/48 h')}</b></div>
+            <div class="bg-stone-50 rounded-lg px-2 py-1.5"><span class="block text-stone-400">${L('Compromiso', 'Commitment')}</span><b>${L('Ninguno', 'None')}</b></div>
+          </div>
+        </div>
+        <button class="btn-p w-full py-3 font-bold" data-presu>${L('Enviar solicitud', 'Send request')}</button>
+      </div>`, e => { if (e.target.closest('[data-presu]')) { closeChat(); if (window.BQS) window.BQS.presupuesto(s.n); } });
+    setTimeout(menu, 500);
+  }
+  function srvAgenda() {
+    const hoy = new Date(), dia = n => { const d = new Date(hoy.getTime() + n * 864e5); return d.toLocaleDateString(EN() ? 'en-GB' : 'es-ES', { weekday: 'long', day: 'numeric' }); };
+    card(`<p class="mb-2">${L('Una llamada de 20 minutos y salimos de dudas. ¿Cuándo te viene bien?', 'A 20-minute call clears everything up. When suits you?')}</p>
+      <div class="grid gap-1.5">
+        ${[[1, '10:00'], [1, '16:30'], [2, '09:30']].map(([d, hr], k) => `<button data-slot="${k}" class="border border-stone-200 hover:border-p rounded-xl px-3 py-2 text-left text-sm font-semibold capitalize">${esc(dia(d))} · ${hr}</button>`).join('')}
+      </div>`, e => {
+      const b = e.target.closest('[data-slot]');
+      if (!b) return;
+      user(b.textContent.trim());
+      typing(() => { bot(rich(L('¡Hecho! ✅ Te he reservado ese hueco y te llega la invitación por correo. Si surge algo, se cambia sin problema.', 'Done! ✅ I booked that slot and the invite is on its way by email. If anything comes up, it can be moved.'))); setTimeout(menu, 400); });
+    });
+    setTimeout(menu, 500);
+  }
+  function srvLista() {
+    card('<p class="mb-2">' + L('Esto es lo que hacemos 👇', 'This is what we do 👇') + '</p><div class="flex gap-2 overflow-x-auto pb-1 snap-x">' +
+      SVS.map(s => `<div class="snap-start shrink-0 w-36 border border-stone-200 rounded-xl overflow-hidden bg-white">${s.im ? `<img src="${esc(s.im)}" alt="" class="w-full h-20 object-cover bg-stone-100">` : ''}<div class="p-2"><p class="text-[9px] font-bold tracking-wider text-stone-400 uppercase truncate">${esc(s.a)}</p><p class="text-xs font-bold leading-tight">${esc(s.n)}</p><button data-s="${s.i}" class="btn-p w-full rounded-full text-xs font-bold py-1.5 mt-2">${L('Ver', 'View')}</button></div></div>`).join('') + '</div>',
+      e => { const b = e.target.closest('[data-s]'); if (b) { closeChat(); if (window.BQS) window.BQS.ficha(+b.dataset.s); } });
+    setTimeout(menu, 500);
+  }
+  function srvPasos() {
+    card(`<p class="mb-2">${L('Trabajamos siempre igual, sea cual sea el proyecto:', 'We always work the same way, whatever the project:')}</p>
+      <ol class="space-y-2 text-sm">
+        <li><b>1 · ${L('Escuchamos', 'We listen')}</b><span class="block text-xs text-stone-500">${L('Entendemos cómo trabajas antes de proponer nada.', 'We learn how you work before proposing anything.')}</span></li>
+        <li><b>2 · ${L('Propuesta cerrada', 'Fixed proposal')}</b><span class="block text-xs text-stone-500">${L('Alcance, plazos y precio por escrito. Sin letra pequeña.', 'Scope, timeline and price in writing. No small print.')}</span></li>
+        <li><b>3 · ${L('Ejecución por fases', 'Delivery in phases')}</b><span class="block text-xs text-stone-500">${L('Validas cada etapa antes de seguir avanzando.', 'You validate each stage before moving on.')}</span></li>
+        <li><b>4 · ${L('Acompañamiento', 'Ongoing support')}</b><span class="block text-xs text-stone-500">${L('El lanzamiento no es el final: seguimos ahí.', 'Launch is not the end: we stay with you.')}</span></li>
+      </ol>`);
+    setTimeout(menu, 500);
+  }
+  function srvCasos() {
+    const rv = (CSA.reviews && Array.isArray(CSA.reviews.items) ? CSA.reviews.items : []).filter(r => r && (r.text || '').trim())[0];
+    card('<p class="text-amber-500 text-sm">★★★★★ <span class="text-stone-500">' + esc((CSA.reviews && CSA.reviews.avg) || '4,9') + ' · ' + L('clientes que repiten', 'clients who come back') + '</span></p>' +
+      (rv ? '<p class="mt-1 text-sm italic">“' + esc(rv.text) + '”</p><p class="text-xs text-stone-500 mt-1">' + esc(rv.name || '') + (rv.city ? ' · ' + esc(rv.city) : '') + '</p>'
+          : '<p class="mt-1 text-sm italic">' + L('“Nos escucharon antes de proponer nada.”', '“They listened before proposing anything.”') + '</p>') +
+      '<button data-go class="border border-p text-p w-full rounded-full py-2 mt-3 text-sm font-bold">' + L('Ver todas las opiniones', 'See all reviews') + '</button>',
+      e => { if (e.target.closest('[data-go]')) { closeChat(); location.hash = '#resenas'; } });
+    setTimeout(menu, 500);
+  }
+  function srvEstado() {
+    awaiting = '';
+    card(`<p class="mb-2">${L('Proyecto', 'Project')} <b>${esc(srvNom(0))}</b> 🔧</p>
+      <ol class="space-y-1.5 text-sm">
+        <li>✅ ${L('Relevamiento', 'Discovery')} <span class="text-stone-400">· ${L('cerrado', 'closed')}</span></li>
+        <li>✅ ${L('Propuesta aceptada', 'Proposal accepted')}</li>
+        <li class="font-bold text-p">🔧 ${L('Construcción · fase 2 de 3', 'Build · phase 2 of 3')}</li>
+        <li class="text-stone-400">⏳ ${L('Pruebas y puesta en marcha', 'Testing and go-live')}</li>
+      </ol>
+      <div class="h-1.5 bg-stone-200 rounded mt-3 overflow-hidden"><div class="h-full glow" style="width:62%"></div></div>
+      <p class="text-xs text-stone-500 mt-2">${L('Tienes un responsable asignado con nombre y apellido.', 'You have a named person in charge.')}</p>`);
+    setTimeout(menu, 500);
+  }
+  function srvResponde(t) {
+    const x = t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    // «cuánto tarda» pregunta por plazos y «cuánto cuesta» por precio: el plazo va primero
+    if (/plazo|tarda|demora|duracion|cuanto tiempo|how long|timeline|deadline/.test(x)) return say(L('Depende del alcance, pero la propuesta lleva **plazos por escrito** desde el primer día y se avanza **por fases** que vas validando. ⏱️', 'It depends on scope, but the proposal includes **written timelines** from day one and we move **in phases** you validate. ⏱️'));
+    if (/presupuesto|precio|cuesta|cuanto|coste|costo|tarifa|price|quote|cost|how much/.test(x)) return srvPresu(0);
+    if (/llamada|reunion|cita|agenda|hablamos|videollamada|call|meeting|book/.test(x)) return typing(srvAgenda);
+    if (/como trabaj|proceso|metodolog|fases|empez|how do you work|process|method/.test(x)) return typing(srvPasos);
+    if (/opinion|resena|referencia|caso|cliente|confia|review|case|reference/.test(x)) return typing(srvCasos);
+    if (/estado|avance|proyecto|marcha|status|progress/.test(x)) return typing(srvEstado);
+    if (/humano|persona|agente|asesor|alguien|human|person|someone/.test(x)) return typing(handoff, 1200);
+    if (AREAS_S.some(a => x.includes(a.toLowerCase().split(/[^a-z0-9áéíóúñ]+/i)[0])) || /servicio|hace|ofrece|catalogo|service|offer/.test(x)) return typing(srvLista);
+    if (/^(hola|buenas|hey|buen dia|buenos|hi|hello|good (morning|afternoon|evening))/.test(x)) return say(L(`¡Hola! 👋 ¿Te oriento entre nuestros servicios o prefieres que te prepare un **presupuesto**?`, `Hi! 👋 Shall I walk you through our services or prepare a **quote**?`));
+    say(L('Puedo ayudarte con **presupuesto, plazos, cómo trabajamos** o agendarte una llamada. Elige una opción 👇', 'I can help with **quotes, timelines, how we work** or book you a call. Pick an option 👇'));
+  }
+  const AG_S = {
+    lead: () => { bot(rich(L(`¡Hola! 👋 Hace unos días pediste presupuesto para **${srvNom(0)}** y se quedó a medias. ¿Lo retomamos? Te lo cierro en un minuto.`, `Hi! 👋 A few days ago you asked for a quote on **${srvNom(0)}** and it stalled. Shall we pick it up? I can close it in a minute.`))); setTimeout(() => chips([{ id: 'presu', label: OL.presu[EN() ? 1 : 0], fn: OPT.presu[1] }, { id: 'agenda', label: OL.agenda[EN() ? 1 : 0], fn: OPT.agenda[1] }]), 700); },
+    nuevo: () => { bot(rich(L(`¡Hola! 👋 Soy el asistente de **${marca}**. Trabajamos ${AREAS_S.length ? '**' + AREAS_S.slice(0, 3).join('**, **') + '**' : 'varias áreas'}. ¿Qué te está costando ahora mismo?`, `Hi! 👋 I'm the assistant for **${marca}**. We work in ${AREAS_S.length ? '**' + AREAS_S.slice(0, 3).join('**, **') + '**' : 'several areas'}. What's giving you trouble right now?`))); setTimeout(() => chips([{ id: 'servs', label: OL.servs[EN() ? 1 : 0], fn: OPT.servs[1] }, { id: 'como', label: OL.como[EN() ? 1 : 0], fn: OPT.como[1] }]), 700); },
+    cliente: () => { bot(rich(L('¡Hola! 👋 ¿Es por un proyecto que ya tenemos en marcha? Dime y te cuento cómo va o te paso con tu responsable.', 'Hi! 👋 Is this about a project already under way? Tell me and I\'ll show you where it stands or pass you to your account lead.'))); setTimeout(() => chips([{ id: 'estado', label: OL.estado[EN() ? 1 : 0], fn: OPT.estado[1] }, { id: 'human', label: OL.human[EN() ? 1 : 0], fn: OPT.human[1] }]), 700); }
+  };
+  function srvStart() {
+    msgs.innerHTML = ''; used.clear(); awaiting = '';
+    bot(rich(L(`¡Hola! 👋 Soy el asistente con IA de **${marca}**. Tengo tres agentes en marcha: elige uno y háblale como si fueras un cliente.`, `Hi! 👋 I'm the AI assistant for **${marca}**. Three agents are live — pick one and talk to it as if you were a client.`)));
+    chips([
+      { label: L('📝 Presupuesto sin cerrar', '📝 Stalled quote'), fn: AG_S.lead },
+      { label: L('💼 Cliente nuevo', '💼 New enquiry'), fn: AG_S.nuevo },
+      { label: L('🛠️ Proyecto en marcha', '🛠️ Ongoing project'), fn: AG_S.cliente }
+    ]);
+  }
+
   /* ══════════════════════════════════════════════════════════════════════
      AGENTES IA REALES  ·  /.netlify/functions/agente  (motor: Gemini)
      Tres agentes: carrito abandonado · venta · pago fallido.
@@ -1149,7 +1281,7 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
   }
 
   async function respond(t) {
-    if (!agenteVivo || !agenteActivo) return respondLocal(t);
+    if (SRV || !agenteVivo || !agenteActivo) return respondLocal(t);
     const d = pensando();
     try {
       const data = await llamarAgente({ agente: agenteActivo, mensaje: t, historial: histIA.slice(-10) });
@@ -1164,6 +1296,7 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
   }
 
   function respondLocal(t) {
+    if (SRV) return srvResponde(t);
     const x = t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     if (awaiting === 'order' && /\d/.test(x)) return track(x.replace(/\D/g, '').slice(0, 8));
     if (/^\d{3,}$/.test(x.trim())) return track(x.trim());
@@ -1180,6 +1313,7 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
     say(L('Puedo ayudarte con **precio, envío, pagos, tu pedido** o recomendarte productos. Elige una opción 👇', 'I can help with **price, shipping, payments, your order** or recommend products. Pick an option 👇'));
   }
   function start() {
+    if (SRV) return srvStart();   // la web de servicios lleva su propio guion, siempre disponible
     msgs.innerHTML = ''; used.clear(); awaiting = ''; histIA.length = 0; agenteActivo = '';
     if (!agenteVivo) return startLocal();
     bot(rich(L(
@@ -1193,6 +1327,7 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
   }
 
   function startLocal() {
+    if (SRV) return srvStart();
     msgs.innerHTML = ''; used.clear(); awaiting = '';
     bot(rich(L(`¡Hola! 👋 Soy el asistente con IA de **${marca}**. Veo que estás revisando **${producto}**. Me quedan solo 3 unidades en inventario a **${precio}**. ¿Quieres que te aplique un 10% de descuento y te genere el link de pago directo por aquí?`, `Hi! 👋 I’m the AI assistant for **${marca}**. I see you’re looking at **${producto}**. I only have 3 units left in stock at **${precio}**. Want me to apply a 10% discount and generate a direct payment link right here?`)));
     chips(['pay', 'order', 'price', 'prods', 'methods', 'human'].map(id => ({ id, label: OL[id][EN() ? 1 : 0], fn: OPT[id][1] })));
@@ -2651,6 +2786,12 @@ window.CSX = (() => {
   r.setProperty('--sand', sand);
   document.body.classList.add('bq');
   if (SERV) document.body.classList.add('serv');
+  // Puente para el asistente: pedir presupuesto y abrir una ficha desde el chat
+  window.BQS = {
+    presupuesto(nombre) { pedirPresupuesto = nombre || ''; location.hash = '#contacto'; },
+    ficha(i) { const p = P[i]; if (p) location.hash = RF + p.id; },
+    lista: () => P.map(p => ({ id: p.id, name: p.name, cat: p.cat, bullets: p.bullets, price: p.price }))
+  };
   const tm = document.querySelector('meta[name="theme-color"]'); if (tm) tm.content = '#FFFFFF';
   if (H.topbar) { $('#topbar').textContent = H.topbar; } else $('#topbar').remove();
 
@@ -3841,7 +3982,7 @@ No es una cuestión de tamaño del proveedor, sino de cómo se organiza. Un equi
     }));
 
     $('#bqPAdd').addEventListener('click', () => {
-      if (SERV) { pedirPresupuesto = p.name; location.hash = '#contacto'; return; }
+      if (SERV) return window.BQS.presupuesto(p.name);
       const k = cart.find(i => i.id === p.id && i.size === size);
       if (k) k.qty += qty; else cart.push({ id: p.id, name: p.name, img: p.gallery[0], price: p.price, size, qty });
       badge(); cartView();

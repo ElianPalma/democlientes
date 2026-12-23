@@ -65,6 +65,21 @@ En «Qué incluye» separa con **punto y coma** cuando un punto lleve comas dent
 `Revisión de procesos, datos e integraciones; Informe de diagnóstico; Plan priorizado`.
 Si no hay ningún `;` ni salto de línea, se sigue partiendo por comas, como antes.
 
+### El asistente también cambia
+
+En una web de servicios el chat no habla de carritos. Los tres agentes pasan a ser
+**Presupuesto sin cerrar**, **Cliente nuevo** y **Proyecto en marcha**, y las opciones
+rápidas son: pedir presupuesto, agendar una llamada, ver servicios, cómo trabajamos,
+opiniones y estado del proyecto.
+
+Este guion es **local**: no llama a `netlify/functions/agente`, así que responde siempre,
+aunque la función de Gemini esté caída o no exista. Si más adelante quieres conectar
+Gemini también en servicios, hay que añadir a esa función los tres agentes nuevos
+(`lead`, `nuevo`, `cliente`) y quitar el `if (SRV)` de `start()`, `startLocal()` y `respond()`.
+
+El botón **Pedir presupuesto** del chat abre el formulario de Contacto con el servicio
+ya elegido, igual que el botón de la ficha: ambos pasan por `window.BQS.presupuesto()`.
+
 ## Demos personalizadas (gestor de clientes)
 
 En el panel `⚙️ Personalizar demo` → **📁 Demos personalizadas** se abre la lista de todos los clientes
