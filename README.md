@@ -1,4 +1,4 @@
-# Plantilla maestra de tienda online
+# Plantilla maestra de demos (tienda online y web de servicios)
 
 Sitio estático (un solo `index.html`) con tienda, asistente de IA simulado, panel y flujo.
 
@@ -30,6 +30,30 @@ el contacto y el aviso de stock sincronizado con el TPV.
   Pay y PayPal; el NIF solo aparece si el cliente marca «Necesito factura»).
 - Las pestañas **Panel del asistente** y **Cómo funciona** no cambian: el Agente IA sigue siendo un extra opcional.
 - Si no se activa, la plantilla se comporta como siempre.
+
+## Tipo de demo: tienda online o web informativa
+
+Dentro de **Apartados puntuales**, lo primero que aparece es **Tipo de demo**, con dos botones:
+
+| | Tienda online | Web informativa |
+|---|---|---|
+| Qué vende | Productos con precio y tallas | Servicios con precio «desde» y lo que incluyen |
+| Menú | Inicio · Tienda · Blog · Contacto | Inicio · Servicios · Blog · Contacto |
+| Cesta | Sí (carrito, checkout, cupones, Bizum) | No: desaparece de la cabecera |
+| Llamada a la acción | Añadir a la cesta | Solicitar presupuesto · Preguntar por WhatsApp |
+| Sedes | Tiendas físicas | Oficinas y sedes |
+| Ficha | Tallas, guía de tallas, cantidad | «Qué incluye» en bullets, sin tallas ni cantidad |
+| Blog | Cuatro artículos de tienda | Cuatro artículos de servicios |
+| Panel del asistente | Carritos, ventas, pagos | Presupuestos, reuniones, importe presupuestado |
+
+Se puede cambiar de tipo en cualquier momento: las categorías que no existen en el otro
+tipo se reasignan solas y la barra superior se actualiza si no la has tocado.
+El tipo se guarda en `custom_store.kind` (`tienda` por defecto), así que **las demos
+anteriores siguen funcionando exactamente igual** sin tocar nada en Supabase.
+
+En modo servicios, el botón **Solicitar presupuesto** lleva a Contacto con el motivo y el
+mensaje ya rellenados con el nombre del servicio, y las rutas de carrito y checkout
+redirigen a Contacto.
 
 ## Demos personalizadas (gestor de clientes)
 

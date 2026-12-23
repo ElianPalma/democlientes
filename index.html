@@ -238,6 +238,10 @@ html.ed-m #ed{display:flex!important}
 <style>
 /* ════════════ APARTADOS PUNTUALES · Tienda editorial (solo se activa si el cliente tiene custom_store) ════════════ */
 body.bq{--sand:#F5F2ED;--ink:#18181B;--line2:#E7E2DA}
+body.bq.serv .bq-img{object-fit:cover;padding:0}
+body.bq.serv .bq-pic{object-fit:cover;padding:0;border:0}
+body.bq.serv .bq-gal img{object-fit:cover;padding:0}
+body.bq.serv .bq-thumb{object-fit:cover;padding:0}
 body.bq :is(#toast,#tipCloud,#sticky,#tipBtn,.sw,#cart,#overlay){display:none!important}
 body.bq .hdr{background:rgba(255,255,255,.88);border-bottom:1px solid var(--line2)}
 body.bq .nv[aria-current="page"]{background:var(--ink);color:#fff}
@@ -450,6 +454,10 @@ body.bq #bubbleX:hover{background:#f5f5f4;color:#18181b}
 .cs-in{width:100%;margin-top:.25rem;border:1px solid #d6d3d1;border-radius:.6rem;padding:.55rem .75rem;font-size:.875rem}
 .cs-lb{display:block;font-size:.78rem;font-weight:700;color:#44403c}
 .cs-sec{border:1px solid #e7e5e4;border-radius:.9rem;padding:1rem;background:#fafaf9}
+.cs-kind{display:block;width:100%;text-align:left;border:1px solid #57534e;background:#1c1917;color:#fff;border-radius:.7rem;padding:.7rem .9rem;font-weight:700;font-size:.9rem}
+.cs-kind span{display:block;font-weight:400;font-size:.72rem;color:#a8a29e;margin-top:.15rem}
+.cs-kind[aria-pressed="true"]{background:#fff;color:#1c1917;border-color:#fff}
+.cs-kind[aria-pressed="true"] span{color:#57534e}
 </style>
 </head>
 <body data-view="tienda">
@@ -1478,6 +1486,11 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
   // ---------- Panel del asistente ----------
   const body = $('#pBody');
   const T = { res: 'Lo que ha hecho el asistente por ' + marca + '.', conv: 'Todos los chats de WhatsApp, atendidos por el asistente o por tu equipo.', tk: 'Casos que necesitan a una persona del equipo.', kb: 'Los documentos con los que el asistente responde.' };
+  const ROWS_SERV = () => REAL ? [
+    ['Marta G. · Grupo Alabe', px(0).n, 'Presupuesto enviado', 'open', px(0).p || TICKET],
+    ['Javier R.', px(1).n, 'Reunión agendada', 'human', px(1).p || TICKET],
+    ['Lucía P.', px(2).n, 'Pendiente de datos', 'closed', px(2).p || TICKET],
+    ['Hotel Mar Blau', px(3).n, 'Presupuesto enviado', 'open', px(3).p || TICKET]] : null;
   const tabs = [['res', 'Resumen'], ['conv', 'Conversaciones'], ['tk', 'Tickets y escalado'], ['kb', 'Base de conocimiento']];
   $('#ptabs').innerHTML = tabs.map(([k, l]) => `<button class="nv" data-tab="${k}">${l}</button>`).join('');
   const SN = { open: 'Abierta', human: 'Con persona', closed: 'Cerrada' };
@@ -1498,6 +1511,7 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
     t: String(p.sizes || '').split(/[,/|]+/).map(s => s.trim()).filter(Boolean)
   })).filter(x => x.n);
   const REAL = RP.length > 0;
+  const SERVP = !!(CSP && CSP.kind === 'servicios');
   const nombresTienda = (CSP && Array.isArray(CSP.stores) ? CSP.stores : []).filter(s => s && (s.name || s.address)).map(s => (s.name || '').trim()).filter(Boolean);
   const TDA = nombresTienda[0] || marca;
   const TDA2 = nombresTienda[1] || TDA;
@@ -1512,11 +1526,40 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
 
   // Indicadores: con catálogo propio se añade la consulta estrella de una tienda de moda
   const K_DEF = [['Conversaciones atendidas', [118, 412, 1190]], ['Fuera de horario', [36, 38, 37], ' %'], ['Pedidos cerrados por el asistente', [16, 57, 163]], ['Carritos recuperados', [5, 19, 54]], ['Ventas del asistente', [16, 57, 163], 'm'], ['Pasadas a una persona', [9, 31, 88]]];
-  const K_REAL = [['Conversaciones atendidas', [118, 412, 1190]], ['Fuera de horario', [36, 38, 37], ' %'], ['Consultas de talla resueltas', [41, 148, 430]], ['Pedidos cerrados por el asistente', [16, 57, 163]], ['Carritos recuperados', [5, 19, 54]], ['Ventas del asistente', [16, 57, 163], 'm']];
+  const K_REAL = SERVP
+    ? [['Conversaciones atendidas', [118, 412, 1190]], ['Fuera de horario', [36, 38, 37], ' %'], ['Presupuestos solicitados', [24, 86, 248]], ['Reuniones agendadas', [11, 39, 112]], ['Pasadas a una persona', [9, 31, 88]], ['Importe presupuestado', [24, 86, 248], 'm']]
+    : [['Conversaciones atendidas', [118, 412, 1190]], ['Fuera de horario', [36, 38, 37], ' %'], ['Consultas de talla resueltas', [41, 148, 430]], ['Pedidos cerrados por el asistente', [16, 57, 163]], ['Carritos recuperados', [5, 19, 54]], ['Ventas del asistente', [16, 57, 163], 'm']];
 
   // Conversaciones construidas con el catálogo real: nombres, precios y tallas del cliente
   function convReales() {
     const a = pt(0), b = pt(1), c = pt(2), d = px(3);
+    if (SERVP) return [
+      { n: 'Marta G. · Grupo Alabe', s: 'open', t: '23:47', m: [
+        ['c', `Buenas noches, ¿en qué consiste exactamente ${a.n}?`],
+        ['a', `Es un servicio de ${(a.cat || 'nuestro equipo').toLowerCase()}. ${a.p ? 'Parte desde ' + eu(a.p) + ' y el alcance se cierra por escrito antes de empezar.' : 'El alcance y el precio se cierran por escrito antes de empezar.'}`],
+        ['c', '¿Cuánto tardaríais en darnos un presupuesto?'],
+        ['a', 'Entre 24 y 48 horas desde una primera llamada de 30 minutos. ¿Te propongo un par de huecos para esta semana?']] },
+      { n: 'Javier R. · Construcciones Vinaròs', s: 'open', t: '19:22', m: [
+        ['c', `Nos interesa ${b.n}, pero no sabemos si encaja con nuestro caso`],
+        ['a', 'Lo habitual es empezar por una llamada corta para verlo. Si no encaja, te lo decimos y te orientamos igual.'],
+        ['c', 'Perfecto, el jueves por la mañana nos viene bien'],
+        ['a', 'Apuntado: jueves a las 10:00. Te envío la confirmación al correo con el enlace de la videollamada.']] },
+      { n: 'Lucía P.', s: 'open', t: '21:10', m: [
+        ['a', `Hola Lucía, dejaste a medias la solicitud de presupuesto de ${c.n}. ¿Quieres que la recuperemos?`],
+        ['c', 'Sí, se me cruzó una reunión. ¿Qué os falta?'],
+        ['a', 'Solo el número de empleados y la fecha en la que querríais empezar. Con eso te lo preparo hoy mismo.']] },
+      { n: 'Ayuntamiento de Peñíscola', s: 'human', t: '12:40', m: [
+        ['c', 'Necesitamos la propuesta en formato de licitación pública'],
+        ['a', 'La contratación pública tiene sus propios requisitos de documentación. Lo paso a una persona del equipo para prepararlo bien.'],
+        ['n', 'Conversación en manos del equipo']] },
+      { n: 'Anna V.', s: 'human', t: '10:05', m: [
+        ['c', 'El informe que nos entregasteis tiene un dato que no cuadra'],
+        ['a', 'Gracias por avisar. Esto lo revisa directamente la persona que llevó el proyecto; te contacta hoy mismo.'],
+        ['n', 'Conversación en manos del equipo']] },
+      { n: 'David R.', s: 'closed', t: 'Ayer', m: [
+        ['c', '¿En qué punto está nuestro proyecto?'],
+        ['a', 'En la segunda fase, con la entrega prevista para el viernes. Te paso el resumen de avances al correo.'],
+        ['c', 'Genial, gracias']] }];
     return [
       { n: 'Marta G.', s: 'open', t: '23:47', m: [
         ['c', `Hola, ¿tenéis el ${a.n} en talla ${talla(a)}?`],
@@ -1555,16 +1598,18 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
     { n: 'David R.', s: 'closed', t: 'Ayer', m: [['c', '¿Cuánto tarda el envío?'], ['a', 'Entre 24 y 48 horas. ¿Quieres que te deje el pedido listo?'], ['c', 'Vale, gracias']] }];
 
   // Carritos recuperados, tickets y base de conocimiento, también con el catálogo del cliente
-  const ROWS = REAL ? [
+  const ROWS = SERVP ? ROWS_SERV() : REAL ? [
     ['Laia S.',  px(2).n,                              'Pagado',          'open',   px(2).p],
     ['Pau R.',   px(1).n + ' · talla ' + talla(px(1)), 'Respondió',       'human',  px(1).p],
     ['Nuria C.', px(0).n + ' · 2 uds',                 'Pagado',          'open',   px(0).p * 2],
     ['Eric T.',  px(3).n,                              'Mensaje enviado', 'closed', px(3).p]
   ] : null;
 
+  const TK_SERV = [['Presupuesto para licitación pública', 'Ayuntamiento de Peñíscola', 'Alta', 0], ['Dato a revisar en un informe entregado', 'Anna V.', 'Alta', 0], ['Propuesta para 20 empleados', 'Grupo Alabe', 'Alta', 1], ['Factura con datos de empresa', 'Javier R.', 'Media', 1], ['Reunión de arranque por videollamada', 'Lucía P.', 'Media', 0], ['Consulta sobre plazos de entrega', 'Carlos M.', 'Baja', 2]];
   const TK_REAL = [['Cambio de talla de un pedido online', 'Marta G.', 'Alta', 0], ['Pedido de 20 unidades para una empresa', 'Hotel Mar Blau', 'Alta', 0], ['Prenda recibida con una costura abierta', 'Anna V.', 'Alta', 1], ['Factura con NIF de empresa', 'Jordi P.', 'Media', 1], ['Reserva para recoger en ' + TDA2, 'Laia S.', 'Media', 0], ['Consulta de composición y lavado', 'Carlos M.', 'Baja', 2]];
   const TK_DEF = [['Pedido al por mayor · 24 unidades', 'Restaurante La Barca', 'Alta', 0], ['Producto dañado en el envío', 'Anna V.', 'Alta', 1], ['Factura con datos de empresa', 'Jordi P.', 'Media', 0], ['Solicitud de demostración para un equipo', 'Hotel Mar', 'Media', 1], ['Cambio de dirección de envío', 'David R.', 'Baja', 2], ['Duda sobre materiales', 'Carlos M.', 'Baja', 2]];
 
+  const DC_SERV = [['Catálogo de servicios de ' + marca, 'Alcance y tarifas', 'Indexado'], ['Metodología y fases de proyecto', 'PDF', 'Indexado'], ['Condiciones de contratación', 'Word', 'Indexado'], ['Casos y referencias de clientes', 'PDF', 'Indexado'], ['Preguntas frecuentes', 'Word', 'Indexado']];
   const DC_REAL = [['Catálogo con precios y tallas de ' + marca, 'Sincronizado con el TPV', 'Indexado'], ['Guía de tallas y equivalencias', 'PDF', 'Indexado'], ['Política de envíos, cambios y devoluciones', 'Word', 'Indexado'], ['Tiendas físicas, direcciones y horarios', 'Word', 'Indexado'], ['Preguntas frecuentes de clientes', 'PDF', 'Indexado']];
   const DC_DEF = [['Catálogo y fichas de producto', 'PDF', 'Indexado'], ['Política de envíos y devoluciones', 'Word', 'Indexado'], ['Preguntas frecuentes de clientes', 'Word', 'Indexado'], ['Guía de tallas y materiales', 'PDF', 'Indexado'], ['Relato de la marca ' + marca, 'PDF', 'Indexado']];
   const K = REAL ? K_REAL : K_DEF;
@@ -1578,7 +1623,7 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
       <div class="card2"><h3 class="font-bold mb-3">Conversaciones por hora del día</h3><div class="flex items-end gap-1 h-40">${HR.map((v, h) => `<i class="flex-1 rounded-t ${h < 9 || h >= 21 ? 'nt' : 'dy'}" style="height:${v * 2.6}px" title="${h}h: ${v}"></i>`).join('')}</div><div class="flex justify-between muted text-[11px] mt-1"><span>00h</span><span>06h</span><span>12h</span><span>18h</span><span>23h</span></div><p class="muted text-xs mt-2">En naranja: con la tienda cerrada. Aquí es donde el asistente trabaja solo.</p></div>
       <div class="card2"><h3 class="font-bold mb-3">Del mensaje a la venta</h3>${FN.map(f => `<div class="mb-2 flex items-center gap-2"><div class="bg-p rounded px-3 py-1.5 text-xs whitespace-nowrap overflow-hidden" style="width:${f[1]}%;flex:none">${f[1] >= 45 ? f[0] + ' · ' + f[1] + ' %' : '&nbsp;'}</div>${f[1] < 45 ? `<span class="text-xs whitespace-nowrap">${f[0]} · ${f[1]} %</span>` : ''}</div>`).join('')}<p class="muted text-xs mt-3">Cifras de ejemplo, no son resultados reales.</p></div>
     </div>
-    <div class="card2 overflow-x-auto"><h3 class="font-bold mb-3">Carritos recuperados</h3><table class="w-full text-sm min-w-[460px]"><thead class="muted text-xs text-left"><tr><th class="py-2">Cliente</th><th>Producto</th><th>Importe</th><th>Estado</th></tr></thead><tbody>${rows.map(x => `<tr class="border-t line"><td class="py-2.5">${x[0]}</td><td>${x[1]}</td><td>${eu(x[4])}</td><td>${tg(x[3], x[2])}</td></tr>`).join('')}</tbody></table></div>`;
+    <div class="card2 overflow-x-auto"><h3 class="font-bold mb-3">${SERVP ? 'Presupuestos en marcha' : 'Carritos recuperados'}</h3><table class="w-full text-sm min-w-[460px]"><thead class="muted text-xs text-left"><tr><th class="py-2">Cliente</th><th>Producto</th><th>Importe</th><th>Estado</th></tr></thead><tbody>${rows.map(x => `<tr class="border-t line"><td class="py-2.5">${x[0]}</td><td>${x[1]}</td><td>${eu(x[4])}</td><td>${tg(x[3], x[2])}</td></tr>`).join('')}</tbody></table></div>`;
   }
   $('#rg').addEventListener('change', res);
 
@@ -1596,14 +1641,14 @@ const DEFAULTS = {marca:'Tu Tienda',producto:'Sneakers Urban Pro',precio:'1450',
     <div class="p-3 border-t line">${c.s === 'human' ? '<div class="flex gap-2"><input id="rp" class="inp" placeholder="Escribe como tu equipo…"><button data-a="send:" class="btn-p rounded-full px-5 text-sm font-bold">Enviar</button></div>' : `<small class="muted">${c.s === 'open' ? 'El asistente está atendiendo esta conversación.' : 'Conversación cerrada.'}</small>`}</div>`;
     const ms = $('#ms'); ms.scrollTop = ms.scrollHeight;
   }
-  let TK = (REAL ? TK_REAL : TK_DEF).map(t => t.slice());
+  let TK = (SERVP ? TK_SERV : REAL ? TK_REAL : TK_DEF).map(t => t.slice());
   const RL = ['Cuando el cliente pide hablar con una persona', 'Pedidos al por mayor o de más de 10 unidades', 'Quejas, devoluciones o producto dañado', 'Cuando el asistente no está seguro de la respuesta', 'Pagos con problemas o facturación especial'];
   function tk(first) {
     const CL = ['Nuevo', 'En curso', 'Resuelto'];
     body.innerHTML = `<div class="grid md:grid-cols-3 gap-4">${CL.map((n, i) => `<div class="card2 !p-3 min-h-[12rem]"><h4 class="font-bold px-1 pb-3">${n} (${TK.filter(t => t[3] === i).length})</h4>${TK.map((t, j) => t[3] === i ? `<div class="surf border line rounded-xl p-3 mb-2 text-sm"><b>${t[0]}</b><small class="muted block my-1">${t[1]}</small>${tg(t[2] === 'Alta' ? 'alta' : 'closed', t[2])}${i < 2 ? `<button data-a="mv:${j}" class="glass rounded-full px-3 py-1 text-xs font-bold float-right">Mover →</button>` : ''}</div>` : '').join('')}</div>`).join('')}</div>
     <div class="card2 mt-4"><h3 class="font-bold mb-2">Cuándo pasa el asistente a una persona</h3>${RL.map(r => `<label class="flex justify-between items-center py-2.5 border-b line text-sm last:border-0"><span>${r}</span><input type="checkbox" checked class="w-5 h-5" style="accent-color:var(--primary-color)"></label>`).join('')}</div>`;
   }
-  let DC = (REAL ? DC_REAL : DC_DEF).map(d => d.slice());
+  let DC = (SERVP ? DC_SERV : REAL ? DC_REAL : DC_DEF).map(d => d.slice());
   function kb() {
     body.innerHTML = `<div class="grid md:grid-cols-[1fr_1.2fr] gap-4"><div class="card2"><h3 class="font-bold mb-3">Subir conocimiento</h3><label class="block border-2 border-dashed rounded-2xl p-8 text-center cursor-pointer border-p"><b class="block text-lg">Arrastra o elige un archivo</b><span class="muted text-sm">PDF, Word, Excel o texto. El asistente lo aprende en minutos.</span><input type="file" id="fi" hidden></label><p class="muted text-xs mt-3">En esta demo el archivo no sale de tu navegador.</p></div>
     <div class="card2"><h3 class="font-bold mb-3">Lo que el asistente sabe hoy</h3><table class="w-full text-sm"><tbody>${DC.map((d, i) => `<tr class="border-t line"><td class="py-2.5"><b>${d[0]}</b><br><small class="muted">${d[1]}</small></td><td>${d[2] === 'Indexado' ? tg('open', 'Indexado') : `<div class="h-1.5 rounded bg-white/10 overflow-hidden"><i class="block h-full dy" style="width:${d[2]}%"></i></div>`}</td><td class="text-right"><button data-a="rm:${i}" class="glass rounded-full px-3 py-1 text-xs font-bold">Quitar</button></td></tr>`).join('')}</tbody></table></div></div>`;
@@ -2117,12 +2162,12 @@ window.DMX = (() => {
 <!-- ════════════ MINI-CMS "APARTADOS PUNTUALES" (solo visible desde el panel de personalización) ════════════ -->
 <div id="csModal" role="dialog" aria-modal="true" aria-label="Apartados puntuales"><div id="csBox">
   <div class="flex items-center justify-between px-5 h-16 border-b border-stone-200 flex-none">
-    <div><p class="font-extrabold text-base leading-tight">Apartados puntuales</p><p class="text-xs text-stone-500">Personalización avanzada de la tienda de este cliente</p></div>
+    <div><p class="font-extrabold text-base leading-tight">Apartados puntuales</p><p class="text-xs text-stone-500" id="csSub">Personalización avanzada de la tienda de este cliente</p></div>
     <button type="button" id="csX" class="p-2 rounded-full hover:bg-stone-100 text-xl leading-none" aria-label="Cerrar">&#10005;</button>
   </div>
   <div id="csBody" class="flex-1 overflow-y-auto px-5 py-5 space-y-4 bg-white"></div>
   <div class="flex-none border-t border-stone-200 px-5 py-3 flex flex-wrap items-center gap-2 bg-white">
-    <label class="flex items-center gap-2 text-sm font-semibold mr-auto"><input type="checkbox" id="csOn" class="w-4 h-4"> Activar tienda personalizada para este cliente</label>
+    <label class="flex items-center gap-2 text-sm font-semibold mr-auto"><input type="checkbox" id="csOn" class="w-4 h-4"> <span id="csOnTxt">Activar tienda personalizada para este cliente</span></label>
     <button type="button" id="csCancel" class="rounded-full border border-stone-300 px-5 py-2.5 font-bold text-sm">Cancelar</button>
     <button type="button" id="csOk" class="rounded-full bg-black text-white px-5 py-2.5 font-bold text-sm">Guardar apartados</button>
   </div>
@@ -2133,31 +2178,49 @@ window.CSX = (() => {
   const $ = s => document.querySelector(s);
   const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const CATS = ['Mujer', 'Hombre', 'Calzado', 'Complementos'];
+  const AREAS = ['Consultoría', 'Implantación', 'Formación', 'Soporte'];
+  const esServ = () => st.kind === 'servicios';
+  // Cada tipo de demo nombra sus cosas a su manera
+  const VOC = {
+    tienda: { cat: 'Productos', uno: 'Producto', add: '+ Añadir producto', vacio: 'Todavía no hay productos. Añade al menos uno para activar la tienda.',
+      nombre: 'Nombre comercial (sin códigos de TPV)', nombrePh: 'Vestido midi plisado', catLbl: 'Categoría', opts: CATS,
+      precio: 'Precio (€)', precioPh: '49,95', sedes: 'Tiendas físicas', sedeUno: 'Tienda', sedeAdd: '+ Añadir tienda física', sedePh: 'Bijoux Vinaròs',
+      marcaPh: 'Bijoux Moda', eslPh: 'Moda contemporánea desde 1998', razonPh: 'Bijoux Moda, S.L.',
+      quickPh: 'Hombre, Mujer, Jack &amp; Jones, Vero Moda', topbar: 'Envío 24/48h · 5 tiendas físicas: Peñíscola, Alcossebre, Vinaròs, Castellón y Monzón' },
+    servicios: { cat: 'Servicios', uno: 'Servicio', add: '+ Añadir servicio', vacio: 'Todavía no hay servicios. Añade al menos uno para activar la web.',
+      nombre: 'Nombre del servicio', nombrePh: 'Auditoría de seguridad', catLbl: 'Área', opts: AREAS,
+      precio: 'Precio desde (€, opcional)', precioPh: '1.200', sedes: 'Oficinas y sedes', sedeUno: 'Oficina', sedeAdd: '+ Añadir oficina', sedePh: 'Oficina de Madrid',
+      marcaPh: 'AITT Soluciones', eslPh: 'Acompañamos a tu equipo de principio a fin', razonPh: 'AITT Soluciones, S.L.',
+      quickPh: 'Consultoría, Formación, Soporte, Auditoría', topbar: 'Presupuesto en 24/48 h · Equipo propio, sin subcontratas' }
+  };
+  const V = () => VOC[esServ() ? 'servicios' : 'tienda'];
 
   // ── Listas repetibles: una sola plantilla para slides, productos, tiendas y reseñas ──
-  const LISTS = {
+  const buildLists = () => ({
     slides: { one: 'Portada', add: '+ Añadir otra portada', min: 2, empty: '',
       f: [{ k: 'img', l: '1 · URL de imagen', p: 'https://…', full: 1 },
-          { k: 'eyebrow', l: '2 · Etiqueta superior', p: 'BIJOUX MODA' },
-          { k: 'title', l: '3 · Título principal', p: 'Mujer' },
-          { k: 'subtitle', l: '4 · Subtítulo', p: 'Colección 2026' },
-          { k: 'cta', l: '5 · Texto del botón', p: 'Ver colección Mujer' },
-          { k: 'goCat', l: '6 · Categoría destino del botón', t: 'select', o: ['Todo'].concat(CATS) }],
+          { k: 'eyebrow', l: '2 · Etiqueta superior', p: esServ() ? 'AITT' : 'BIJOUX MODA' },
+          { k: 'title', l: '3 · Título principal', p: esServ() ? 'Soluciones que funcionan' : 'Mujer' },
+          { k: 'subtitle', l: '4 · Subtítulo', p: esServ() ? 'Acompañamos a tu equipo de principio a fin' : 'Colección 2026' },
+          { k: 'cta', l: '5 · Texto del botón', p: esServ() ? 'Ver servicios' : 'Ver colección Mujer' },
+          { k: 'goCat', l: '6 · ' + (esServ() ? 'Área destino del botón' : 'Categoría destino del botón'), t: 'select', o: ['Todo'].concat(V().opts) }],
       blank: { img: '', eyebrow: '', title: '', subtitle: '', cta: '', goCat: 'Todo' } },
-    products: { one: 'Producto', add: '+ Añadir producto', empty: 'Todavía no hay productos. Añade al menos uno para activar la tienda personalizada.',
+    products: { one: V().uno, add: V().add, empty: V().vacio,
       f: [{ k: 'img', l: 'URL de la imagen', p: 'https://…', full: 1 },
-          { k: 'name', l: 'Nombre comercial (sin códigos de TPV)', p: 'Vestido midi plisado' },
-          { k: 'cat', l: 'Categoría', t: 'select', o: CATS },
-          { k: 'price', l: 'Precio (€)', p: '49,95' },
-          { k: 'sizes', l: 'Tallas (separadas por comas)', p: 'XS, S, M, L, XL' },
-          { k: 'desc', l: 'Descripción breve', t: 'area', p: 'Tejido fluido, corte midi y cintura elástica.', full: 1 },
+          { k: 'name', l: V().nombre, p: V().nombrePh },
+          { k: 'cat', l: V().catLbl, t: 'select', o: V().opts },
+          { k: 'price', l: V().precio, p: V().precioPh },
+          esServ()
+            ? { k: 'bullets', l: 'Qué incluye (separado por comas)', p: 'Diagnóstico inicial, Plan de acción, Informe final', full: 1 }
+            : { k: 'sizes', l: 'Tallas (separadas por comas)', p: 'XS, S, M, L, XL' },
+          { k: 'desc', l: 'Descripción breve', t: 'area', p: esServ() ? 'Revisamos tu situación actual y te entregamos un plan priorizado.' : 'Tejido fluido, corte midi y cintura elástica.', full: 1 },
           { k: 'imgs', l: 'Más fotos para la ficha (una URL por línea)', t: 'area', p: 'https://…', full: 1 }],
-      blank: { img: '', name: '', cat: 'Mujer', price: '', sizes: 'XS, S, M, L, XL', desc: '', imgs: '' } },
-    stores: { one: 'Tienda', add: '+ Añadir tienda física', empty: 'Sin tiendas: se usará la dirección del apartado de contacto.',
-      f: [{ k: 'name', l: 'Nombre de la tienda', p: 'Bijoux Vinaròs' },
+      blank: { img: '', name: '', cat: V().opts[0], price: '', sizes: esServ() ? '' : 'XS, S, M, L, XL', bullets: '', desc: '', imgs: '' } },
+    stores: { one: V().sedeUno, add: V().sedeAdd, empty: 'Sin ' + V().sedes.toLowerCase() + ': se usará la dirección del apartado de contacto.',
+      f: [{ k: 'name', l: 'Nombre', p: V().sedePh },
           { k: 'phone', l: 'Teléfono', p: '+34 964 00 00 00' },
           { k: 'address', l: 'Dirección', p: 'C/ Ricardo Santos 7, 12500 Vinaròs', full: 1 },
-          { k: 'hours', l: 'Horario', p: 'L-S 10:00–13:30 y 17:00–20:30' },
+          { k: 'hours', l: 'Horario', p: 'L-V 9:00–18:00' },
           { k: 'maps', l: 'Enlace de Google Maps', p: 'https://maps.app.goo.gl/…' }],
       blank: { name: '', address: '', phone: '', hours: '', maps: '' } },
     posts: { one: 'Artículo', add: '+ Añadir artículo', empty: 'Sin artículos propios: el blog muestra cuatro ejemplos listos para enseñar.',
@@ -2165,19 +2228,20 @@ window.CSX = (() => {
           { k: 'tag', l: 'Categoría', p: 'Guía' },
           { k: 'date', l: 'Fecha', p: '12 de diciembre de 2026' },
           { k: 'img', l: 'URL de la imagen de portada (opcional)', p: 'https://…', full: 1 },
-          { k: 'excerpt', l: 'Entradilla (resumen corto)', t: 'area', p: 'Tres comprobaciones rápidas antes de añadir una prenda a la cesta.', full: 1 },
+          { k: 'excerpt', l: 'Entradilla (resumen corto)', t: 'area', p: 'Tres comprobaciones rápidas antes de empezar.', full: 1 },
           { k: 'body', l: 'Cuerpo del artículo (deja una línea en blanco entre párrafos; «## » para subtítulos y «- » para listas)', t: 'area', p: 'Primer párrafo…', full: 1 }],
       blank: { title: '', tag: 'Guía', date: '', img: '', excerpt: '', body: '' } },
     reviews: { one: 'Reseña', add: '+ Añadir reseña', empty: 'Sin reseñas propias: se mostrarán cuatro opiniones de ejemplo sobrias.',
       f: [{ k: 'name', l: 'Nombre', p: 'Marta G.' },
-          { k: 'city', l: 'Ciudad', p: 'Castellón' },
+          { k: 'city', l: esServ() ? 'Empresa o cargo' : 'Ciudad', p: esServ() ? 'Directora de operaciones' : 'Castellón' },
           { k: 'stars', l: 'Estrellas', t: 'select', o: ['5', '4', '3'] },
-          { k: 'text', l: 'Opinión', t: 'area', p: 'Pedí un jueves y el viernes lo tenía en casa.', full: 1 }],
+          { k: 'text', l: 'Opinión', t: 'area', p: 'Resolvieron en una semana lo que llevábamos meses arrastrando.', full: 1 }],
       blank: { name: '', city: '', stars: '5', text: '' } }
-  };
+  });
 
   const EMPTY = () => ({
     on: false,
+    kind: 'tienda',   // 'tienda' = e-commerce · 'servicios' = web informativa / de servicios
     brand: { name: '', tagline: '', logo: '', primary: '#18181B', secondary: '#F5F2ED' },
     hero: { img: '', title: 'Nueva Colección', subtitle: '', topbar: 'Envío 24/48h · 5 tiendas físicas: Peñíscola, Alcossebre, Vinaròs, Castellón y Monzón' },
     slides: [], products: [], stores: [], posts: [],
@@ -2188,6 +2252,7 @@ window.CSX = (() => {
     search: { quick: '' }
   });
   let st = EMPTY(), cb = null;
+  let LISTS = buildLists();
   const arr = k => k === 'reviews' ? st.reviews.items : st[k];
 
   const fld = (p, k, l, ph, t) => `<label class="block"><span class="cs-lb">${l}</span><input data-p="${p}" data-k="${k}" type="${t || 'text'}" placeholder="${E(ph)}" class="cs-in"></label>`;
@@ -2230,11 +2295,21 @@ window.CSX = (() => {
     </details>`;
 
   function paint() {
+    LISTS = buildLists();
     $('#csBody').innerHTML = `
+      <div class="cs-sec !bg-stone-900 !border-stone-900 text-white">
+        <p class="font-extrabold text-sm">Tipo de demo</p>
+        <p class="text-xs text-stone-300 mt-1">Decide qué secciones se muestran y cómo se llama todo. Puedes cambiarlo cuando quieras.</p>
+        <div class="grid sm:grid-cols-2 gap-2 mt-3">
+          <button type="button" data-kind="tienda" class="cs-kind">🛍️ Tienda online<span>Catálogo, cesta y pago</span></button>
+          <button type="button" data-kind="servicios" class="cs-kind">🏢 Web informativa<span>Servicios y solicitud de presupuesto</span></button>
+        </div>
+      </div>
+
       <details open class="cs-sec"><summary class="font-extrabold text-sm cursor-pointer">1 · Identidad de marca</summary>
         <div class="grid sm:grid-cols-2 gap-2.5 mt-3">
-          ${fld('brand', 'name', 'Nombre de la marca', 'Bijoux Moda')}
-          ${fld('brand', 'tagline', 'Eslogan / subtítulo', 'Moda contemporánea desde 1998')}
+          ${fld('brand', 'name', 'Nombre de la marca', V().marcaPh)}
+          ${fld('brand', 'tagline', 'Eslogan / subtítulo', V().eslPh)}
           <label class="block sm:col-span-2"><span class="cs-lb">URL del logo</span><input data-p="brand" data-k="logo" placeholder="https://…" class="cs-in"></label>
           ${col('brand', 'primary', 'Color primario (texto y botones)')}
           ${col('brand', 'secondary', 'Color secundario (fondos suaves)')}
@@ -2244,10 +2319,10 @@ window.CSX = (() => {
       </details>
 
       ${listBlock('slides', 2, 'Portadas (Hero Slider)', '<p class="text-xs text-stone-500 mt-2">Rellena la <b>Portada 1</b> para una portada fija. Si rellenas también la <b>Portada 2</b>, el inicio alterna entre ambas cada 5 segundos, con flechas y puntos. Una portada cuenta si tiene imagen o título.</p>')}
-      ${listBlock('products', 3, 'Catálogo de productos', `<label class="block mt-3"><span class="cs-lb">Accesos rápidos del buscador (separados por comas)</span><input data-p="search" data-k="quick" placeholder="Hombre, Mujer, Jack &amp; Jones, Vero Moda" class="cs-in"></label><p class="text-xs text-stone-500 mt-1">Si lo dejas vacío se generan solos con las categorías y un tramo de precio.</p>`)}
-      ${listBlock('stores', 4, 'Tiendas físicas')}
+      ${listBlock('products', 3, 'Catálogo de ' + V().cat.toLowerCase(), `<label class="block mt-3"><span class="cs-lb">Accesos rápidos del buscador (separados por comas)</span><input data-p="search" data-k="quick" placeholder="${V().quickPh}" class="cs-in"></label><p class="text-xs text-stone-500 mt-1">Si lo dejas vacío se generan solos con las categorías y un tramo de precio.</p>`)}
+      ${listBlock('stores', 4, V().sedes)}
       ${listBlock('posts', 5, 'Blog (artículos)', '<p class="text-xs text-stone-500 mt-2">Si no escribes ninguno, el blog muestra cuatro artículos de ejemplo con el nombre de la marca. En cuanto añadas uno, se publican solo los tuyos.</p>')}
-      ${listBlock('reviews', 6, 'Reseñas de clientes', `<div class="mt-3 max-w-[12rem]">${fld('reviews', 'avg', 'Valoración media', '4,8')}</div>`)}
+      ${listBlock('reviews', 6, esServ() ? 'Opiniones de clientes' : 'Reseñas de clientes', `<div class="mt-3 max-w-[12rem]">${fld('reviews', 'avg', 'Valoración media', '4,8')}</div>`)}
 
       <details class="cs-sec"><summary class="font-extrabold text-sm cursor-pointer">7 · Contacto y redes</summary>
         <div class="grid sm:grid-cols-2 gap-2.5 mt-3">
@@ -2259,19 +2334,38 @@ window.CSX = (() => {
         </div>
       </details>
 
-      <details class="cs-sec"><summary class="font-extrabold text-sm cursor-pointer">8 · Sincronización con TPV</summary>
-        <label class="flex items-center gap-2 text-sm font-semibold mt-3"><input type="checkbox" data-p="tpv" data-k="on" class="w-4 h-4"> Mostrar el aviso de stock sincronizado en la ficha de producto</label>
-        <label class="block mt-2.5"><span class="cs-lb">Texto del aviso</span><input data-p="tpv" data-k="text" class="cs-in"></label>
+      <details class="cs-sec"><summary class="font-extrabold text-sm cursor-pointer">8 · ${esServ() ? 'Sello de confianza' : 'Sincronización con TPV'}</summary>
+        <label class="flex items-center gap-2 text-sm font-semibold mt-3"><input type="checkbox" data-p="tpv" data-k="on" class="w-4 h-4"> Mostrar el sello en la ficha de ${esServ() ? 'servicio' : 'producto'}</label>
+        <label class="block mt-2.5"><span class="cs-lb">Texto del sello</span><input data-p="tpv" data-k="text" class="cs-in" placeholder="${esServ() ? 'Equipo propio certificado · sin subcontratas' : 'Stock sincronizado en tiempo real con TPV de tienda física'}"></label>
+        ${esServ() ? '<p class="text-xs text-stone-500 mt-2">Por ejemplo: «Equipo certificado» o «Respuesta garantizada en menos de 24 h».</p>' : ''}
       </details>
 
       <details class="cs-sec"><summary class="font-extrabold text-sm cursor-pointer">9 · Datos para los textos legales</summary>
         <p class="text-xs text-stone-500 mt-2">Con estos datos se rellenan el Aviso Legal, la Política de Privacidad, la de Cookies y las Condiciones de compra del pie. Si los dejas vacíos se usa el nombre de la marca.</p>
         <div class="grid sm:grid-cols-2 gap-2.5 mt-3">
-          ${fld('legal', 'company', 'Razón social', 'Bijoux Moda, S.L.')}
+          ${fld('legal', 'company', 'Razón social', V().razonPh)}
           ${fld('legal', 'nif', 'NIF / CIF', 'B12345678')}
         </div>
       </details>`;
 
+    const quien = esServ() ? 'web de servicios' : 'tienda';
+    $('#csSub').textContent = 'Personalización avanzada de la ' + quien + ' de este cliente';
+    $('#csOnTxt').textContent = 'Activar ' + quien + ' personalizada para este cliente';
+    $('#csBody').querySelectorAll('[data-kind]').forEach(b => {
+      b.setAttribute('aria-pressed', String(b.dataset.kind === st.kind));
+      b.addEventListener('click', () => {
+        if (b.dataset.kind === st.kind) return;
+        st.kind = b.dataset.kind;
+        // Las categorías de ejemplo del otro tipo no valen aquí: se reasignan a la primera del nuevo
+        const ok = V().opts;
+        st.products.forEach(x => { if (!ok.includes(x.cat)) x.cat = ok[0]; });
+        st.slides.forEach(s => { if (s.goCat !== 'Todo' && !ok.includes(s.goCat)) s.goCat = 'Todo'; });
+        st.hero = st.hero || {};
+        const tb = String(st.hero.topbar || '').trim();
+        if (!tb || tb === VOC.tienda.topbar || tb === VOC.servicios.topbar) st.hero.topbar = V().topbar;
+        paint();
+      });
+    });
     $('#csBody').querySelectorAll('[data-p]').forEach(el => {
       const src = el.dataset.p === 'reviews' ? st.reviews : (st[el.dataset.p] = st[el.dataset.p] || {});
       const v = src[el.dataset.k];
@@ -2325,6 +2419,7 @@ window.CSX = (() => {
     const list = (v, blank) => Array.isArray(v) ? v.map(x => Object.assign({}, blank, x)) : [];
     st = initial && typeof initial === 'object' ? {
       on: !!initial.on,
+      kind: initial.kind === 'servicios' ? 'servicios' : 'tienda',
       brand: Object.assign(base.brand, initial.brand),
       hero: Object.assign(base.hero, initial.hero),
       slides: list(initial.slides, LISTS.slides.blank),   // se rellena hasta el mínimo justo debajo
@@ -2364,7 +2459,7 @@ window.CSX = (() => {
       st.posts = st.posts.filter(a => (a.title || '').trim());
       st.reviews.items = st.reviews.items.filter(r => (r.text || '').trim());
       st.on = $('#csOn').checked && st.products.length > 0;
-      if ($('#csOn').checked && !st.products.length) alert('Añade al menos un producto para activar la tienda personalizada.');
+      if ($('#csOn').checked && !st.products.length) alert('Añade al menos un ' + V().uno.toLowerCase() + ' para activar la demo personalizada.');
       if (cb) cb(JSON.parse(JSON.stringify(st)));
       close();
     });
@@ -2390,7 +2485,6 @@ window.CSX = (() => {
   const H = Object.assign({ img: '', title: 'Nueva Colección', subtitle: '', topbar: '' }, CS.hero);
   const C = Object.assign({ whatsapp: '', phone: '', email: '', address: '', instagram: '' }, CS.contact);
   Object.keys(C).forEach(k => { C[k] = String(C[k] == null ? '' : C[k]).trim(); });
-  const TPV = Object.assign({ on: true, text: 'Stock sincronizado en tiempo real con TPV de tienda física' }, CS.tpv);
   const LG = Object.assign({ company: '', nif: '' }, CS.legal);
   const HEX = (v, d) => /^#?[0-9a-f]{6}$/i.test(String(v || '').trim()) ? '#' + String(v).trim().replace('#', '') : d;
   const ink = B.primary = HEX(B.primary, '#18181B');
@@ -2406,10 +2500,63 @@ window.CSX = (() => {
     if (i.src !== PH) i.src = PH;
   }, true);
 
+  // ---------- Tipo de demo: tienda online o web de servicios ----------
+  const SERV = CS.kind === 'servicios';
+  const TPV_T = 'Stock sincronizado en tiempo real con TPV de tienda física';
+  const TPV_S = 'Equipo propio certificado · sin subcontratas';
+  const TPV = Object.assign({ on: true, text: SERV ? TPV_S : TPV_T }, CS.tpv);
+  let tpvTxt = String(TPV.text || '').trim();
+  if (SERV && (!tpvTxt || tpvTxt === TPV_T)) tpvTxt = TPV_S;
+  if (!SERV && !tpvTxt) tpvTxt = TPV_T;
+
+  const TX = SERV ? {
+    nav: 'Servicios', ruta: 'servicios', ficha: 'servicio',
+    benef: ['Equipo propio, sin subcontratas', 'Presupuesto en 24/48 h', 'Acompañamiento de principio a fin', 'Atención por WhatsApp'],
+    destH: 'Servicios destacados', destA: 'Ver todos los servicios',
+    listaH: 'Nuestros servicios', listaP: 'Lo que hacemos y cómo podemos ayudarte.',
+    unidad: ['servicio', 'servicios'], verCta: 'Ver servicio',
+    sedesH: 'Trabajamos cerca de ti',
+    sedesP: 'Atendemos online y desde nuestras oficinas. Cuéntanos tu caso y te decimos en 24/48 h cómo lo abordaríamos y qué coste tiene.',
+    sedesDL: [['Respuesta', 'Presupuesto en 24/48 h'], ['Alcance', 'Cerrado por escrito antes de empezar'], ['Equipo', 'Personas con nombre y apellidos'], ['Seguimiento', 'Un interlocutor único']],
+    sedesLista: 'Nuestras oficinas', sedesCorto: 'Dónde estamos',
+    ctaPpal: 'Solicitar presupuesto', ctaWa: 'Preguntar por WhatsApp',
+    otrosH: 'Otros servicios que te pueden encajar',
+    contactoP: '¿Tienes un proyecto en mente o una duda concreta? Escríbenos y te respondemos el mismo día laborable.',
+    buscar: 'Buscar servicios, áreas…', buscarVacio: 'No encontramos servicios para',
+    incluye: 'Qué incluye', desde: 'desde',
+    acc: [['Cómo empezamos', 'Primero escuchamos. Una llamada de 30 minutos nos basta para entender el caso, y a partir de ahí te enviamos una propuesta con alcance, plazos y precio cerrado. Sin compromiso y sin letra pequeña.'],
+          ['Plazos y seguimiento', 'Cada proyecto tiene un calendario acordado por escrito y un interlocutor único. Recibes avances periódicos y sabes en todo momento en qué punto está el trabajo.'],
+          ['Facturación y condiciones', 'Trabajamos con presupuesto cerrado y factura con todos los datos fiscales. Si el alcance cambia por el camino, se acuerda antes de ejecutarlo, nunca después.']],
+    legalCompra: 'Condiciones de Contratación',
+    footerP: 'Servicios profesionales con un interlocutor único y presupuesto cerrado.'
+  } : {
+    nav: 'Tienda', ruta: 'tienda', ficha: 'producto',
+    benef: ['Envío en 24/48 h', 'Devolución en tienda u online', 'Pago 100% seguro', 'Atención por WhatsApp'],
+    destH: 'Selección destacada', destA: 'Ver toda la colección',
+    listaH: 'La colección', listaP: 'Todas las piezas disponibles ahora mismo, con stock sincronizado con nuestras tiendas.',
+    unidad: ['pieza', 'piezas'], verCta: 'Ver producto',
+    sedesH: 'Compra online, pruébatelo en tienda',
+    sedesP: 'El stock de la web está sincronizado con el TPV de nuestras tiendas: lo que ves disponible, está disponible.',
+    sedesDL: [['Envío', '24/48 h a toda España'], ['Devoluciones', 'En tienda física u online'], ['Pago', 'Bizum, tarjeta y PayPal'], ['Atención', 'Asesoramiento de tallas por WhatsApp']],
+    sedesLista: 'Nuestras tiendas', sedesCorto: 'Dónde encontrarnos',
+    ctaPpal: 'Añadir al carrito', ctaWa: 'Consultar talla por WhatsApp',
+    otrosH: 'También te puede interesar',
+    contactoP: '¿Dudas con una talla, un cambio o un pedido? Escríbenos y te contestamos el mismo día laborable.',
+    buscar: 'Buscar prendas, tallas, marcas…', buscarVacio: 'No encontramos prendas para',
+    incluye: 'Qué incluye', desde: 'desde',
+    acc: [['Envío en 24/48 h', 'Preparamos el pedido el mismo día laborable si lo confirmas antes del cierre. La entrega en península tarda entre 24 y 48 horas, con seguimiento por WhatsApp hasta tu puerta. El envío es gratuito a partir de 30 €; en Baleares, Canarias, Ceuta y Melilla el plazo puede ampliarse.'],
+          ['Cambios y devoluciones en tienda física u online', 'Dispones de 14 días naturales para desistir de la compra y de 30 días para cambios, en cualquiera de nuestras tiendas presentando el justificante del pedido, o por mensajería desde casa. El reembolso se devuelve por el mismo medio de pago.'],
+          ['Pago 100% seguro (Bizum, tarjeta, PayPal)', 'Aceptamos Bizum, tarjeta Visa y Mastercard, Apple Pay, Google Pay y PayPal. El cobro se realiza sobre conexión cifrada y con la verificación de tu banco: los datos de la tarjeta los trata la pasarela, nunca se guardan en la tienda. No pedimos DNI para comprar como invitado.']],
+    legalCompra: 'Condiciones de Compra, Envíos y Devoluciones',
+    footerP: 'Moda y complementos. Compra online y recoge o cambia en cualquiera de nuestras tiendas.'
+  };
+
   // ---------- Precios y nombres limpios ----------
   const NF = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
   const num = s => { const m = String(s == null ? '' : s).replace(/[^\d.,-]/g, '').replace(/\.(?=\d{3}\b)/g, '').replace(',', '.'); const n = parseFloat(m); return isFinite(n) ? n : 0; };
-  const eur = n => NF.format(n);
+  const NF0 = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0, useGrouping: 'always' });
+  // En servicios los importes son de referencia: «desde 1.200 €» se lee mejor que «1.200,00 €»
+  const eur = n => (SERV && n % 1 === 0) ? NF0.format(n) : NF.format(n);
   const STOP = new Set(['de', 'del', 'la', 'las', 'el', 'los', 'un', 'una', 'y', 'o', 'u', 'con', 'sin', 'en', 'para', 'por', 'a', 'al', 'sobre']);
   const nice = (w, i) => {
     if (w !== w.toUpperCase() || !/[A-ZÁÉÍÓÚÜÑ]/.test(w)) return w;
@@ -2436,6 +2583,7 @@ window.CSX = (() => {
     id: i, img: img(p.img), name: clean(p.name) || 'Producto ' + (i + 1), cat: p.cat || 'Mujer',
     price: num(p.price), sizes: String(p.sizes || '').split(/[,/|]+/).map(s => s.trim()).filter(Boolean),
     desc: String(p.desc || '').trim(),
+    bullets: String(p.bullets || '').split(/[,;\n]+/).map(s => s.trim()).filter(Boolean),
     gallery: [img(p.img)].concat(String(p.imgs || '').split(/[\n,;]+/).map(s => s.trim()).filter(u => /^https?:\/\//i.test(u))).filter((u, k, a) => a.indexOf(u) === k)
   })).filter(p => p.name);
   const CATS = [...new Set(P.map(p => p.cat))];
@@ -2494,6 +2642,7 @@ window.CSX = (() => {
   r.setProperty('--btn-color', ink); r.setProperty('--on-btn', '#FFFFFF');
   r.setProperty('--sand', sand);
   document.body.classList.add('bq');
+  if (SERV) document.body.classList.add('serv');
   const tm = document.querySelector('meta[name="theme-color"]'); if (tm) tm.content = '#FFFFFF';
   if (H.topbar) { $('#topbar').textContent = H.topbar; } else $('#topbar').remove();
 
@@ -2525,9 +2674,11 @@ window.CSX = (() => {
 
   // ════════ CABECERA: navegación por vistas, buscador y menú móvil ════════
   const nav = document.querySelector('header.hdr nav');
-  const VIEWS = [['inicio', 'Inicio'], ['tienda', 'Tienda'], ['blog', 'Blog'], ['contacto', 'Contacto']];
+  const VIEWS = [['inicio', 'Inicio'], ['tienda', TX.nav], ['blog', 'Blog'], ['contacto', 'Contacto']];
+  const RT = '#' + TX.ruta;            // #tienda o #servicios, según el tipo
+  const RF = '#' + TX.ficha + '-';     // #producto-N o #servicio-N
   nav.className = 'order-4 md:order-2 bq-nav';
-  nav.innerHTML = VIEWS.map(([k, l]) => `<a href="#${k}" data-v="${k}">${l}</a>`).join('')
+  nav.innerHTML = VIEWS.map(([k, l]) => `<a href="#${k === 'tienda' ? TX.ruta : k}" data-v="${k}">${l}</a>`).join('')
     + `<span class="bq-demo"><a href="#panel" data-nav="panel">Panel del asistente</a><a href="#flujo" data-nav="flujo">Cómo funciona</a></span>`;
 
   const hbar = document.querySelector('header.hdr .hbar');
@@ -2539,7 +2690,7 @@ window.CSX = (() => {
   const sBar = document.createElement('button');
   sBar.id = 'bqSBar'; sBar.type = 'button'; sBar.className = 'order-3 md:order-3 ml-auto';
   sBar.setAttribute('aria-label', 'Buscar prendas, tallas, marcas');
-  sBar.innerHTML = lupa + '<span>Buscar prendas, tallas, marcas\u2026</span><span class="bq-kbd" aria-hidden="true">/</span>';
+  sBar.innerHTML = lupa + '<span>' + E(TX.buscar) + '</span><span class="bq-kbd" aria-hidden="true">/</span>';
   const sBtn = document.createElement('button');
   sBtn.id = 'bqSBtn'; sBtn.type = 'button'; sBtn.className = 'bq-ico order-2 md:order-4 ml-auto'; sBtn.setAttribute('aria-label', 'Buscar productos');
   sBtn.innerHTML = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>';
@@ -2553,7 +2704,7 @@ window.CSX = (() => {
       <span class="bq-serif text-xl truncate pr-2">${E(B.name)}</span>
       <button type="button" id="bqDX" class="bq-ico" aria-label="Cerrar el menú">&#10005;</button></div>
     <nav class="flex-1 overflow-y-auto p-2" aria-label="Menú principal">
-      ${VIEWS.map(([k, l]) => `<a href="#${k}" data-v="${k}">${l}</a>`).join('')}
+      ${VIEWS.map(([k, l]) => `<a href="#${k === 'tienda' ? TX.ruta : k}" data-v="${k}">${l}</a>`).join('')}
       <p class="bq-dgrp">Demo del asistente</p>
       <a href="#panel">Panel del asistente</a><a href="#flujo">Cómo funciona</a>
     </nav>
@@ -2571,23 +2722,24 @@ window.CSX = (() => {
         <p class="bq-eyebrow" style="color:#8b857b">${E(p.cat)}</p>
         <h3 class="bq-ttl mt-1.5" title="${E(p.name)}">${E(p.name)}</h3>
         <div class="bq-meta pt-2">
-          <p class="font-semibold text-sm">${eur(p.price)}</p>
-          ${p.sizes.length ? `<p class="mt-1 text-xs" style="color:#8b857b">Tallas ${E(p.sizes.join(' · '))}</p>` : ''}
-          <button type="button" data-open="${p.id}" class="bq-btn bq-cta mt-3">Ver producto</button>
+          ${p.price ? `<p class="font-semibold text-sm">${SERV ? '<span class="font-normal text-xs" style="color:#8b857b">desde </span>' : ''}${eur(p.price)}</p>` : ''}
+          ${!SERV && p.sizes.length ? `<p class="mt-1 text-xs" style="color:#8b857b">Tallas ${E(p.sizes.join(' · '))}</p>` : ''}
+          ${SERV && p.bullets.length ? `<p class="mt-1 text-xs" style="color:#8b857b">${E(p.bullets.slice(0, 2).join(' · '))}</p>` : ''}
+          <button type="button" data-open="${p.id}" class="bq-btn bq-cta mt-3">${E(TX.verCta)}</button>
         </div>
       </div></article>`;
 
   const benefits = `<section aria-label="Garantías" class="border-y" style="border-color:var(--line2);background:var(--sand)">
       <div class="max-w-6xl mx-auto px-4 py-4 grid grid-cols-2 md:grid-cols-4 gap-3 text-xs md:text-sm font-semibold text-center">
-        <p>Envío en 24/48 h</p><p>Devolución en tienda u online</p><p>Pago 100% seguro</p><p>Atención por WhatsApp</p>
+        ${TX.benef.map(b => `<p>${E(b)}</p>`).join('')}
       </div></section>`;
 
   const storeBlock = () => !ST.length ? '' : `<section class="max-w-6xl mx-auto px-4 pb-16">
       <div class="rounded-2xl p-7 md:p-10" style="background:var(--sand)">
         <div class="md:flex md:items-end md:justify-between gap-6 mb-6">
-          <div><h2 class="bq-serif text-3xl md:text-4xl">Compra online, pruébatelo en tienda</h2>
-          <p class="mt-2 text-sm max-w-xl" style="color:#55514a">El stock de la web está sincronizado con el TPV de nuestras tiendas: lo que ves disponible, está disponible.</p></div>
-          ${waNum ? `<a href="${E(wa('Hola ' + B.name + ', tengo una consulta sobre la colección.'))}" target="_blank" rel="noopener" class="bq-btn !w-auto mt-4 md:mt-0 inline-block whitespace-nowrap">Escríbenos por WhatsApp</a>` : ''}
+          <div><h2 class="bq-serif text-3xl md:text-4xl">${E(TX.sedesH)}</h2>
+          <p class="mt-2 text-sm max-w-xl" style="color:#55514a">${E(TX.sedesP)}</p></div>
+          ${waNum ? `<a href="${E(wa('Hola ' + B.name + ', tengo una consulta.'))}" target="_blank" rel="noopener" class="bq-btn !w-auto mt-4 md:mt-0 inline-block whitespace-nowrap">Escríbenos por WhatsApp</a>` : ''}
         </div>
         <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
           ${ST.map(s => `<li class="bg-white rounded-xl p-4 border" style="border-color:var(--line2)">
@@ -2599,6 +2751,9 @@ window.CSX = (() => {
               ${s.maps ? `<a href="${E(s.maps)}" target="_blank" rel="noopener" class="underline">Cómo llegar</a>` : ''}
             </p></li>`).join('')}
         </ul>
+        <dl class="grid grid-cols-2 lg:grid-cols-4 gap-4 text-sm mt-6 pt-6 border-t" style="border-color:var(--line2)">
+          ${TX.sedesDL.map(d => `<div><dt class="bq-eyebrow" style="color:#8b857b">${E(d[0])}</dt><dd class="font-semibold mt-1">${E(d[1])}</dd></div>`).join('')}
+        </dl>
       </div></section>`;
 
   const reviewBlock = () => `<section class="max-w-6xl mx-auto px-4 pb-16">
@@ -2638,8 +2793,8 @@ window.CSX = (() => {
       ${benefits}
       <section class="max-w-6xl mx-auto px-4 pt-10 pb-16">
         <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
-          <h2 class="bq-serif text-3xl md:text-4xl">Selección destacada</h2>
-          <a href="#tienda" class="text-sm font-semibold underline">Ver toda la colección</a>
+          <h2 class="bq-serif text-3xl md:text-4xl">${E(TX.destH)}</h2>
+          <a href="${RT}" class="text-sm font-semibold underline">${E(TX.destA)}</a>
         </div>
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">${destacados.map(card).join('')}</div>
       </section>
@@ -2649,11 +2804,11 @@ window.CSX = (() => {
 
   function viewTienda() {
     return `<section class="max-w-6xl mx-auto px-4 pt-8 pb-16">
-        <h1 class="bq-serif text-4xl md:text-5xl">La colección</h1>
-        <p class="mt-2 text-sm" style="color:#8b857b">Todas las piezas disponibles ahora mismo, con stock sincronizado con nuestras tiendas.</p>
+        <h1 class="bq-serif text-4xl md:text-5xl">${E(TX.listaH)}</h1>
+        <p class="mt-2 text-sm" style="color:#8b857b">${E(TX.listaP)}</p>
         <div class="mt-6 flex flex-wrap gap-2 items-center">
-          <select id="fCat" class="bq-sel" aria-label="Filtrar por categoría"><option value="">Todas las categorías</option>${CATS.map(c => `<option value="${E(c)}">${E(c)}</option>`).join('')}</select>
-          ${SIZES.length ? `<select id="fSize" class="bq-sel" aria-label="Filtrar por talla"><option value="">Todas las tallas</option>${SIZES.map(s => `<option value="${E(s)}">${E(etiquetaTalla(s))}</option>`).join('')}</select>` : ''}
+          <select id="fCat" class="bq-sel" aria-label="Filtrar por ${SERV ? 'área' : 'categoría'}"><option value="">${SERV ? 'Todas las áreas' : 'Todas las categorías'}</option>${CATS.map(c => `<option value="${E(c)}">${E(c)}</option>`).join('')}</select>
+          ${!SERV && SIZES.length ? `<select id="fSize" class="bq-sel" aria-label="Filtrar por talla"><option value="">Todas las tallas</option>${SIZES.map(s => `<option value="${E(s)}">${E(etiquetaTalla(s))}</option>`).join('')}</select>` : ''}
           <select id="fSort" class="bq-sel" aria-label="Ordenar"><option value="">Orden recomendado</option><option value="asc">Precio: de menor a mayor</option><option value="desc">Precio: de mayor a menor</option></select>
           <button type="button" id="fClear" class="bq-chip">Quitar filtros</button>
           <p id="fCount" class="text-sm ml-auto" style="color:#8b857b" role="status"></p>
@@ -2665,7 +2820,7 @@ window.CSX = (() => {
   function viewContacto() {
     return `<section class="max-w-6xl mx-auto px-4 pt-8 pb-16">
         <h1 class="bq-serif text-4xl md:text-5xl">Contacto</h1>
-        <p class="mt-2 text-sm max-w-xl" style="color:#8b857b">¿Dudas con una talla, un cambio o un pedido? Escríbenos y te contestamos el mismo día laborable.</p>
+        <p class="mt-2 text-sm max-w-xl" style="color:#8b857b">${E(TX.contactoP)}</p>
         <div class="mt-8 grid lg:grid-cols-[1.15fr_1fr] gap-8">
           <form id="bqCF" class="bq-card p-5 md:p-6" novalidate>
             <h2 class="bq-serif text-2xl mb-4">Escríbenos</h2>
@@ -2675,10 +2830,11 @@ window.CSX = (() => {
                 <input class="bq-inp" name="email" type="email" required placeholder="Correo electrónico" autocomplete="email">
                 <input class="bq-inp" name="tel" type="tel" placeholder="Teléfono (opcional)" autocomplete="tel">
               </div>
-              <select class="bq-inp" name="motivo" required aria-label="Tienda o motivo de la consulta">
-                <option value="">Tienda o motivo de la consulta…</option>
-                ${ST.map(s => `<option>${E(s.name)}${s.address ? ' · ' + E(s.address.split(',')[0]) : ''}</option>`).join('')}
-                <option>Consulta sobre un pedido online</option><option>Cambio o devolución</option><option>Disponibilidad y tallas</option><option>Otra consulta</option>
+              <select class="bq-inp" name="motivo" id="bqMotivo" required aria-label="Motivo de la consulta">
+                <option value="">${SERV ? 'Servicio o motivo de la consulta…' : 'Tienda o motivo de la consulta…'}</option>
+                ${SERV
+                  ? P.map(s => `<option>${E(s.name)}</option>`).join('') + '<option>Varios servicios o proyecto a medida</option><option>Soporte de un proyecto en marcha</option><option>Otra consulta</option>'
+                  : ST.map(s => `<option>${E(s.name)}${s.address ? ' · ' + E(s.address.split(',')[0]) : ''}</option>`).join('') + '<option>Consulta sobre un pedido online</option><option>Cambio o devolución</option><option>Disponibilidad y tallas</option><option>Otra consulta</option>'}
               </select>
               <textarea class="bq-inp" name="mensaje" rows="5" required placeholder="Cuéntanos en qué podemos ayudarte"></textarea>
             </div>
@@ -2701,7 +2857,7 @@ window.CSX = (() => {
               ${C.email ? `<li class="bq-card p-4"><span class="bq-eyebrow" style="color:#8b857b">Correo</span><p class="font-semibold mt-1"><a href="mailto:${E(C.email)}" class="underline">${E(C.email)}</a></p></li>` : ''}
               ${IG ? `<li class="bq-card p-4"><span class="bq-eyebrow" style="color:#8b857b">Instagram</span><p class="font-semibold mt-1"><a href="${E(IG)}" target="_blank" rel="noopener" class="underline">${E(IGh || 'Síguenos')}</a></p></li>` : ''}
             </ul>
-            ${ST.length ? `<h2 class="bq-serif text-2xl mt-8 mb-4">Nuestras tiendas</h2>
+            ${ST.length ? `<h2 class="bq-serif text-2xl mt-8 mb-4">${E(TX.sedesLista)}</h2>
             <ul class="space-y-2.5 text-sm">${ST.map(s => `<li class="bq-card p-4">
               <p class="font-bold">${E(s.name)}</p>
               ${s.address ? `<p class="text-xs mt-1" style="color:#55514a">${E(s.address)}</p>` : ''}
@@ -2721,7 +2877,7 @@ window.CSX = (() => {
 
   // ════════ ROUTER DE LA TIENDA (misma SPA, sin recargar) ════════
   const host = $('#v-tienda');
-  let view = '', curPid = null, slideTimer = null, pendingCat = '';
+  let view = '', curPid = null, slideTimer = null, pendingCat = '', pedirPresupuesto = '';
 
   const TITULOS = { tienda: 'La colección', blog: 'Blog', contacto: 'Contacto', carrito: 'Mi carrito', checkout: 'Finalizar compra', gracias: 'Pedido confirmado' };
   function render(v, pid) {
@@ -2753,15 +2909,21 @@ window.CSX = (() => {
   }
   function hashRoute() {
     const s = (location.hash || '').slice(1);
-    const m = /^producto-(\d+)$/.exec(s);
+    const m = /^(?:producto|servicio)-(\d+)$/.exec(s);
     if (m) return ['producto', +m[1]];
     const b = /^post-(\d+)$/.exec(s);
     if (b) return ['post', +b[1]];
-    if (s === 'tienda' || s === 'contacto' || s === 'blog' || s === 'carrito' || s === 'checkout' || s === 'gracias') return [s, null];
+    if (s === 'tienda' || s === 'servicios') return ['tienda', null];
+    if (s === 'contacto' || s === 'blog') return [s, null];
+    if (s === 'carrito' || s === 'checkout' || s === 'gracias') return SERV ? ['contacto', null] : [s, null];
     if (s === 'panel' || s === 'flujo') return [view || 'inicio', curPid];   // las vistas de la demo no cambian la tienda
     return ['inicio', null];
   }
-  const go = () => { const r = hashRoute(); render(r[0], r[1]); };
+  const go = () => {
+    const s = (location.hash || '').slice(1);
+    if (SERV && (s === 'carrito' || s === 'checkout' || s === 'gracias')) { location.hash = '#contacto'; return; }
+    const r = hashRoute(); render(r[0], r[1]);
+  };
   addEventListener('hashchange', () => { go(); closeDrawer(); closeSearch(); closeTallas(); closePanel(); });
   go();
   // Migas de pan: la categoría lleva a la Tienda ya filtrada
@@ -2809,8 +2971,8 @@ window.CSX = (() => {
       if (fs && fs.value) list = list.filter(p => p.sizes.includes(fs.value));
       if (fo && fo.value) list.sort((a, b) => fo.value === 'asc' ? a.price - b.price : b.price - a.price);
       grid.innerHTML = list.length ? list.map(card).join('')
-        : `<p class="col-span-2 lg:col-span-4 text-sm py-10 text-center" style="color:#8b857b">No hay piezas con estos filtros. <button type="button" id="fClear2" class="underline font-semibold">Quitar filtros</button></p>`;
-      cnt.textContent = list.length === 1 ? '1 pieza' : list.length + ' piezas';
+        : `<p class="col-span-2 lg:col-span-4 text-sm py-10 text-center" style="color:#8b857b">No hay ${TX.unidad[1]} con estos filtros. <button type="button" id="fClear2" class="underline font-semibold">Quitar filtros</button></p>`;
+      cnt.textContent = list.length + ' ' + TX.unidad[list.length === 1 ? 0 : 1];
       const c2 = $('#fClear2'); if (c2) c2.addEventListener('click', clear);
       reveal();
     }
@@ -2825,6 +2987,14 @@ window.CSX = (() => {
   // ════════ FORMULARIO DE CONTACTO ════════
   function contacto() {
     const f = $('#bqCF'), err = $('#bqCFerr');
+    if (pedirPresupuesto) {   // se viene de «Solicitar presupuesto»: el servicio ya queda elegido
+      const sel = $('#bqMotivo');
+      if (sel) { const o = [...sel.options].find(x => x.text === pedirPresupuesto); if (o) sel.value = o.value || o.text; }
+      const m = f.querySelector('[name="mensaje"]');
+      if (m) m.value = 'Hola, me gustaría recibir un presupuesto para «' + pedirPresupuesto + '».';
+      pedirPresupuesto = '';
+      setTimeout(() => { try { f.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 60);
+    }
     $('#bqCFgo').addEventListener('click', () => {
       const miss = [...f.querySelectorAll('[required]')].find(i => i.type !== 'checkbox' && (!i.value.trim() || (i.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value))));
       if (miss) { err.textContent = 'Revisa este dato: ' + (miss.placeholder || 'campo obligatorio').replace('…', '') + '.'; err.classList.remove('hidden'); miss.focus(); return; }
@@ -2843,7 +3013,7 @@ window.CSX = (() => {
   search.innerHTML = `<div class="max-w-3xl mx-auto px-4">
       <div class="flex items-center gap-3 border-b" style="border-color:var(--line2)">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="flex-none" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-        <input id="bqSIn" type="search" autocomplete="off" placeholder="Buscar prendas, tallas, marcas…" aria-label="Buscar prendas, tallas, marcas">
+        <input id="bqSIn" type="search" autocomplete="off" placeholder="${E(TX.buscar)}" aria-label="${E(TX.buscar.replace('…', ''))}">
         <button type="button" id="bqSX" class="bq-ico flex-none" aria-label="Cerrar la búsqueda">&#10005;</button>
       </div>
       <div id="bqSChips" class="flex flex-wrap gap-2 pt-3.5"></div>
@@ -2920,9 +3090,9 @@ window.CSX = (() => {
 
     if (!list.length) {
       sRes.innerHTML = `<div class="text-center py-10">
-          <p class="bq-serif text-2xl">No encontramos prendas para «${E(raw || (maxP ? 'menos de ' + maxP + ' €' : ''))}»</p>
-          <p class="text-sm mt-2" style="color:#8b857b">Prueba con otra búsqueda, con una categoría (${E(CATS.slice(0, 2).join(', '))}) o con una talla.</p>
-          <a href="#tienda" data-sclose class="bq-btn !w-auto inline-block mt-5">Ver toda la tienda</a>
+          <p class="bq-serif text-2xl">${E(TX.buscarVacio)} «${E(raw || (maxP ? 'menos de ' + maxP + ' €' : ''))}»</p>
+          <p class="text-sm mt-2" style="color:#8b857b">Prueba con otra búsqueda o con ${SERV ? 'un área' : 'una categoría'} (${E(CATS.slice(0, 2).join(', '))}).</p>
+          <a href="${RT}" data-sclose class="bq-btn !w-auto inline-block mt-5">${SERV ? 'Ver todos los servicios' : 'Ver toda la tienda'}</a>
         </div>`;
     } else {
       sRes.innerHTML = `<p class="bq-eyebrow py-2" style="color:#8b857b">${filtrando ? list.length + (list.length === 1 ? ' resultado' : ' resultados') : 'Sugerencias'}</p>`
@@ -2936,8 +3106,9 @@ window.CSX = (() => {
               </span></button>
             <button type="button" class="bq-addq" data-add="${p.id}" aria-label="Añadir ${E(p.name)} a la cesta" title="Añadir a la cesta">+</button>
           </div>`).join('')
-        + (list.length > 8 ? `<p class="text-center pt-2"><a href="#tienda" data-sclose class="text-sm font-semibold underline">Ver los ${list.length} resultados en la tienda</a></p>` : '');
+        + (list.length > 8 ? `<p class="text-center pt-2"><a href="${RT}" data-sclose class="text-sm font-semibold underline">Ver los ${list.length} resultados</a></p>` : '');
     }
+    if (SERV) sRes.querySelectorAll('[data-add]').forEach(b => b.remove());
     sRes.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', e => {
       e.stopPropagation();
       const p = P.find(x => x.id === +b.dataset.add); if (!p) return;
@@ -3005,7 +3176,7 @@ window.CSX = (() => {
     const p = P.find(x => x.id === +b.dataset.open);
     if (!p) return;
     closeSearch(); closeDrawer();
-    location.hash = '#producto-' + p.id;
+    location.hash = RF + p.id;
   });
 
   function cartView() {
@@ -3381,6 +3552,65 @@ Al finalizar el pedido puedes elegir entre recibirlo en casa en 24/48 horas o re
 Esta es la ventaja de comprar en una tienda que también existe en la calle: si la talla no acierta, te acercas con el justificante del pedido y lo cambias en el momento. Y si te viene mejor por mensajería, también.` }
   ];
 
+  const POSTS_SERV = [
+    { tag: 'Guía', title: 'Qué pedir en un presupuesto antes de firmar', date: haceDias(5),
+      excerpt: 'Cinco puntos que deberían aparecer por escrito en cualquier propuesta seria, y qué significa que falte alguno.',
+      body: `Un presupuesto no es solo un número. Es el documento que define qué vas a recibir, cuándo y en qué condiciones. Si alguno de estos cinco puntos no aparece, conviene preguntar antes de firmar.
+
+## 1. Alcance, con lo que queda fuera
+Lo importante no es solo lo que se va a hacer, sino lo que no. Una propuesta clara dice dónde termina el trabajo y qué se consideraría una ampliación.
+
+## 2. Calendario con hitos
+Un plazo final sin hitos intermedios no se puede seguir. Pide fechas de entregas parciales: son las que te permiten detectar a tiempo si algo se está desviando.
+
+## 3. Quién lo va a hacer
+No es lo mismo un equipo propio que una subcontrata que no conoces. Pregunta quién estará en el proyecto y quién será tu interlocutor.
+
+## 4. Qué pasa si cambia el alcance
+Los proyectos cambian. Lo sano es que el procedimiento esté escrito: cómo se valora un cambio y quién lo aprueba antes de ejecutarlo.
+
+## 5. Condiciones de pago
+Hitos de facturación, formas de pago y qué ocurre si el proyecto se detiene por una de las dos partes.` },
+
+    { tag: 'Método', title: 'Cómo trabajamos un proyecto de principio a fin', date: haceDias(13),
+      excerpt: 'Del primer correo a la entrega final: las cuatro fases por las que pasa cualquier encargo y qué esperar en cada una.',
+      body: `Trabajar con alguien nuevo siempre tiene una parte de incertidumbre. Esta es, paso a paso, la forma en la que llevamos cualquier proyecto.
+
+- **Primera conversación.** Treinta minutos para entender el caso. Sin compromiso y sin presentación comercial.
+- **Propuesta por escrito.** Alcance, calendario, equipo y precio cerrado. Normalmente en 24 o 48 horas.
+- **Ejecución con seguimiento.** Un interlocutor único y avances periódicos, para que nunca tengas que preguntar en qué punto está.
+- **Entrega y acompañamiento.** No desaparecemos al terminar: queda un periodo de soporte acordado.
+
+## Por qué el precio va cerrado
+Porque traslada el riesgo a quien puede controlarlo. Si calculamos mal las horas, el problema es nuestro, no tuyo. A cambio, el alcance tiene que estar bien definido desde el principio, y por eso insistimos tanto en la primera fase.` },
+
+    { tag: 'Casos', title: 'Tres señales de que el problema no es el que parece', date: haceDias(24),
+      excerpt: 'A veces el encargo que llega no es el que hay que resolver. Cómo detectarlo antes de gastar tiempo y presupuesto.',
+      body: `La petición que llega por correo rara vez describe el problema de fondo. Estas son tres señales que nos hacen parar y preguntar más antes de proponer nada.
+
+## «Esto ya lo intentamos y no funcionó»
+Cuando algo falló antes, la causa casi nunca fue la herramienta. Merece la pena entender qué pasó exactamente antes de repetir el intento con otro proveedor.
+
+## Nadie sabe decir quién decide
+Si en la primera reunión no está claro quién aprueba el resultado, el proyecto se alargará en revisiones. Lo mejor es resolverlo antes de empezar.
+
+## El plazo viene de una fecha, no del trabajo
+Hay fechas que son inamovibles y está bien que lo sean. El problema aparece cuando el alcance no se ajusta a ellas: entonces lo honesto es decir qué cabe y qué no.` },
+
+    { tag: 'Equipo', title: 'Por qué un solo interlocutor cambia el resultado', date: haceDias(33),
+      excerpt: 'La diferencia entre hablar con una persona que conoce tu caso y repetirlo cada vez a alguien distinto.',
+      body: `En cualquier servicio profesional, la mayor parte de los problemas no vienen del trabajo técnico, sino de la comunicación. Un interlocutor único resuelve buena parte de ellos.
+
+Quien atiende tu caso lo conoce desde el principio, así que no tienes que volver a explicar el contexto cada vez. Las decisiones se toman más rápido porque no hay que reconstruir la historia.
+
+## Qué significa en la práctica
+- Una persona con nombre, teléfono y correo directo.
+- Avances periódicos sin que tengas que pedirlos.
+- Si esa persona se ausenta, un relevo informado, no una centralita.
+
+No es una cuestión de tamaño del proveedor, sino de cómo se organiza. Un equipo grande puede hacerlo bien y uno pequeño puede hacerlo mal.` }
+  ];
+
   const mdLinea = s => E(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
   // Se lee línea a línea: así un subtítulo nunca se traga el párrafo que viene debajo,
   // escriba el cliente con línea en blanco o sin ella.
@@ -3400,7 +3630,7 @@ Esta es la ventaja de comprar en una tienda que también existe en la calle: si 
   }
 
   const postsRaw = (Array.isArray(CS.posts) ? CS.posts : []).filter(p => p && (p.title || '').trim());
-  const BLOG = (postsRaw.length ? postsRaw : POSTS_DEF).map((p, i) => ({
+  const BLOG = (postsRaw.length ? postsRaw : (SERV ? POSTS_SERV : POSTS_DEF)).map((p, i) => ({
     id: i, tag: (p.tag || 'Diario').trim(), title: (p.title || '').trim(), date: (p.date || '').trim(),
     excerpt: (p.excerpt || '').trim(), body: (p.body || '').trim(), img: /^https?:\/\//i.test(p.img || '') ? p.img.trim() : ''
   }));
@@ -3421,7 +3651,7 @@ Esta es la ventaja de comprar en una tienda que también existe en la calle: si 
   function viewBlog() {
     return `<section class="max-w-6xl mx-auto px-4 pt-8 pb-16">
         <h1 class="bq-serif text-4xl md:text-5xl">Diario de ${E(B.name)}</h1>
-        <p class="mt-2 text-sm max-w-xl" style="color:#8b857b">Guías de talla, ideas para combinar y trucos para que la ropa te dure más. Sin postureo.</p>
+        <p class="mt-2 text-sm max-w-xl" style="color:#8b857b">${SERV ? 'Cómo trabajamos, qué mirar antes de contratar y lo que aprendemos en cada proyecto.' : 'Guías de talla, ideas para combinar y trucos para que la ropa te dure más. Sin postureo.'}</p>
         <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">${BLOG.map(postCard).join('')}</div>
       </section>`;
   }
@@ -3515,11 +3745,11 @@ Esta es la ventaja de comprar en una tienda que también existe en la calle: si 
       <div class="max-w-6xl mx-auto px-4 pt-5 flex flex-wrap items-center justify-between gap-3">
         <nav class="bq-crumbs" aria-label="Ruta de navegación">
           <a href="#inicio">Inicio</a><span aria-hidden="true">/</span>
-          <a href="#tienda">Tienda</a><span aria-hidden="true">/</span>
+          <a href="${RT}">${E(TX.nav)}</a><span aria-hidden="true">/</span>
           <button type="button" data-catgo="${E(p.cat)}">${E(p.cat)}</button><span aria-hidden="true">/</span>
           <span class="bq-cur" aria-current="page">${E(p.name)}</span>
         </nav>
-        <a href="#tienda" class="bq-chip">&#8592; Volver a la tienda</a>
+        <a href="${RT}" class="bq-chip">&#8592; ${SERV ? 'Volver a servicios' : 'Volver a la tienda'}</a>
       </div>
 
       <section class="max-w-6xl mx-auto px-4 pt-6 pb-14 grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
@@ -3533,44 +3763,43 @@ Esta es la ventaja de comprar en una tienda que también existe en la calle: si 
         <div class="bq-fade">
           <p class="bq-eyebrow" style="color:#8b857b">${E(p.cat)}</p>
           <h1 class="bq-pdp-ttl mt-1.5">${E(p.name)}</h1>
-          <p class="text-2xl font-semibold mt-4">${eur(p.price)} <span class="text-xs font-normal ml-1" style="color:#8b857b">IVA incluido</span></p>
-          ${TPV.on ? `<p class="bq-tpv mt-3">&#9679; Stock sincronizado en tiempo real con tienda física</p>` : ''}
+          ${p.price ? `<p class="text-2xl font-semibold mt-4">${SERV ? '<span class="text-sm font-normal" style="color:#8b857b">Desde </span>' : ''}${eur(p.price)} <span class="text-xs font-normal ml-1" style="color:#8b857b">${SERV ? 'IVA no incluido' : 'IVA incluido'}</span></p>` : ''}
+          ${TPV.on ? `<p class="bq-tpv mt-3">&#9679; ${E(tpvTxt)}</p>` : ''}
 
-          ${p.sizes.length ? `<div class="mt-6">
+          ${!SERV && p.sizes.length ? `<div class="mt-6">
             <div class="flex items-baseline justify-between gap-3 mb-2">
               <h2 class="text-sm font-bold">Elige tu talla</h2>
               <button type="button" id="bqSzBtn" class="text-xs underline" style="color:#8b857b">Guía de tallas</button>
             </div>
             <div class="flex flex-wrap gap-2" id="bqSizes">${p.sizes.map((s, i) => `<button type="button" class="bq-size" data-size="${E(s)}" aria-pressed="${i === 0}">${E(s)}</button>`).join('')}</div>
           </div>` : ''}
+          ${SERV && p.bullets.length ? `<div class="mt-6">
+            <h2 class="text-sm font-bold mb-2">${E(TX.incluye)}</h2>
+            <ul class="space-y-1.5">${p.bullets.map(b => `<li class="flex gap-2 text-sm" style="color:#44403c"><span aria-hidden="true">✓</span><span>${E(b)}</span></li>`).join('')}</ul>
+          </div>` : ''}
 
           <div class="mt-6 flex items-center gap-3">
-            <div class="bq-qty" role="group" aria-label="Cantidad">
+            ${SERV ? '' : `<div class="bq-qty" role="group" aria-label="Cantidad">
               <button type="button" data-qd="-1" aria-label="Quitar una unidad">&#8722;</button>
               <span id="bqQty" aria-live="polite">1</span>
               <button type="button" data-qd="1" aria-label="Añadir una unidad">+</button>
-            </div>
-            <button type="button" id="bqPAdd" class="bq-btn !w-auto flex-1">Añadir al carrito</button>
+            </div>`}
+            <button type="button" id="bqPAdd" class="bq-btn !w-auto flex-1">${E(TX.ctaPpal)}</button>
           </div>
-          ${waNum ? `<a id="bqPWa" href="#" target="_blank" rel="noopener" class="bq-btn2 mt-2.5 inline-block text-center">Consultar talla por WhatsApp</a>` : ''}
+          ${waNum ? `<a id="bqPWa" href="#" target="_blank" rel="noopener" class="bq-btn2 mt-2.5 inline-block text-center">${E(TX.ctaWa)}</a>` : ''}
 
           ${p.desc ? `<p class="mt-6 text-sm leading-relaxed" style="color:#55514a">${E(p.desc)}</p>` : ''}
 
           <div class="mt-7">
-            <details class="bq-acc" open><summary>Envío en 24/48 h</summary>
-              <div class="bq-accb"><p>Preparamos el pedido el mismo día laborable si lo confirmas antes del cierre. La entrega en península tarda entre 24 y 48 horas, con seguimiento por WhatsApp hasta tu puerta. El envío es gratuito a partir de 30 €; en Baleares, Canarias, Ceuta y Melilla el plazo puede ampliarse.</p></div></details>
-            <details class="bq-acc"><summary>Cambios y devoluciones en tienda física u online</summary>
-              <div class="bq-accb"><p>Dispones de 14 días naturales para desistir de la compra y de 30 días para cambios. Puedes hacerlo en cualquiera de nuestras tiendas${ST.length > 1 ? ' (' + E(ST.map(s => s.name).join(', ')) + ')' : ''} presentando el justificante del pedido, o por mensajería desde casa. El reembolso se devuelve por el mismo medio de pago.</p></div></details>
-            <details class="bq-acc"><summary>Pago 100% seguro (Bizum, tarjeta, PayPal)</summary>
-              <div class="bq-accb"><p>Aceptamos Bizum, tarjeta Visa y Mastercard, Apple Pay, Google Pay y PayPal. El cobro se realiza sobre conexión cifrada y con la verificación de tu banco: los datos de la tarjeta los trata la pasarela, nunca se guardan en la tienda. No pedimos DNI para comprar como invitado.</p></div></details>
+            ${TX.acc.map((a, i) => `<details class="bq-acc"${i ? '' : ' open'}><summary>${E(a[0])}</summary><div class="bq-accb"><p>${E(a[1])}</p></div></details>`).join('')}
           </div>
         </div>
       </section>
 
       ${rel.length ? `<section class="max-w-6xl mx-auto px-4 pb-16">
         <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
-          <h2 class="bq-serif text-3xl md:text-4xl">También te puede interesar</h2>
-          <a href="#tienda" class="text-sm font-semibold underline">Ver toda la colección</a>
+          <h2 class="bq-serif text-3xl md:text-4xl">${E(TX.otrosH)}</h2>
+          <a href="${RT}" class="text-sm font-semibold underline">${E(TX.destA)}</a>
         </div>
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">${rel.map(card).join('')}</div>
       </section>` : ''}`;
@@ -3580,7 +3809,9 @@ Esta es la ventaja de comprar en una tienda que también existe en la calle: si 
   function producto(p) {
     let size = p.sizes[0] || '', qty = 1;
     const main = $('#bqGalMain'), waBtn = $('#bqPWa');
-    const paintWa = () => { if (waBtn) waBtn.href = wa('Hola, me interesa «' + p.name + '»' + (size ? ' en talla ' + size : '') + '. ¿Me podéis ayudar con la talla?'); };
+    const paintWa = () => { if (waBtn) waBtn.href = wa(SERV
+      ? 'Hola, me interesa el servicio «' + p.name + '». ¿Me podéis dar más información?'
+      : 'Hola, me interesa «' + p.name + '»' + (size ? ' en talla ' + size : '') + '. ¿Me podéis ayudar con la talla?'); };
     paintWa();
 
     $$('#bqSizes .bq-size').forEach(b => b.addEventListener('click', () => {
@@ -3596,12 +3827,13 @@ Esta es la ventaja de comprar en una tienda que también existe en la calle: si 
     });
 
     const qEl = $('#bqQty');
-    $$('[data-qd]').forEach(b => b.addEventListener('click', () => {
+    if (qEl) $$('[data-qd]').forEach(b => b.addEventListener('click', () => {
       qty = Math.max(1, Math.min(20, qty + (+b.dataset.qd)));
       qEl.textContent = qty;
     }));
 
     $('#bqPAdd').addEventListener('click', () => {
+      if (SERV) { pedirPresupuesto = p.name; location.hash = '#contacto'; return; }
       const k = cart.find(i => i.id === p.id && i.size === size);
       if (k) k.qty += qty; else cart.push({ id: p.id, name: p.name, img: p.gallery[0], price: p.price, size, qty });
       badge(); cartView();
@@ -3674,7 +3906,7 @@ Esta es la ventaja de comprar en una tienda que también existe en la calle: si 
       <h3>Gestión y retirada del consentimiento</h3><p>El consentimiento puede modificarse o retirarse en cualquier momento desde la configuración del navegador, donde también es posible eliminar las cookies ya almacenadas. Desactivar las cookies técnicas puede impedir finalizar una compra.</p>
       <h3>Terceros</h3><p>Algunas cookies pueden ser instaladas por proveedores de pago o de analítica, que las tratan conforme a sus propias políticas.</p>${nota}` },
 
-    compra: { t: 'Condiciones de Compra, Envíos y Devoluciones', h: () => `<h3>1. Precios e impuestos</h3><p>Todos los precios se muestran en euros e incluyen el IVA aplicable. ${E(titular)} se reserva el derecho a modificar los precios; el precio aplicable es el vigente en el momento de confirmar el pedido.</p>
+    compra: { t: TX.legalCompra, h: () => `<h3>1. Precios e impuestos</h3><p>Todos los precios se muestran en euros e incluyen el IVA aplicable. ${E(titular)} se reserva el derecho a modificar los precios; el precio aplicable es el vigente en el momento de confirmar el pedido.</p>
       <h3>2. Formas de pago</h3><p>Se acepta Bizum, tarjeta (Visa y Mastercard), Apple Pay, Google Pay y PayPal. El cobro se realiza a través de pasarelas seguras: la tienda no almacena los datos de la tarjeta.</p>
       <h3>3. Envíos</h3><p>Los pedidos se preparan el mismo día laborable si se confirman antes del cierre y se entregan en 24/48 horas en península. Los gastos de envío se indican antes de finalizar la compra y son gratuitos a partir del importe señalado en la cesta. Los plazos pueden variar en Baleares, Canarias, Ceuta y Melilla.</p>
       <h3>4. Derecho de desistimiento</h3><p>El consumidor dispone de <b>14 días naturales</b> desde la recepción del pedido para desistir de la compra sin necesidad de justificación, conforme al artículo 102 del Real Decreto Legislativo 1/2007. Para ejercerlo basta comunicarlo a ${C.email ? E(C.email) : 'nuestro correo de contacto'}${C.phone ? ' o al ' + E(C.phone) : ''}. El reembolso se realiza por el mismo medio de pago en un plazo máximo de 14 días desde la recepción de la devolución.</p><p>Quedan excluidos del desistimiento los productos precintados no aptos para devolución por razones de higiene que hayan sido desprecintados, como la ropa interior o la cosmética abierta.</p>
@@ -3715,12 +3947,12 @@ Esta es la ventaja de comprar en una tienda que también existe en la calle: si 
     fgrid.className = 'max-w-6xl mx-auto px-4 grid sm:grid-cols-2 md:grid-cols-4 gap-8 text-sm';
     fgrid.innerHTML = `
       <div><p class="text-lg font-extrabold">${E(B.name)}</p>
-        <p class="muted mt-2 max-w-xs">${E(B.tagline || ('Moda y complementos. Compra online y recoge o cambia en cualquiera de nuestras tiendas.'))}</p>
+        <p class="muted mt-2 max-w-xs">${E(B.tagline || TX.footerP)}</p>
         ${C.email ? `<p class="mt-3"><a href="mailto:${E(C.email)}" class="hover:underline">${E(C.email)}</a></p>` : ''}
         ${telH ? `<p class="mt-1"><a href="tel:${E(telH)}" class="hover:underline">${E(C.phone)}</a></p>` : ''}</div>
       <div><p class="font-bold mb-3">Explora</p><ul class="space-y-2 muted">
         <li><a href="#inicio" class="hover:underline">Inicio</a></li>
-        <li><a href="#tienda" class="hover:underline">Tienda</a></li>
+        <li><a href="${RT}" class="hover:underline">${E(TX.nav)}</a></li>
         <li><a href="#blog" class="hover:underline">Blog</a></li>
         <li><a href="#contacto" class="hover:underline">Contacto</a></li>
         ${IG ? `<li><a href="${E(IG)}" target="_blank" rel="noopener" class="hover:underline">Instagram ${E(IGh)}</a></li>` : ''}</ul></div>
@@ -3778,7 +4010,10 @@ Esta es la ventaja de comprar en una tienda que también existe en la calle: si 
 
   // Botón de cesta del menú: se reemplaza el nodo para soltar los antiguos escuchadores de la demo
   const cb = $('#cartBtn');
-  if (cb) { const n = cb.cloneNode(true); cb.replaceWith(n); n.addEventListener('click', cartView); }
+  if (cb) {
+    if (SERV) cb.remove();   // una web informativa no tiene cesta
+    else { const n = cb.cloneNode(true); cb.replaceWith(n); n.addEventListener('click', cartView); }
+  }
   badge();
 
   function reveal() {
